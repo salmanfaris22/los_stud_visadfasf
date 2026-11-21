@@ -53,4 +53,32 @@ e2e: ## Playwright browser tests (apps + API must be running)
 up: ## Docker: full stack
 	docker compose up -d --build
 
-.PHONY: help services db install migrate seed sqlc api gen proto dev build test e2e up
+# ---- Deploy: API -> AWS server (systemd), web apps -> Vercel. Uses the `lms-deploy` command. ----
+
+latest: ## Switch to main and get the newest code and packages
+	git switch main
+	git pull --ff-only origin main
+	cd frontend && pnpm install --prefer-offline
+	cd backend && go mod download
+
+check: ## Build check (like CI): Go build, vet, tests + web typecheck and production build
+	./scripts/check.sh
+
+deploy: latest ## Newest main -> check -> push -> API to the server + web apps to Vercel
+	@command -v lms-deploy >/dev/null || { echo "lms-deploy not found (deploy kit: ai-memory skill lms-server-deploy)"; exit 1; }
+	lms-deploy
+
+deploy-api: latest ## Same, API only
+	@command -v lms-deploy >/dev/null || { echo "lms-deploy not found"; exit 1; }
+	lms-deploy api
+
+deploy-web: latest ## Same, web apps only
+	@command -v lms-deploy >/dev/null || { echo "lms-deploy not found"; exit 1; }
+	lms-deploy web
+
+live: ## What is live: last deploys, API health, web pages
+	@ssh lms-server 'tail -n 3 ~/lms-deployed.log; printf "API health: "; curl -s localhost:8080/healthz; echo'
+	@for u in https://lms-student-neon.vercel.app/login https://lms-admin-ten-kohl.vercel.app/login; do \
+		printf '%-46s %s\n' "$$u" "$$(curl -s -o /dev/null -m 20 -w '%{http_code}' $$u)"; done
+
+.PHONY: help services db install migrate seed sqlc api gen proto dev build test e2e up latest check deploy deploy-api deploy-web live
