@@ -5,21 +5,23 @@
  * --site-violet can be replaced by the CMS brand colour (set inline by the site layout).
  */
 .site-skin {
-  --site-violet: #6d45f5;
-  --site-violet-soft: color-mix(in oklab, var(--site-violet) 8%, #ffffff);
+  /* Brand palette: blues on white. (The variable keeps its old "violet" name so every section picks it up.) */
+  --site-blue-brand: #12367c;
+  --site-violet: #1f56d6;
+  --site-violet-soft: color-mix(in oklab, var(--site-violet) 7%, #ffffff);
   --site-violet-line: color-mix(in oklab, var(--site-violet) 22%, #ffffff);
-  --site-grid: #efedf6;
-  --site-cell: #f2eeff;
-  --site-tile: #fbfaff;
+  --site-grid: #edf1f8;
+  --site-cell: #eef3ff;
+  --site-tile: #f8faff;
   --site-butter: #fff4c9;
   --site-butter-strong: #ffe27a;
   --site-butter-ink: #3b3216;
   --site-rose: #e8679c;
-  --site-glow-1: rgb(244 178 230 / 0.72);
-  --site-glow-2: rgb(196 176 255 / 0.62);
-  --site-glow-3: rgb(190 216 255 / 0.6);
-  --site-glow-4: rgb(255 222 196 / 0.6);
-  --site-shadow: 35 24 84;
+  --site-glow-1: rgb(170 200 255 / 0.6);
+  --site-glow-2: rgb(120 165 255 / 0.5);
+  --site-glow-3: rgb(190 225 255 / 0.6);
+  --site-glow-4: rgb(205 220 255 / 0.55);
+  --site-shadow: 18 40 100;
 
   --background: #ffffff;
   --foreground: #19171f;
@@ -48,38 +50,39 @@
 }
 
 .dark .site-skin {
-  --site-violet: #8b6bff;
-  --site-violet-soft: color-mix(in oklab, var(--site-violet) 14%, #0f0d17);
-  --site-violet-line: color-mix(in oklab, var(--site-violet) 35%, #0f0d17);
+  --site-blue-brand: #3b6ff0;
+  --site-violet: #5b8cff;
+  --site-violet-soft: color-mix(in oklab, var(--site-violet) 14%, #0b1020);
+  --site-violet-line: color-mix(in oklab, var(--site-violet) 35%, #0b1020);
   --site-grid: rgb(255 255 255 / 0.05);
-  --site-cell: rgb(139 107 255 / 0.1);
-  --site-tile: #141120;
+  --site-cell: rgb(91 140 255 / 0.1);
+  --site-tile: #0f1526;
   --site-butter: #2f2710;
   --site-butter-strong: #ffd75a;
   --site-butter-ink: #ffe7a1;
-  --site-glow-1: rgb(214 92 196 / 0.22);
-  --site-glow-2: rgb(124 92 255 / 0.28);
-  --site-glow-3: rgb(70 120 255 / 0.2);
-  --site-glow-4: rgb(255 150 90 / 0.14);
+  --site-glow-1: rgb(60 110 255 / 0.22);
+  --site-glow-2: rgb(40 90 220 / 0.28);
+  --site-glow-3: rgb(70 150 255 / 0.2);
+  --site-glow-4: rgb(90 120 255 / 0.14);
   --site-shadow: 0 0 0;
 
-  --background: #0f0d17;
-  --foreground: #f3f1f9;
-  --card: #17141f;
-  --card-foreground: #f3f1f9;
-  --popover: #1b1825;
-  --popover-foreground: #f3f1f9;
-  --primary: #f3f1f9;
-  --primary-foreground: #0f0d17;
+  --background: #0b1020;
+  --foreground: #eef2fb;
+  --card: #111829;
+  --card-foreground: #eef2fb;
+  --popover: #141c30;
+  --popover-foreground: #eef2fb;
+  --primary: #eef2fb;
+  --primary-foreground: #0b1020;
   --signal-foreground: #ffffff;
-  --secondary: #1f1b2b;
-  --secondary-foreground: #f3f1f9;
-  --muted: #1c1928;
-  --muted-foreground: #a7a2b8;
-  --accent: #221d33;
-  --accent-foreground: #f3f1f9;
-  --border: #29253a;
-  --input: #34304a;
+  --secondary: #172036;
+  --secondary-foreground: #eef2fb;
+  --muted: #151d31;
+  --muted-foreground: #9fabc4;
+  --accent: #1a2540;
+  --accent-foreground: #eef2fb;
+  --border: #232f4a;
+  --input: #2d3a58;
   --shadow-rgb: 0 0 0;
 }
 
@@ -88,7 +91,7 @@ body:has(.site-skin) {
   background: #ffffff;
 }
 html.dark body:has(.site-skin) {
-  background: #0f0d17;
+  background: #0b1020;
 }
 
 /* The website uses Mona Sans at its normal width: compact, heavy headlines. */
@@ -198,4 +201,74 @@ html.dark body:has(.site-skin) {
   .dark .site-float {
     box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
   }
+
+  /* Editorial serif headline (Instrument Serif). */
+  .site-serif {
+    font-family: var(--font-serif-family), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  /* Primary button: the brand blue. */
+  .site-btn-brand {
+    color: #ffffff;
+    background: var(--site-blue-brand);
+    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--site-blue-brand) 80%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  .site-btn-brand:hover {
+    background: color-mix(in oklab, var(--site-blue-brand) 86%, #ffffff);
+  }
+  .site-btn-sm {
+    height: 2.5rem;
+    padding: 0 1.125rem;
+    font-size: 0.875rem;
+  }
+
+  /* Frosted glass card used around the hero. */
+  .site-glass {
+    background: color-mix(in oklab, var(--card) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 18px 40px -20px rgb(var(--site-shadow) / 0.35);
+  }
+  .dark .site-glass {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 20px 40px -20px rgb(0 0 0 / 0.8);
+  }
+}
+
+/* Hero motion: the tool ring turns, cards bob, the badge spins. Paused for people who ask for less motion. */
+@keyframes site-spin-y {
+  to { transform: rotateY(-360deg); }
+}
+@keyframes site-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes site-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.site-ring-spin { animation: site-spin-y 48s linear infinite; }
+.site-spin-slow { animation: site-spin 28s linear infinite; }
+.site-bob { animation: site-bob 6s ease-in-out infinite; }
+.site-bob-late { animation: site-bob 7s ease-in-out 1.5s infinite; }
+@keyframes site-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes site-dash-move {
+  to { background-position: 40px 0; }
+}
+/* The tool strip scrolls forever (the list is doubled, so -50% loops seamlessly); hover pauses it. */
+.site-marquee { animation: site-marquee 40s linear infinite; }
+.site-marquee:hover { animation-play-state: paused; }
+/* Dashed line that flows left to right, joining the workflow steps. */
+.site-dash {
+  background-image: linear-gradient(90deg, rgb(158 194 255 / 0.7) 50%, transparent 50%);
+  background-size: 20px 1px;
+  animation: site-dash-move 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-ring-spin, .site-spin-slow, .site-bob, .site-bob-late, .site-marquee, .site-dash { animation: none; }
 }

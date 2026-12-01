@@ -67,6 +67,9 @@ const (
 	// CourseServiceUpdateVideoProcedure is the fully-qualified name of the CourseService's UpdateVideo
 	// RPC.
 	CourseServiceUpdateVideoProcedure = "/lms.v1.CourseService/UpdateVideo"
+	// CourseServiceUpdateVideoResourcesProcedure is the fully-qualified name of the CourseService's
+	// UpdateVideoResources RPC.
+	CourseServiceUpdateVideoResourcesProcedure = "/lms.v1.CourseService/UpdateVideoResources"
 	// CourseServiceDeleteVideoProcedure is the fully-qualified name of the CourseService's DeleteVideo
 	// RPC.
 	CourseServiceDeleteVideoProcedure = "/lms.v1.CourseService/DeleteVideo"
@@ -108,6 +111,8 @@ type CourseServiceClient interface {
 	ReorderVideos(context.Context, *connect.Request[v1.ReorderVideosRequest]) (*connect.Response[v1.ReorderVideosResponse], error)
 	// Update a video
 	UpdateVideo(context.Context, *connect.Request[v1.UpdateVideoRequest]) (*connect.Response[v1.UpdateVideoResponse], error)
+	// Replace the links and files shown under a video
+	UpdateVideoResources(context.Context, *connect.Request[v1.UpdateVideoResourcesRequest]) (*connect.Response[v1.UpdateVideoResourcesResponse], error)
 	// Delete a video and its tasks
 	DeleteVideo(context.Context, *connect.Request[v1.DeleteVideoRequest]) (*connect.Response[v1.DeleteVideoResponse], error)
 	// Add a task under a video
@@ -201,6 +206,12 @@ func NewCourseServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(courseServiceMethods.ByName("UpdateVideo")),
 			connect.WithClientOptions(opts...),
 		),
+		updateVideoResources: connect.NewClient[v1.UpdateVideoResourcesRequest, v1.UpdateVideoResourcesResponse](
+			httpClient,
+			baseURL+CourseServiceUpdateVideoResourcesProcedure,
+			connect.WithSchema(courseServiceMethods.ByName("UpdateVideoResources")),
+			connect.WithClientOptions(opts...),
+		),
 		deleteVideo: connect.NewClient[v1.DeleteVideoRequest, v1.DeleteVideoResponse](
 			httpClient,
 			baseURL+CourseServiceDeleteVideoProcedure,
@@ -236,22 +247,23 @@ func NewCourseServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 
 // courseServiceClient implements CourseServiceClient.
 type courseServiceClient struct {
-	listCourseOptions *connect.Client[v1.ListCourseOptionsRequest, v1.ListCourseOptionsResponse]
-	listCourses       *connect.Client[v1.ListCoursesRequest, v1.ListCoursesResponse]
-	createCourse      *connect.Client[v1.CreateCourseRequest, v1.CreateCourseResponse]
-	getCourse         *connect.Client[v1.GetCourseRequest, v1.GetCourseResponse]
-	updateCourse      *connect.Client[v1.UpdateCourseRequest, v1.UpdateCourseResponse]
-	deleteCourse      *connect.Client[v1.DeleteCourseRequest, v1.DeleteCourseResponse]
-	parseVideoLink    *connect.Client[v1.ParseVideoLinkRequest, v1.ParseVideoLinkResponse]
-	getCurriculum     *connect.Client[v1.GetCurriculumRequest, v1.GetCurriculumResponse]
-	createVideo       *connect.Client[v1.CreateVideoRequest, v1.CreateVideoResponse]
-	reorderVideos     *connect.Client[v1.ReorderVideosRequest, v1.ReorderVideosResponse]
-	updateVideo       *connect.Client[v1.UpdateVideoRequest, v1.UpdateVideoResponse]
-	deleteVideo       *connect.Client[v1.DeleteVideoRequest, v1.DeleteVideoResponse]
-	createTask        *connect.Client[v1.CreateTaskRequest, v1.CreateTaskResponse]
-	reorderTasks      *connect.Client[v1.ReorderTasksRequest, v1.ReorderTasksResponse]
-	updateTask        *connect.Client[v1.UpdateTaskRequest, v1.UpdateTaskResponse]
-	deleteTask        *connect.Client[v1.DeleteTaskRequest, v1.DeleteTaskResponse]
+	listCourseOptions    *connect.Client[v1.ListCourseOptionsRequest, v1.ListCourseOptionsResponse]
+	listCourses          *connect.Client[v1.ListCoursesRequest, v1.ListCoursesResponse]
+	createCourse         *connect.Client[v1.CreateCourseRequest, v1.CreateCourseResponse]
+	getCourse            *connect.Client[v1.GetCourseRequest, v1.GetCourseResponse]
+	updateCourse         *connect.Client[v1.UpdateCourseRequest, v1.UpdateCourseResponse]
+	deleteCourse         *connect.Client[v1.DeleteCourseRequest, v1.DeleteCourseResponse]
+	parseVideoLink       *connect.Client[v1.ParseVideoLinkRequest, v1.ParseVideoLinkResponse]
+	getCurriculum        *connect.Client[v1.GetCurriculumRequest, v1.GetCurriculumResponse]
+	createVideo          *connect.Client[v1.CreateVideoRequest, v1.CreateVideoResponse]
+	reorderVideos        *connect.Client[v1.ReorderVideosRequest, v1.ReorderVideosResponse]
+	updateVideo          *connect.Client[v1.UpdateVideoRequest, v1.UpdateVideoResponse]
+	updateVideoResources *connect.Client[v1.UpdateVideoResourcesRequest, v1.UpdateVideoResourcesResponse]
+	deleteVideo          *connect.Client[v1.DeleteVideoRequest, v1.DeleteVideoResponse]
+	createTask           *connect.Client[v1.CreateTaskRequest, v1.CreateTaskResponse]
+	reorderTasks         *connect.Client[v1.ReorderTasksRequest, v1.ReorderTasksResponse]
+	updateTask           *connect.Client[v1.UpdateTaskRequest, v1.UpdateTaskResponse]
+	deleteTask           *connect.Client[v1.DeleteTaskRequest, v1.DeleteTaskResponse]
 }
 
 // ListCourseOptions calls lms.v1.CourseService.ListCourseOptions.
@@ -309,6 +321,11 @@ func (c *courseServiceClient) UpdateVideo(ctx context.Context, req *connect.Requ
 	return c.updateVideo.CallUnary(ctx, req)
 }
 
+// UpdateVideoResources calls lms.v1.CourseService.UpdateVideoResources.
+func (c *courseServiceClient) UpdateVideoResources(ctx context.Context, req *connect.Request[v1.UpdateVideoResourcesRequest]) (*connect.Response[v1.UpdateVideoResourcesResponse], error) {
+	return c.updateVideoResources.CallUnary(ctx, req)
+}
+
 // DeleteVideo calls lms.v1.CourseService.DeleteVideo.
 func (c *courseServiceClient) DeleteVideo(ctx context.Context, req *connect.Request[v1.DeleteVideoRequest]) (*connect.Response[v1.DeleteVideoResponse], error) {
 	return c.deleteVideo.CallUnary(ctx, req)
@@ -358,6 +375,8 @@ type CourseServiceHandler interface {
 	ReorderVideos(context.Context, *connect.Request[v1.ReorderVideosRequest]) (*connect.Response[v1.ReorderVideosResponse], error)
 	// Update a video
 	UpdateVideo(context.Context, *connect.Request[v1.UpdateVideoRequest]) (*connect.Response[v1.UpdateVideoResponse], error)
+	// Replace the links and files shown under a video
+	UpdateVideoResources(context.Context, *connect.Request[v1.UpdateVideoResourcesRequest]) (*connect.Response[v1.UpdateVideoResourcesResponse], error)
 	// Delete a video and its tasks
 	DeleteVideo(context.Context, *connect.Request[v1.DeleteVideoRequest]) (*connect.Response[v1.DeleteVideoResponse], error)
 	// Add a task under a video
@@ -447,6 +466,12 @@ func NewCourseServiceHandler(svc CourseServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(courseServiceMethods.ByName("UpdateVideo")),
 		connect.WithHandlerOptions(opts...),
 	)
+	courseServiceUpdateVideoResourcesHandler := connect.NewUnaryHandler(
+		CourseServiceUpdateVideoResourcesProcedure,
+		svc.UpdateVideoResources,
+		connect.WithSchema(courseServiceMethods.ByName("UpdateVideoResources")),
+		connect.WithHandlerOptions(opts...),
+	)
 	courseServiceDeleteVideoHandler := connect.NewUnaryHandler(
 		CourseServiceDeleteVideoProcedure,
 		svc.DeleteVideo,
@@ -501,6 +526,8 @@ func NewCourseServiceHandler(svc CourseServiceHandler, opts ...connect.HandlerOp
 			courseServiceReorderVideosHandler.ServeHTTP(w, r)
 		case CourseServiceUpdateVideoProcedure:
 			courseServiceUpdateVideoHandler.ServeHTTP(w, r)
+		case CourseServiceUpdateVideoResourcesProcedure:
+			courseServiceUpdateVideoResourcesHandler.ServeHTTP(w, r)
 		case CourseServiceDeleteVideoProcedure:
 			courseServiceDeleteVideoHandler.ServeHTTP(w, r)
 		case CourseServiceCreateTaskProcedure:
@@ -562,6 +589,10 @@ func (UnimplementedCourseServiceHandler) ReorderVideos(context.Context, *connect
 
 func (UnimplementedCourseServiceHandler) UpdateVideo(context.Context, *connect.Request[v1.UpdateVideoRequest]) (*connect.Response[v1.UpdateVideoResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lms.v1.CourseService.UpdateVideo is not implemented"))
+}
+
+func (UnimplementedCourseServiceHandler) UpdateVideoResources(context.Context, *connect.Request[v1.UpdateVideoResourcesRequest]) (*connect.Response[v1.UpdateVideoResourcesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lms.v1.CourseService.UpdateVideoResources is not implemented"))
 }
 
 func (UnimplementedCourseServiceHandler) DeleteVideo(context.Context, *connect.Request[v1.DeleteVideoRequest]) (*connect.Response[v1.DeleteVideoResponse], error) {

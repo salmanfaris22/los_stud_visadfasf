@@ -101,6 +101,10 @@ SET title = @title, description = @description, provider = @provider, provider_r
 WHERE id = @id
 RETURNING *;
 
+-- name: UpdateVideoResources :one
+UPDATE videos SET resources = @resources, updated_at = now() WHERE id = @id
+RETURNING *;
+
 -- name: DeleteVideo :exec
 DELETE FROM videos WHERE id = $1;
 

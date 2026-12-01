@@ -21,3 +21,4 @@ frontend/e2e/screenshots
 
 # STORAGE=disk uploads (local runs)
 backend/data/
+.next-prod

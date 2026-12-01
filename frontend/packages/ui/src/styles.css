@@ -304,3 +304,17 @@
 .prose-lms th { @apply bg-muted/60 px-3 py-2 text-left font-semibold; }
 .prose-lms td { @apply border-t px-3 py-2 text-left; }
 .prose-lms img { @apply my-4 rounded-xl border; }
+
+/*
+ * Student portal: Roboto like YouTube. The portal shell puts "yt-font" on <html>.
+ * Unlayered on purpose: it must beat the next/font class on <body> that sets --font-sans-family.
+ * Menus and dialogs render inside <body>, so they inherit it too.
+ */
+html.yt-font body {
+  --font-sans-family: var(--font-roboto);
+  font-feature-settings: normal;
+}
+html.yt-font .font-display {
+  font-stretch: normal;
+  letter-spacing: -0.01em;
+}

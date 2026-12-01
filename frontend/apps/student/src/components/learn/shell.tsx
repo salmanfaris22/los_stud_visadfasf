@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
-  ArrowRight, Award, BookOpen, CalendarDays, ClipboardList, Home, LogOut, Megaphone, Menu, PanelLeft, Search, User, Video,
+  ArrowRight, Award, BookOpen, CalendarDays, ClipboardList, Home, LogOut, Megaphone, PanelLeft, Search, User, Video,
 } from "lucide-react";
 import { NotificationBell } from "@lms/shared";
 import {
   Avatar, BrandMark, Button, Dialog, DialogContent, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
-  DropdownMenuTrigger, SheetContent, Skeleton, cn,
+  DropdownMenuTrigger, Skeleton, cn,
 } from "@lms/ui";
 import { AuthService, useRpcMutation } from "@lms/api-client";
 import { SessionProvider, useSession } from "@/lib/session";
@@ -24,7 +24,8 @@ const NAV = [
   { href: "/learn/announcements", label: "Announcements", icon: Megaphone },
 ];
 
-const MOBILE = [NAV[0]!, NAV[1]!, NAV[2]!, NAV[3]!, { href: "/learn/profile", label: "Profile", icon: User }];
+/** Bottom bar on phones. Profile and the other pages live in the avatar menu at the top right. */
+const MOBILE = [NAV[0]!, NAV[1]!, NAV[2]!, NAV[3]!];
 
 function isActive(path: string, href: string, exact?: boolean) {
   return exact ? path === href : path === href || path.startsWith(href + "/");
@@ -104,7 +105,6 @@ function Shell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const path = usePathname();
   const [mini, setMini] = React.useState(false);
-  const [drawer, setDrawer] = React.useState(false);
   const [jump, setJump] = React.useState(false);
   const watching = path.startsWith("/learn/watch");
 
@@ -114,6 +114,10 @@ function Shell({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     setMini(watching);
   }, [watching]);
+  React.useEffect(() => {
+    document.documentElement.classList.add("yt-font");
+    return () => document.documentElement.classList.remove("yt-font");
+  }, []);
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setJump((v) => !v); }
@@ -132,7 +136,6 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen pb-20 md:pb-0">
       <header className="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background px-3 sm:px-5">
         <Button variant="ghost" size="icon" className="hidden md:inline-flex" onClick={() => setMini(!mini)} aria-label="Collapse menu"><PanelLeft /></Button>
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setDrawer(true)} aria-label="Menu"><Menu /></Button>
         <Link href="/learn" className="mr-2 flex items-center gap-2.5 font-display text-[17px] font-extrabold">
           <BrandMark />
           <span className="hidden sm:inline">Ai school</span>
@@ -151,6 +154,8 @@ function Shell({ children }: { children: React.ReactNode }) {
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => router.push("/learn/profile")}><User /> Profile</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => router.push("/learn/certificates")}><Award /> Certificates</DropdownMenuItem>
+              <DropdownMenuItem className="md:hidden" onSelect={() => router.push("/learn/calendar")}><CalendarDays /> Calendar</DropdownMenuItem>
+              <DropdownMenuItem className="md:hidden" onSelect={() => router.push("/learn/announcements")}><Megaphone /> Announcements</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => router.push("/")}><Home /> Website</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem destructive onSelect={logout}><LogOut /> Sign out</DropdownMenuItem>
@@ -171,15 +176,9 @@ function Shell({ children }: { children: React.ReactNode }) {
         </aside>
         <main className={cn("min-w-0 flex-1 px-4 pb-12 sm:px-6 lg:px-8", watching ? "pt-4" : "pt-7")}>{children}</main>
       </div>
-      <Dialog open={drawer} onOpenChange={setDrawer}>
-        <SheetContent side="left">
-          <div className="mb-2 flex items-center gap-2.5 px-2 pt-1 font-display text-lg font-extrabold"><BrandMark /> Ai school</div>
-          <SideNav onNavigate={() => setDrawer(false)} id="drawer" />
-        </SheetContent>
-      </Dialog>
       <QuickJump open={jump} onOpenChange={setJump} />
       <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-3 md:hidden">
-        <div className="pointer-events-auto grid grid-cols-5 rounded-full border bg-card/95 p-1 shadow-xl backdrop-blur">
+        <div className="pointer-events-auto grid grid-cols-4 rounded-full border bg-card/95 p-1 shadow-xl backdrop-blur">
         {MOBILE.map((n) => {
           const active = isActive(path, n.href, n.href === "/learn");
           return (

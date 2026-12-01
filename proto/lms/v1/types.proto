@@ -1504,7 +1504,7 @@ message PlaylistItem {
 }
 
 message PresignInput {
-  string purpose = 1 [(buf.validate.field).string = {in: ["submission", "comment", "avatar", "thumbnail", "cms", "blog", "certificate"]}];
+  string purpose = 1 [(buf.validate.field).string = {in: ["submission", "comment", "avatar", "thumbnail", "cms", "blog", "certificate", "resource"]}];
   string file_name = 2 [(buf.validate.field).string = {min_len: 1, max_len: 200}];
   string mime = 3 [(buf.validate.field).string = {min_len: 3, max_len: 120}];
   int32 size = 4 [(buf.validate.field).int32 = {gte: 1}];
@@ -2231,6 +2231,8 @@ message Video {
   int32 duration_seconds = 11;
   bool is_preview = 12;
   repeated Task tasks = 13;
+  // Extra material for the lesson: links and files shown under the video.
+  repeated VideoResource resources = 14;
 }
 
 message VideoComment {
@@ -2273,6 +2275,20 @@ message VideoLink {
 message VideoLinkInput {
   string provider = 1 [(buf.validate.field).string = {in: ["youtube", "vimeo", "bunny", "cloudflare"]}];
   string url = 2 [(buf.validate.field).string = {min_len: 3, max_len: 600}];
+}
+
+// VideoResource is one link or file given with a lesson (slides, templates, prompts, downloads).
+message VideoResource {
+  string title = 1 [(buf.validate.field).string = {min_len: 1, max_len: 200}];
+  // http(s) link, or the URL of an uploaded file
+  string url = 2 [(buf.validate.field).string = {min_len: 1, max_len: 1000}];
+  // file = uploaded by staff; link = any web page
+  string kind = 3 [(buf.validate.field).string = {in: ["link", "file"]}];
+}
+
+// VideoResourcesInput replaces the whole resource list of a video.
+message VideoResourcesInput {
+  repeated VideoResource resources = 1 [(buf.validate.field).repeated = {max_items: 30}];
 }
 
 message WaBroadcast {

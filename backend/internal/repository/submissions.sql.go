@@ -7,6 +7,7 @@ package repository
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"github.com/google/uuid"
@@ -668,7 +669,7 @@ func (q *Queries) MyApprovedTaskIDs(ctx context.Context, studentID uuid.UUID) ([
 }
 
 const myCourseVideos = `-- name: MyCourseVideos :many
-SELECT v.id, v.course_id, v.position, v.title, v.description, v.provider, v.provider_ref, v.source_url, v.duration_seconds, v.is_preview, v.created_at, v.updated_at, v.archived_at,
+SELECT v.id, v.course_id, v.position, v.title, v.description, v.provider, v.provider_ref, v.source_url, v.duration_seconds, v.is_preview, v.created_at, v.updated_at, v.archived_at, v.resources,
        (SELECT count(*) FROM tasks t WHERE t.video_id = v.id)::int AS task_count,
        (SELECT count(DISTINCT s.task_id) FROM submissions s JOIN tasks t ON t.id = s.task_id
          WHERE t.video_id = v.id AND s.student_id = $1 AND s.status = 'approved')::int AS approved_count
@@ -685,21 +686,22 @@ type MyCourseVideosParams struct {
 }
 
 type MyCourseVideosRow struct {
-	ID              uuid.UUID  `json:"id"`
-	CourseID        uuid.UUID  `json:"course_id"`
-	Position        int32      `json:"position"`
-	Title           string     `json:"title"`
-	Description     string     `json:"description"`
-	Provider        string     `json:"provider"`
-	ProviderRef     string     `json:"provider_ref"`
-	SourceUrl       string     `json:"source_url"`
-	DurationSeconds int32      `json:"duration_seconds"`
-	IsPreview       bool       `json:"is_preview"`
-	CreatedAt       time.Time  `json:"created_at"`
-	UpdatedAt       time.Time  `json:"updated_at"`
-	ArchivedAt      *time.Time `json:"archived_at"`
-	TaskCount       int32      `json:"task_count"`
-	ApprovedCount   int32      `json:"approved_count"`
+	ID              uuid.UUID       `json:"id"`
+	CourseID        uuid.UUID       `json:"course_id"`
+	Position        int32           `json:"position"`
+	Title           string          `json:"title"`
+	Description     string          `json:"description"`
+	Provider        string          `json:"provider"`
+	ProviderRef     string          `json:"provider_ref"`
+	SourceUrl       string          `json:"source_url"`
+	DurationSeconds int32           `json:"duration_seconds"`
+	IsPreview       bool            `json:"is_preview"`
+	CreatedAt       time.Time       `json:"created_at"`
+	UpdatedAt       time.Time       `json:"updated_at"`
+	ArchivedAt      *time.Time      `json:"archived_at"`
+	Resources       json.RawMessage `json:"resources"`
+	TaskCount       int32           `json:"task_count"`
+	ApprovedCount   int32           `json:"approved_count"`
 }
 
 func (q *Queries) MyCourseVideos(ctx context.Context, arg MyCourseVideosParams) ([]MyCourseVideosRow, error) {
@@ -725,6 +727,7 @@ func (q *Queries) MyCourseVideos(ctx context.Context, arg MyCourseVideosParams) 
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.ArchivedAt,
+			&i.Resources,
 			&i.TaskCount,
 			&i.ApprovedCount,
 		); err != nil {

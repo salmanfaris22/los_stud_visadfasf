@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import { Instrument_Serif, Mona_Sans, Roboto } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { SITE_URL, getSite } from "@/lib/server-api";
 
 // Mona Sans with its width axis: headings use the Expanded cut (font-stretch 125%).
 const sans = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans-family", display: "swap" });
+// Roboto (YouTube's font) for the student portal; switched on by the "yt-font" class on <html>.
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-roboto", display: "swap" });
+// Instrument Serif for the website's big editorial headlines (normal + italic).
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-family", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -39,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style>{`:root,.dark{--signal:${brand};--signal-strong:color-mix(in oklab,${brand} 88%,#000);--signal-foreground:${textOn(brand)}}`}</style>
         )}
       </head>
-      <body className={`${sans.variable} font-sans`}>
+      <body className={`${sans.variable} ${roboto.variable} ${serif.variable} font-sans`} suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>

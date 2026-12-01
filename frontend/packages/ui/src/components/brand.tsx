@@ -17,14 +17,27 @@ export function MsLetters({ className }: { className?: string }) {
   );
 }
 
-/** Brand mark: the "MS" logo on a rounded brand-blue tile (same art as the favicon). */
+/**
+ * Brand mark: the "MS" letters on their own, no tile. They take the text colour
+ * (white on dark pages, near-black on light ones). The favicon keeps the blue tile.
+ */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 100 100" className={cn("size-8 shrink-0", className)}>
-      <rect width="100" height="100" rx="22" fill={BRAND_BLUE} />
-      <svg x="14" y="14" width="72" height="72" viewBox={MS_MARK_VIEWBOX}>
-        <path fill="#fff" d={MS_MARK_PATH} />
-      </svg>
+    <svg aria-hidden viewBox={MS_MARK_VIEWBOX} className={cn("h-6 w-auto shrink-0 text-foreground", className)}>
+      <path fill="currentColor" d={MS_MARK_PATH} />
     </svg>
+  );
+}
+
+/**
+ * Full logo lockup: the "MS" letters with "Ai school" spaced out underneath, like the brand artwork.
+ * Takes the text colour, so it works on light and dark backgrounds.
+ */
+export function BrandLockup({ className }: { className?: string }) {
+  return (
+    <span role="img" aria-label="MS Ai school" className={cn("inline-flex shrink-0 flex-col items-center text-foreground", className)}>
+      <MsLetters className="h-[26px] w-[43px]" />
+      <span aria-hidden className="mt-[4px] pl-[0.42em] text-[11px] leading-none font-normal tracking-[0.42em] whitespace-nowrap">Ai school</span>
+    </span>
   );
 }

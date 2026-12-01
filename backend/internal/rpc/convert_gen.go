@@ -6770,6 +6770,9 @@ func videoToPB(v dto.Video) *lmsv1.Video {
 	for _, x := range v.Tasks {
 		m.Tasks = append(m.Tasks, taskToPB(x))
 	}
+	for _, x := range v.Resources {
+		m.Resources = append(m.Resources, videoResourceToPB(x))
+	}
 	return m
 }
 
@@ -6795,6 +6798,12 @@ func videoFromPB(m *lmsv1.Video) dto.Video {
 	}
 	if v.Tasks == nil {
 		v.Tasks = []dto.Task{}
+	}
+	for _, x := range m.GetResources() {
+		v.Resources = append(v.Resources, videoResourceFromPB(x))
+	}
+	if v.Resources == nil {
+		v.Resources = []dto.VideoResource{}
 	}
 	return v
 }
@@ -6922,6 +6931,47 @@ func videoLinkInputFromPB(m *lmsv1.VideoLinkInput) dto.VideoLinkInput {
 	}
 	v.Provider = m.GetProvider()
 	v.URL = m.GetUrl()
+	return v
+}
+
+func videoResourceToPB(v dto.VideoResource) *lmsv1.VideoResource {
+	m := &lmsv1.VideoResource{}
+	m.Title = v.Title
+	m.Url = v.URL
+	m.Kind = v.Kind
+	return m
+}
+
+func videoResourceFromPB(m *lmsv1.VideoResource) dto.VideoResource {
+	var v dto.VideoResource
+	if m == nil {
+		return v
+	}
+	v.Title = m.GetTitle()
+	v.URL = m.GetUrl()
+	v.Kind = m.GetKind()
+	return v
+}
+
+func videoResourcesInputToPB(v dto.VideoResourcesInput) *lmsv1.VideoResourcesInput {
+	m := &lmsv1.VideoResourcesInput{}
+	for _, x := range v.Resources {
+		m.Resources = append(m.Resources, videoResourceToPB(x))
+	}
+	return m
+}
+
+func videoResourcesInputFromPB(m *lmsv1.VideoResourcesInput) dto.VideoResourcesInput {
+	var v dto.VideoResourcesInput
+	if m == nil {
+		return v
+	}
+	for _, x := range m.GetResources() {
+		v.Resources = append(v.Resources, videoResourceFromPB(x))
+	}
+	if v.Resources == nil {
+		v.Resources = []dto.VideoResource{}
+	}
 	return v
 }
 

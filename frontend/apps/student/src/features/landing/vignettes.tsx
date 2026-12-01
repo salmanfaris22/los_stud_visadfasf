@@ -16,16 +16,16 @@ function PlayGlyph({ className }: { className?: string }) {
 
 function VideoVignette({ wide }: { wide?: boolean }) {
   const playlist: { title: string; time: string; state: "done" | "now" | "next" }[] = [
-    { title: "Setting up Go", time: "6:20", state: "done" },
-    { title: "Your first handler", time: "9:05", state: "done" },
-    { title: "Routing", time: "11:30", state: "now" },
-    { title: "Middleware", time: "8:42", state: "next" },
+    { title: "Your first AI video", time: "6:20", state: "done" },
+    { title: "Scripts with Claude", time: "9:05", state: "done" },
+    { title: "AI voiceovers", time: "11:30", state: "now" },
+    { title: "Editing & captions", time: "8:42", state: "next" },
   ];
   return (
     <div className="flex h-full gap-4">
-      <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl bg-[#1c1830]">
+      <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1f56d6] to-[#0b1f4d]">
         <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_15%,rgb(139_107_255/0.5),transparent_70%),radial-gradient(60%_60%_at_90%_100%,rgb(232_103_156/0.35),transparent_70%)]" />
-        <span className="absolute top-3 left-3 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">Lesson 3: Routing</span>
+        <span className="absolute top-3 left-3 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">Lesson 3: AI voiceovers</span>
         <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg">
           <PlayGlyph className="ml-1 size-5 fill-[var(--site-violet)]" />
         </span>
@@ -56,14 +56,14 @@ function ReviewVignette() {
     <div className="flex h-full flex-col justify-center gap-3">
       <div className="rounded-2xl border bg-card p-3.5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[13px] font-semibold">Share your repo</span>
+          <span className="truncate text-[13px] font-semibold">Submit your reel</span>
           <span className="shrink-0 rounded-full bg-success/12 px-2 py-0.5 text-[11px] font-semibold text-success">Approved</span>
         </div>
-        <div className="mt-2 flex items-center gap-2 rounded-xl bg-muted px-2.5 py-1.5 text-[11px] text-muted-foreground"><Link2 className="size-3.5 shrink-0" /><span className="truncate">github.com/priya/todo-api</span></div>
+        <div className="mt-2 flex items-center gap-2 rounded-xl bg-muted px-2.5 py-1.5 text-[11px] text-muted-foreground"><Link2 className="size-3.5 shrink-0" /><span className="truncate">drive.google.com/priya/final-reel</span></div>
       </div>
       <div className="flex items-end gap-2">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#bfe3ff] to-[#9db8ff] text-[11px] font-bold text-[#1f2b5c]">AK</span>
-        <div className="rounded-2xl rounded-bl-md bg-[var(--site-violet)] px-3 py-2 text-[12px] leading-snug text-white">Clean handlers, good tests. 9/10</div>
+        <div className="rounded-2xl rounded-bl-md bg-[var(--site-violet)] px-3 py-2 text-[12px] leading-snug text-white">Great hook and pacing. 9/10</div>
       </div>
     </div>
   );
@@ -71,8 +71,8 @@ function ReviewVignette() {
 
 function LiveVignette() {
   const rows = [
-    { day: "Thu", date: "14", title: "Live Q&A", time: "7:00 PM on Google Meet", join: true },
-    { day: "Sat", date: "16", title: "Project review", time: "10:30 AM in the classroom", join: false },
+    { day: "Thu", date: "14", title: "Live: AI editing", time: "7:00 PM on Google Meet", join: true },
+    { day: "Sat", date: "16", title: "Portfolio review", time: "10:30 AM in the classroom", join: false },
   ];
   return (
     <div className="flex h-full flex-col justify-center gap-2.5">
@@ -100,10 +100,10 @@ function ProgressVignette({ wide }: { wide?: boolean }) {
   const r = 40;
   const c = 2 * Math.PI * r;
   const rows: { label: string; state: "done" | "review" | "todo" }[] = [
-    { label: "Lesson 1 task", state: "done" },
-    { label: "Lesson 2 task", state: "done" },
-    { label: "Lesson 3 task", state: "review" },
-    { label: "Lesson 4 task", state: "todo" },
+    { label: "Storyboard", state: "done" },
+    { label: "AI voiceover", state: "done" },
+    { label: "Edited reel", state: "review" },
+    { label: "Final ad", state: "todo" },
   ];
   return (
     <div className="flex h-full items-center gap-5">
@@ -129,7 +129,7 @@ function ProgressVignette({ wide }: { wide?: boolean }) {
   );
 }
 
-/** Minutes learned per day this week; today is the violet bar. */
+/** Minutes learned per day this week; today is the highlighted bar. */
 function WeekChart() {
   const days = [
     { d: "M", v: 40 }, { d: "T", v: 65 }, { d: "W", v: 30 }, { d: "T", v: 85, today: true }, { d: "F", v: 0 }, { d: "S", v: 0 }, { d: "S", v: 0 },
@@ -162,7 +162,7 @@ function CertificateVignette() {
         <div className="rounded-xl border border-dashed border-[var(--site-violet-line)] p-3.5">
           <div className="text-[11px] font-semibold text-[var(--site-violet)]">Certificate of completion</div>
           <div className="mt-1 text-[16px] font-bold">Priya Nair</div>
-          <div className="text-[11px] text-muted-foreground">Go Backend Mastery</div>
+          <div className="text-[11px] text-muted-foreground">AI Video Production</div>
           <div className="mt-3 flex items-end justify-between">
             <span className="grid grid-cols-7 gap-[2px] rounded-md bg-white p-1 ring-1 ring-black/5" aria-hidden>
               {Array.from({ length: 49 }, (_, i) => <span key={i} className={cn("size-[5px] rounded-[1px]", QR[i] === "1" ? "bg-[#19171f]" : "bg-transparent")} />)}
@@ -184,8 +184,9 @@ function BatchVignette() {
   ];
   return (
     <div className="grid h-full content-center gap-3 sm:grid-cols-2">
-      {batches.map((b) => (
-        <div key={b.name} className="rounded-2xl border bg-card p-4">
+      {batches.map((b, i) => (
+        // phones: only the first batch fits the card's picture area
+        <div key={b.name} className={cn("rounded-2xl border bg-card p-4", i > 0 && "max-sm:hidden")}>
           <div className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-full bg-[var(--site-violet-soft)] text-[var(--site-violet)]"><b.icon className="size-4" /></span>
             <span className="text-[14px] font-semibold">{b.name}</span>

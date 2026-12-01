@@ -1048,6 +1048,102 @@ func (x *UpdateVideoResponse) GetVideo() *Video {
 	return nil
 }
 
+type UpdateVideoResourcesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Input         *VideoResourcesInput   `protobuf:"bytes,2,opt,name=input,proto3" json:"input,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateVideoResourcesRequest) Reset() {
+	*x = UpdateVideoResourcesRequest{}
+	mi := &file_lms_v1_courses_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateVideoResourcesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateVideoResourcesRequest) ProtoMessage() {}
+
+func (x *UpdateVideoResourcesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_courses_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateVideoResourcesRequest.ProtoReflect.Descriptor instead.
+func (*UpdateVideoResourcesRequest) Descriptor() ([]byte, []int) {
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *UpdateVideoResourcesRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateVideoResourcesRequest) GetInput() *VideoResourcesInput {
+	if x != nil {
+		return x.Input
+	}
+	return nil
+}
+
+type UpdateVideoResourcesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Video         *Video                 `protobuf:"bytes,1,opt,name=video,proto3" json:"video,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateVideoResourcesResponse) Reset() {
+	*x = UpdateVideoResourcesResponse{}
+	mi := &file_lms_v1_courses_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateVideoResourcesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateVideoResourcesResponse) ProtoMessage() {}
+
+func (x *UpdateVideoResourcesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_courses_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateVideoResourcesResponse.ProtoReflect.Descriptor instead.
+func (*UpdateVideoResourcesResponse) Descriptor() ([]byte, []int) {
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *UpdateVideoResourcesResponse) GetVideo() *Video {
+	if x != nil {
+		return x.Video
+	}
+	return nil
+}
+
 type DeleteVideoRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1057,7 +1153,7 @@ type DeleteVideoRequest struct {
 
 func (x *DeleteVideoRequest) Reset() {
 	*x = DeleteVideoRequest{}
-	mi := &file_lms_v1_courses_proto_msgTypes[22]
+	mi := &file_lms_v1_courses_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1069,7 +1165,7 @@ func (x *DeleteVideoRequest) String() string {
 func (*DeleteVideoRequest) ProtoMessage() {}
 
 func (x *DeleteVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[22]
+	mi := &file_lms_v1_courses_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1082,7 +1178,7 @@ func (x *DeleteVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVideoRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVideoRequest) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{22}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DeleteVideoRequest) GetId() string {
@@ -1100,7 +1196,7 @@ type DeleteVideoResponse struct {
 
 func (x *DeleteVideoResponse) Reset() {
 	*x = DeleteVideoResponse{}
-	mi := &file_lms_v1_courses_proto_msgTypes[23]
+	mi := &file_lms_v1_courses_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1112,7 +1208,7 @@ func (x *DeleteVideoResponse) String() string {
 func (*DeleteVideoResponse) ProtoMessage() {}
 
 func (x *DeleteVideoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[23]
+	mi := &file_lms_v1_courses_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1125,7 +1221,7 @@ func (x *DeleteVideoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVideoResponse.ProtoReflect.Descriptor instead.
 func (*DeleteVideoResponse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{23}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{25}
 }
 
 type CreateTaskRequest struct {
@@ -1138,7 +1234,7 @@ type CreateTaskRequest struct {
 
 func (x *CreateTaskRequest) Reset() {
 	*x = CreateTaskRequest{}
-	mi := &file_lms_v1_courses_proto_msgTypes[24]
+	mi := &file_lms_v1_courses_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1150,7 +1246,7 @@ func (x *CreateTaskRequest) String() string {
 func (*CreateTaskRequest) ProtoMessage() {}
 
 func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[24]
+	mi := &file_lms_v1_courses_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1163,7 +1259,7 @@ func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskRequest.ProtoReflect.Descriptor instead.
 func (*CreateTaskRequest) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{24}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateTaskRequest) GetVideoId() string {
@@ -1189,7 +1285,7 @@ type CreateTaskResponse struct {
 
 func (x *CreateTaskResponse) Reset() {
 	*x = CreateTaskResponse{}
-	mi := &file_lms_v1_courses_proto_msgTypes[25]
+	mi := &file_lms_v1_courses_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1201,7 +1297,7 @@ func (x *CreateTaskResponse) String() string {
 func (*CreateTaskResponse) ProtoMessage() {}
 
 func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[25]
+	mi := &file_lms_v1_courses_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1214,7 +1310,7 @@ func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskResponse.ProtoReflect.Descriptor instead.
 func (*CreateTaskResponse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{25}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CreateTaskResponse) GetTask() *Task {
@@ -1234,7 +1330,7 @@ type ReorderTasksRequest struct {
 
 func (x *ReorderTasksRequest) Reset() {
 	*x = ReorderTasksRequest{}
-	mi := &file_lms_v1_courses_proto_msgTypes[26]
+	mi := &file_lms_v1_courses_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1246,7 +1342,7 @@ func (x *ReorderTasksRequest) String() string {
 func (*ReorderTasksRequest) ProtoMessage() {}
 
 func (x *ReorderTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[26]
+	mi := &file_lms_v1_courses_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1259,7 +1355,7 @@ func (x *ReorderTasksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderTasksRequest.ProtoReflect.Descriptor instead.
 func (*ReorderTasksRequest) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{26}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ReorderTasksRequest) GetVideoId() string {
@@ -1284,7 +1380,7 @@ type ReorderTasksResponse struct {
 
 func (x *ReorderTasksResponse) Reset() {
 	*x = ReorderTasksResponse{}
-	mi := &file_lms_v1_courses_proto_msgTypes[27]
+	mi := &file_lms_v1_courses_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1296,7 +1392,7 @@ func (x *ReorderTasksResponse) String() string {
 func (*ReorderTasksResponse) ProtoMessage() {}
 
 func (x *ReorderTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[27]
+	mi := &file_lms_v1_courses_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1309,7 +1405,7 @@ func (x *ReorderTasksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderTasksResponse.ProtoReflect.Descriptor instead.
 func (*ReorderTasksResponse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{27}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{29}
 }
 
 type UpdateTaskRequest struct {
@@ -1322,7 +1418,7 @@ type UpdateTaskRequest struct {
 
 func (x *UpdateTaskRequest) Reset() {
 	*x = UpdateTaskRequest{}
-	mi := &file_lms_v1_courses_proto_msgTypes[28]
+	mi := &file_lms_v1_courses_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1334,7 +1430,7 @@ func (x *UpdateTaskRequest) String() string {
 func (*UpdateTaskRequest) ProtoMessage() {}
 
 func (x *UpdateTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[28]
+	mi := &file_lms_v1_courses_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1347,7 +1443,7 @@ func (x *UpdateTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTaskRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTaskRequest) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{28}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *UpdateTaskRequest) GetId() string {
@@ -1373,7 +1469,7 @@ type UpdateTaskResponse struct {
 
 func (x *UpdateTaskResponse) Reset() {
 	*x = UpdateTaskResponse{}
-	mi := &file_lms_v1_courses_proto_msgTypes[29]
+	mi := &file_lms_v1_courses_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1385,7 +1481,7 @@ func (x *UpdateTaskResponse) String() string {
 func (*UpdateTaskResponse) ProtoMessage() {}
 
 func (x *UpdateTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[29]
+	mi := &file_lms_v1_courses_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1398,7 +1494,7 @@ func (x *UpdateTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTaskResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTaskResponse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{29}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *UpdateTaskResponse) GetTask() *Task {
@@ -1417,7 +1513,7 @@ type DeleteTaskRequest struct {
 
 func (x *DeleteTaskRequest) Reset() {
 	*x = DeleteTaskRequest{}
-	mi := &file_lms_v1_courses_proto_msgTypes[30]
+	mi := &file_lms_v1_courses_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1429,7 +1525,7 @@ func (x *DeleteTaskRequest) String() string {
 func (*DeleteTaskRequest) ProtoMessage() {}
 
 func (x *DeleteTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[30]
+	mi := &file_lms_v1_courses_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1442,7 +1538,7 @@ func (x *DeleteTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTaskRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTaskRequest) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{30}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *DeleteTaskRequest) GetId() string {
@@ -1460,7 +1556,7 @@ type DeleteTaskResponse struct {
 
 func (x *DeleteTaskResponse) Reset() {
 	*x = DeleteTaskResponse{}
-	mi := &file_lms_v1_courses_proto_msgTypes[31]
+	mi := &file_lms_v1_courses_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1472,7 +1568,7 @@ func (x *DeleteTaskResponse) String() string {
 func (*DeleteTaskResponse) ProtoMessage() {}
 
 func (x *DeleteTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_courses_proto_msgTypes[31]
+	mi := &file_lms_v1_courses_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1485,7 +1581,7 @@ func (x *DeleteTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTaskResponse.ProtoReflect.Descriptor instead.
 func (*DeleteTaskResponse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_courses_proto_rawDescGZIP(), []int{31}
+	return file_lms_v1_courses_proto_rawDescGZIP(), []int{33}
 }
 
 var File_lms_v1_courses_proto protoreflect.FileDescriptor
@@ -1545,6 +1641,11 @@ const file_lms_v1_courses_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x120\n" +
 	"\x05input\x18\x02 \x01(\v2\x12.lms.v1.VideoInputB\x06\xbaH\x03\xc8\x01\x01R\x05input\":\n" +
 	"\x13UpdateVideoResponse\x12#\n" +
+	"\x05video\x18\x01 \x01(\v2\r.lms.v1.VideoR\x05video\"r\n" +
+	"\x1bUpdateVideoResourcesRequest\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x129\n" +
+	"\x05input\x18\x02 \x01(\v2\x1b.lms.v1.VideoResourcesInputB\x06\xbaH\x03\xc8\x01\x01R\x05input\"C\n" +
+	"\x1cUpdateVideoResourcesResponse\x12#\n" +
 	"\x05video\x18\x01 \x01(\v2\r.lms.v1.VideoR\x05video\".\n" +
 	"\x12DeleteVideoRequest\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x15\n" +
@@ -1565,7 +1666,7 @@ const file_lms_v1_courses_proto_rawDesc = "" +
 	"\x04task\x18\x01 \x01(\v2\f.lms.v1.TaskR\x04task\"-\n" +
 	"\x11DeleteTaskRequest\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\"\x14\n" +
-	"\x12DeleteTaskResponse2\x9d\f\n" +
+	"\x12DeleteTaskResponse2\x97\r\n" +
 	"\rCourseService\x12c\n" +
 	"\x11ListCourseOptions\x12 .lms.v1.ListCourseOptionsRequest\x1a!.lms.v1.ListCourseOptionsResponse\"\t\xaa\xbb\x18\x02 \x01\x90\x02\x01\x12`\n" +
 	"\vListCourses\x12\x1a.lms.v1.ListCoursesRequest\x1a\x1b.lms.v1.ListCoursesResponse\"\x18\xaa\xbb\x18\x11*\x0f\n" +
@@ -1586,6 +1687,8 @@ const file_lms_v1_courses_proto_rawDesc = "" +
 	"\rReorderVideos\x12\x1c.lms.v1.ReorderVideosRequest\x1a\x1d.lms.v1.ReorderVideosResponse\"\x15\xaa\xbb\x18\x11*\x0f\n" +
 	"\acourses\x12\x04edit\x12]\n" +
 	"\vUpdateVideo\x12\x1a.lms.v1.UpdateVideoRequest\x1a\x1b.lms.v1.UpdateVideoResponse\"\x15\xaa\xbb\x18\x11*\x0f\n" +
+	"\acourses\x12\x04edit\x12x\n" +
+	"\x14UpdateVideoResources\x12#.lms.v1.UpdateVideoResourcesRequest\x1a$.lms.v1.UpdateVideoResourcesResponse\"\x15\xaa\xbb\x18\x11*\x0f\n" +
 	"\acourses\x12\x04edit\x12_\n" +
 	"\vDeleteVideo\x12\x1a.lms.v1.DeleteVideoRequest\x1a\x1b.lms.v1.DeleteVideoResponse\"\x17\xaa\xbb\x18\x13*\x11\n" +
 	"\acourses\x12\x06delete\x12\\\n" +
@@ -1615,106 +1718,113 @@ func file_lms_v1_courses_proto_rawDescGZIP() []byte {
 	return file_lms_v1_courses_proto_rawDescData
 }
 
-var file_lms_v1_courses_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_lms_v1_courses_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_lms_v1_courses_proto_goTypes = []any{
-	(*ListCourseOptionsRequest)(nil),  // 0: lms.v1.ListCourseOptionsRequest
-	(*ListCourseOptionsResponse)(nil), // 1: lms.v1.ListCourseOptionsResponse
-	(*ListCoursesRequest)(nil),        // 2: lms.v1.ListCoursesRequest
-	(*ListCoursesResponse)(nil),       // 3: lms.v1.ListCoursesResponse
-	(*CreateCourseRequest)(nil),       // 4: lms.v1.CreateCourseRequest
-	(*CreateCourseResponse)(nil),      // 5: lms.v1.CreateCourseResponse
-	(*GetCourseRequest)(nil),          // 6: lms.v1.GetCourseRequest
-	(*GetCourseResponse)(nil),         // 7: lms.v1.GetCourseResponse
-	(*UpdateCourseRequest)(nil),       // 8: lms.v1.UpdateCourseRequest
-	(*UpdateCourseResponse)(nil),      // 9: lms.v1.UpdateCourseResponse
-	(*DeleteCourseRequest)(nil),       // 10: lms.v1.DeleteCourseRequest
-	(*DeleteCourseResponse)(nil),      // 11: lms.v1.DeleteCourseResponse
-	(*ParseVideoLinkRequest)(nil),     // 12: lms.v1.ParseVideoLinkRequest
-	(*ParseVideoLinkResponse)(nil),    // 13: lms.v1.ParseVideoLinkResponse
-	(*GetCurriculumRequest)(nil),      // 14: lms.v1.GetCurriculumRequest
-	(*GetCurriculumResponse)(nil),     // 15: lms.v1.GetCurriculumResponse
-	(*CreateVideoRequest)(nil),        // 16: lms.v1.CreateVideoRequest
-	(*CreateVideoResponse)(nil),       // 17: lms.v1.CreateVideoResponse
-	(*ReorderVideosRequest)(nil),      // 18: lms.v1.ReorderVideosRequest
-	(*ReorderVideosResponse)(nil),     // 19: lms.v1.ReorderVideosResponse
-	(*UpdateVideoRequest)(nil),        // 20: lms.v1.UpdateVideoRequest
-	(*UpdateVideoResponse)(nil),       // 21: lms.v1.UpdateVideoResponse
-	(*DeleteVideoRequest)(nil),        // 22: lms.v1.DeleteVideoRequest
-	(*DeleteVideoResponse)(nil),       // 23: lms.v1.DeleteVideoResponse
-	(*CreateTaskRequest)(nil),         // 24: lms.v1.CreateTaskRequest
-	(*CreateTaskResponse)(nil),        // 25: lms.v1.CreateTaskResponse
-	(*ReorderTasksRequest)(nil),       // 26: lms.v1.ReorderTasksRequest
-	(*ReorderTasksResponse)(nil),      // 27: lms.v1.ReorderTasksResponse
-	(*UpdateTaskRequest)(nil),         // 28: lms.v1.UpdateTaskRequest
-	(*UpdateTaskResponse)(nil),        // 29: lms.v1.UpdateTaskResponse
-	(*DeleteTaskRequest)(nil),         // 30: lms.v1.DeleteTaskRequest
-	(*DeleteTaskResponse)(nil),        // 31: lms.v1.DeleteTaskResponse
-	(*CourseOption)(nil),              // 32: lms.v1.CourseOption
-	(*Course)(nil),                    // 33: lms.v1.Course
-	(*CourseInput)(nil),               // 34: lms.v1.CourseInput
-	(*VideoLinkInput)(nil),            // 35: lms.v1.VideoLinkInput
-	(*VideoLink)(nil),                 // 36: lms.v1.VideoLink
-	(*Video)(nil),                     // 37: lms.v1.Video
-	(*VideoInput)(nil),                // 38: lms.v1.VideoInput
-	(*TaskInput)(nil),                 // 39: lms.v1.TaskInput
-	(*Task)(nil),                      // 40: lms.v1.Task
+	(*ListCourseOptionsRequest)(nil),     // 0: lms.v1.ListCourseOptionsRequest
+	(*ListCourseOptionsResponse)(nil),    // 1: lms.v1.ListCourseOptionsResponse
+	(*ListCoursesRequest)(nil),           // 2: lms.v1.ListCoursesRequest
+	(*ListCoursesResponse)(nil),          // 3: lms.v1.ListCoursesResponse
+	(*CreateCourseRequest)(nil),          // 4: lms.v1.CreateCourseRequest
+	(*CreateCourseResponse)(nil),         // 5: lms.v1.CreateCourseResponse
+	(*GetCourseRequest)(nil),             // 6: lms.v1.GetCourseRequest
+	(*GetCourseResponse)(nil),            // 7: lms.v1.GetCourseResponse
+	(*UpdateCourseRequest)(nil),          // 8: lms.v1.UpdateCourseRequest
+	(*UpdateCourseResponse)(nil),         // 9: lms.v1.UpdateCourseResponse
+	(*DeleteCourseRequest)(nil),          // 10: lms.v1.DeleteCourseRequest
+	(*DeleteCourseResponse)(nil),         // 11: lms.v1.DeleteCourseResponse
+	(*ParseVideoLinkRequest)(nil),        // 12: lms.v1.ParseVideoLinkRequest
+	(*ParseVideoLinkResponse)(nil),       // 13: lms.v1.ParseVideoLinkResponse
+	(*GetCurriculumRequest)(nil),         // 14: lms.v1.GetCurriculumRequest
+	(*GetCurriculumResponse)(nil),        // 15: lms.v1.GetCurriculumResponse
+	(*CreateVideoRequest)(nil),           // 16: lms.v1.CreateVideoRequest
+	(*CreateVideoResponse)(nil),          // 17: lms.v1.CreateVideoResponse
+	(*ReorderVideosRequest)(nil),         // 18: lms.v1.ReorderVideosRequest
+	(*ReorderVideosResponse)(nil),        // 19: lms.v1.ReorderVideosResponse
+	(*UpdateVideoRequest)(nil),           // 20: lms.v1.UpdateVideoRequest
+	(*UpdateVideoResponse)(nil),          // 21: lms.v1.UpdateVideoResponse
+	(*UpdateVideoResourcesRequest)(nil),  // 22: lms.v1.UpdateVideoResourcesRequest
+	(*UpdateVideoResourcesResponse)(nil), // 23: lms.v1.UpdateVideoResourcesResponse
+	(*DeleteVideoRequest)(nil),           // 24: lms.v1.DeleteVideoRequest
+	(*DeleteVideoResponse)(nil),          // 25: lms.v1.DeleteVideoResponse
+	(*CreateTaskRequest)(nil),            // 26: lms.v1.CreateTaskRequest
+	(*CreateTaskResponse)(nil),           // 27: lms.v1.CreateTaskResponse
+	(*ReorderTasksRequest)(nil),          // 28: lms.v1.ReorderTasksRequest
+	(*ReorderTasksResponse)(nil),         // 29: lms.v1.ReorderTasksResponse
+	(*UpdateTaskRequest)(nil),            // 30: lms.v1.UpdateTaskRequest
+	(*UpdateTaskResponse)(nil),           // 31: lms.v1.UpdateTaskResponse
+	(*DeleteTaskRequest)(nil),            // 32: lms.v1.DeleteTaskRequest
+	(*DeleteTaskResponse)(nil),           // 33: lms.v1.DeleteTaskResponse
+	(*CourseOption)(nil),                 // 34: lms.v1.CourseOption
+	(*Course)(nil),                       // 35: lms.v1.Course
+	(*CourseInput)(nil),                  // 36: lms.v1.CourseInput
+	(*VideoLinkInput)(nil),               // 37: lms.v1.VideoLinkInput
+	(*VideoLink)(nil),                    // 38: lms.v1.VideoLink
+	(*Video)(nil),                        // 39: lms.v1.Video
+	(*VideoInput)(nil),                   // 40: lms.v1.VideoInput
+	(*VideoResourcesInput)(nil),          // 41: lms.v1.VideoResourcesInput
+	(*TaskInput)(nil),                    // 42: lms.v1.TaskInput
+	(*Task)(nil),                         // 43: lms.v1.Task
 }
 var file_lms_v1_courses_proto_depIdxs = []int32{
-	32, // 0: lms.v1.ListCourseOptionsResponse.items:type_name -> lms.v1.CourseOption
-	33, // 1: lms.v1.ListCoursesResponse.items:type_name -> lms.v1.Course
-	34, // 2: lms.v1.CreateCourseRequest.input:type_name -> lms.v1.CourseInput
-	33, // 3: lms.v1.CreateCourseResponse.course:type_name -> lms.v1.Course
-	33, // 4: lms.v1.GetCourseResponse.course:type_name -> lms.v1.Course
-	34, // 5: lms.v1.UpdateCourseRequest.input:type_name -> lms.v1.CourseInput
-	33, // 6: lms.v1.UpdateCourseResponse.course:type_name -> lms.v1.Course
-	35, // 7: lms.v1.ParseVideoLinkRequest.input:type_name -> lms.v1.VideoLinkInput
-	36, // 8: lms.v1.ParseVideoLinkResponse.link:type_name -> lms.v1.VideoLink
-	37, // 9: lms.v1.GetCurriculumResponse.items:type_name -> lms.v1.Video
-	38, // 10: lms.v1.CreateVideoRequest.input:type_name -> lms.v1.VideoInput
-	37, // 11: lms.v1.CreateVideoResponse.video:type_name -> lms.v1.Video
-	38, // 12: lms.v1.UpdateVideoRequest.input:type_name -> lms.v1.VideoInput
-	37, // 13: lms.v1.UpdateVideoResponse.video:type_name -> lms.v1.Video
-	39, // 14: lms.v1.CreateTaskRequest.input:type_name -> lms.v1.TaskInput
-	40, // 15: lms.v1.CreateTaskResponse.task:type_name -> lms.v1.Task
-	39, // 16: lms.v1.UpdateTaskRequest.input:type_name -> lms.v1.TaskInput
-	40, // 17: lms.v1.UpdateTaskResponse.task:type_name -> lms.v1.Task
-	0,  // 18: lms.v1.CourseService.ListCourseOptions:input_type -> lms.v1.ListCourseOptionsRequest
-	2,  // 19: lms.v1.CourseService.ListCourses:input_type -> lms.v1.ListCoursesRequest
-	4,  // 20: lms.v1.CourseService.CreateCourse:input_type -> lms.v1.CreateCourseRequest
-	6,  // 21: lms.v1.CourseService.GetCourse:input_type -> lms.v1.GetCourseRequest
-	8,  // 22: lms.v1.CourseService.UpdateCourse:input_type -> lms.v1.UpdateCourseRequest
-	10, // 23: lms.v1.CourseService.DeleteCourse:input_type -> lms.v1.DeleteCourseRequest
-	12, // 24: lms.v1.CourseService.ParseVideoLink:input_type -> lms.v1.ParseVideoLinkRequest
-	14, // 25: lms.v1.CourseService.GetCurriculum:input_type -> lms.v1.GetCurriculumRequest
-	16, // 26: lms.v1.CourseService.CreateVideo:input_type -> lms.v1.CreateVideoRequest
-	18, // 27: lms.v1.CourseService.ReorderVideos:input_type -> lms.v1.ReorderVideosRequest
-	20, // 28: lms.v1.CourseService.UpdateVideo:input_type -> lms.v1.UpdateVideoRequest
-	22, // 29: lms.v1.CourseService.DeleteVideo:input_type -> lms.v1.DeleteVideoRequest
-	24, // 30: lms.v1.CourseService.CreateTask:input_type -> lms.v1.CreateTaskRequest
-	26, // 31: lms.v1.CourseService.ReorderTasks:input_type -> lms.v1.ReorderTasksRequest
-	28, // 32: lms.v1.CourseService.UpdateTask:input_type -> lms.v1.UpdateTaskRequest
-	30, // 33: lms.v1.CourseService.DeleteTask:input_type -> lms.v1.DeleteTaskRequest
-	1,  // 34: lms.v1.CourseService.ListCourseOptions:output_type -> lms.v1.ListCourseOptionsResponse
-	3,  // 35: lms.v1.CourseService.ListCourses:output_type -> lms.v1.ListCoursesResponse
-	5,  // 36: lms.v1.CourseService.CreateCourse:output_type -> lms.v1.CreateCourseResponse
-	7,  // 37: lms.v1.CourseService.GetCourse:output_type -> lms.v1.GetCourseResponse
-	9,  // 38: lms.v1.CourseService.UpdateCourse:output_type -> lms.v1.UpdateCourseResponse
-	11, // 39: lms.v1.CourseService.DeleteCourse:output_type -> lms.v1.DeleteCourseResponse
-	13, // 40: lms.v1.CourseService.ParseVideoLink:output_type -> lms.v1.ParseVideoLinkResponse
-	15, // 41: lms.v1.CourseService.GetCurriculum:output_type -> lms.v1.GetCurriculumResponse
-	17, // 42: lms.v1.CourseService.CreateVideo:output_type -> lms.v1.CreateVideoResponse
-	19, // 43: lms.v1.CourseService.ReorderVideos:output_type -> lms.v1.ReorderVideosResponse
-	21, // 44: lms.v1.CourseService.UpdateVideo:output_type -> lms.v1.UpdateVideoResponse
-	23, // 45: lms.v1.CourseService.DeleteVideo:output_type -> lms.v1.DeleteVideoResponse
-	25, // 46: lms.v1.CourseService.CreateTask:output_type -> lms.v1.CreateTaskResponse
-	27, // 47: lms.v1.CourseService.ReorderTasks:output_type -> lms.v1.ReorderTasksResponse
-	29, // 48: lms.v1.CourseService.UpdateTask:output_type -> lms.v1.UpdateTaskResponse
-	31, // 49: lms.v1.CourseService.DeleteTask:output_type -> lms.v1.DeleteTaskResponse
-	34, // [34:50] is the sub-list for method output_type
-	18, // [18:34] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	34, // 0: lms.v1.ListCourseOptionsResponse.items:type_name -> lms.v1.CourseOption
+	35, // 1: lms.v1.ListCoursesResponse.items:type_name -> lms.v1.Course
+	36, // 2: lms.v1.CreateCourseRequest.input:type_name -> lms.v1.CourseInput
+	35, // 3: lms.v1.CreateCourseResponse.course:type_name -> lms.v1.Course
+	35, // 4: lms.v1.GetCourseResponse.course:type_name -> lms.v1.Course
+	36, // 5: lms.v1.UpdateCourseRequest.input:type_name -> lms.v1.CourseInput
+	35, // 6: lms.v1.UpdateCourseResponse.course:type_name -> lms.v1.Course
+	37, // 7: lms.v1.ParseVideoLinkRequest.input:type_name -> lms.v1.VideoLinkInput
+	38, // 8: lms.v1.ParseVideoLinkResponse.link:type_name -> lms.v1.VideoLink
+	39, // 9: lms.v1.GetCurriculumResponse.items:type_name -> lms.v1.Video
+	40, // 10: lms.v1.CreateVideoRequest.input:type_name -> lms.v1.VideoInput
+	39, // 11: lms.v1.CreateVideoResponse.video:type_name -> lms.v1.Video
+	40, // 12: lms.v1.UpdateVideoRequest.input:type_name -> lms.v1.VideoInput
+	39, // 13: lms.v1.UpdateVideoResponse.video:type_name -> lms.v1.Video
+	41, // 14: lms.v1.UpdateVideoResourcesRequest.input:type_name -> lms.v1.VideoResourcesInput
+	39, // 15: lms.v1.UpdateVideoResourcesResponse.video:type_name -> lms.v1.Video
+	42, // 16: lms.v1.CreateTaskRequest.input:type_name -> lms.v1.TaskInput
+	43, // 17: lms.v1.CreateTaskResponse.task:type_name -> lms.v1.Task
+	42, // 18: lms.v1.UpdateTaskRequest.input:type_name -> lms.v1.TaskInput
+	43, // 19: lms.v1.UpdateTaskResponse.task:type_name -> lms.v1.Task
+	0,  // 20: lms.v1.CourseService.ListCourseOptions:input_type -> lms.v1.ListCourseOptionsRequest
+	2,  // 21: lms.v1.CourseService.ListCourses:input_type -> lms.v1.ListCoursesRequest
+	4,  // 22: lms.v1.CourseService.CreateCourse:input_type -> lms.v1.CreateCourseRequest
+	6,  // 23: lms.v1.CourseService.GetCourse:input_type -> lms.v1.GetCourseRequest
+	8,  // 24: lms.v1.CourseService.UpdateCourse:input_type -> lms.v1.UpdateCourseRequest
+	10, // 25: lms.v1.CourseService.DeleteCourse:input_type -> lms.v1.DeleteCourseRequest
+	12, // 26: lms.v1.CourseService.ParseVideoLink:input_type -> lms.v1.ParseVideoLinkRequest
+	14, // 27: lms.v1.CourseService.GetCurriculum:input_type -> lms.v1.GetCurriculumRequest
+	16, // 28: lms.v1.CourseService.CreateVideo:input_type -> lms.v1.CreateVideoRequest
+	18, // 29: lms.v1.CourseService.ReorderVideos:input_type -> lms.v1.ReorderVideosRequest
+	20, // 30: lms.v1.CourseService.UpdateVideo:input_type -> lms.v1.UpdateVideoRequest
+	22, // 31: lms.v1.CourseService.UpdateVideoResources:input_type -> lms.v1.UpdateVideoResourcesRequest
+	24, // 32: lms.v1.CourseService.DeleteVideo:input_type -> lms.v1.DeleteVideoRequest
+	26, // 33: lms.v1.CourseService.CreateTask:input_type -> lms.v1.CreateTaskRequest
+	28, // 34: lms.v1.CourseService.ReorderTasks:input_type -> lms.v1.ReorderTasksRequest
+	30, // 35: lms.v1.CourseService.UpdateTask:input_type -> lms.v1.UpdateTaskRequest
+	32, // 36: lms.v1.CourseService.DeleteTask:input_type -> lms.v1.DeleteTaskRequest
+	1,  // 37: lms.v1.CourseService.ListCourseOptions:output_type -> lms.v1.ListCourseOptionsResponse
+	3,  // 38: lms.v1.CourseService.ListCourses:output_type -> lms.v1.ListCoursesResponse
+	5,  // 39: lms.v1.CourseService.CreateCourse:output_type -> lms.v1.CreateCourseResponse
+	7,  // 40: lms.v1.CourseService.GetCourse:output_type -> lms.v1.GetCourseResponse
+	9,  // 41: lms.v1.CourseService.UpdateCourse:output_type -> lms.v1.UpdateCourseResponse
+	11, // 42: lms.v1.CourseService.DeleteCourse:output_type -> lms.v1.DeleteCourseResponse
+	13, // 43: lms.v1.CourseService.ParseVideoLink:output_type -> lms.v1.ParseVideoLinkResponse
+	15, // 44: lms.v1.CourseService.GetCurriculum:output_type -> lms.v1.GetCurriculumResponse
+	17, // 45: lms.v1.CourseService.CreateVideo:output_type -> lms.v1.CreateVideoResponse
+	19, // 46: lms.v1.CourseService.ReorderVideos:output_type -> lms.v1.ReorderVideosResponse
+	21, // 47: lms.v1.CourseService.UpdateVideo:output_type -> lms.v1.UpdateVideoResponse
+	23, // 48: lms.v1.CourseService.UpdateVideoResources:output_type -> lms.v1.UpdateVideoResourcesResponse
+	25, // 49: lms.v1.CourseService.DeleteVideo:output_type -> lms.v1.DeleteVideoResponse
+	27, // 50: lms.v1.CourseService.CreateTask:output_type -> lms.v1.CreateTaskResponse
+	29, // 51: lms.v1.CourseService.ReorderTasks:output_type -> lms.v1.ReorderTasksResponse
+	31, // 52: lms.v1.CourseService.UpdateTask:output_type -> lms.v1.UpdateTaskResponse
+	33, // 53: lms.v1.CourseService.DeleteTask:output_type -> lms.v1.DeleteTaskResponse
+	37, // [37:54] is the sub-list for method output_type
+	20, // [20:37] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_lms_v1_courses_proto_init() }
@@ -1730,7 +1840,7 @@ func file_lms_v1_courses_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lms_v1_courses_proto_rawDesc), len(file_lms_v1_courses_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
