@@ -21,19 +21,19 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!d) notFound();
   const c = d.course;
   const color = lineColor(c.id);
-  const jsonLd = { "@context": "https://schema.org", "@type": "Course", name: c.title, description: c.subtitle, provider: { "@type": "Organization", name: "LMS" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Course", name: c.title, description: c.subtitle, provider: { "@type": "Organization", name: "MS Ai School" } };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="relative overflow-hidden border-b pt-32 pb-14" style={{ background: `color-mix(in oklab, ${color} 9%, var(--background))` }}>
         <div className="map-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_400px]">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_400px]">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <LineBadge id={c.id} name={c.title} size="lg" />
               <div className="flex flex-wrap gap-2"><Badge variant="outline" className="bg-card capitalize">{c.level}</Badge>{c.category && <Badge variant="outline" className="bg-card">{c.category}</Badge>}</div>
             </div>
-            <h1 className="mt-6 font-display text-4xl leading-[1.04] font-extrabold sm:text-[56px]">{c.title}</h1>
+            <h1 className="mt-6 font-display text-[32px] leading-[1.06] font-extrabold sm:text-[56px]">{c.title}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{c.subtitle}</p>
             <div className="mt-7 flex flex-wrap gap-2 text-sm font-medium">
               {[
@@ -65,10 +65,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
       </section>
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_400px]">
-        <div className="space-y-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="min-w-0 space-y-12">
           {d.whatYouLearn.length > 0 && (
-            <section className="rounded-[20px] border bg-card p-7 shadow-sm dark:shadow-none">
+            <section className="rounded-[20px] border bg-card p-5 shadow-sm sm:p-7 dark:shadow-none">
               <h2 className="font-display text-2xl font-extrabold">What you'll learn</h2>
               <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">{d.whatYouLearn.map((w) => <li key={w} className="flex gap-2.5 text-[15px]"><CheckCircle2 className="mt-0.5 size-5 shrink-0" style={{ color }} />{w}</li>)}</ul>
             </section>
@@ -85,7 +85,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </section>
           )}
         </div>
-        <aside className="space-y-6">
+        <aside className="min-w-0 space-y-6">
           {d.batches.length > 0 && (
             <div className="rounded-[20px] border bg-card p-6">
               <h3 className="font-display text-lg font-bold">Upcoming batches</h3>

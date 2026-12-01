@@ -19345,8 +19345,10 @@ type Video struct {
 	DurationSeconds int32                  `protobuf:"varint,11,opt,name=duration_seconds,json=durationSeconds,proto3" json:"duration_seconds,omitempty"`
 	IsPreview       bool                   `protobuf:"varint,12,opt,name=is_preview,json=isPreview,proto3" json:"is_preview,omitempty"`
 	Tasks           []*Task                `protobuf:"bytes,13,rep,name=tasks,proto3" json:"tasks,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Extra material for the lesson: links and files shown under the video.
+	Resources     []*VideoResource `protobuf:"bytes,14,rep,name=resources,proto3" json:"resources,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Video) Reset() {
@@ -19466,6 +19468,13 @@ func (x *Video) GetIsPreview() bool {
 func (x *Video) GetTasks() []*Task {
 	if x != nil {
 		return x.Tasks
+	}
+	return nil
+}
+
+func (x *Video) GetResources() []*VideoResource {
+	if x != nil {
+		return x.Resources
 	}
 	return nil
 }
@@ -19845,6 +19854,114 @@ func (x *VideoLinkInput) GetUrl() string {
 	return ""
 }
 
+// VideoResource is one link or file given with a lesson (slides, templates, prompts, downloads).
+type VideoResource struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Title string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	// http(s) link, or the URL of an uploaded file
+	Url string `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	// file = uploaded by staff; link = any web page
+	Kind          string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VideoResource) Reset() {
+	*x = VideoResource{}
+	mi := &file_lms_v1_types_proto_msgTypes[226]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VideoResource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VideoResource) ProtoMessage() {}
+
+func (x *VideoResource) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[226]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VideoResource.ProtoReflect.Descriptor instead.
+func (*VideoResource) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{226}
+}
+
+func (x *VideoResource) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *VideoResource) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *VideoResource) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+// VideoResourcesInput replaces the whole resource list of a video.
+type VideoResourcesInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resources     []*VideoResource       `protobuf:"bytes,1,rep,name=resources,proto3" json:"resources,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VideoResourcesInput) Reset() {
+	*x = VideoResourcesInput{}
+	mi := &file_lms_v1_types_proto_msgTypes[227]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VideoResourcesInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VideoResourcesInput) ProtoMessage() {}
+
+func (x *VideoResourcesInput) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[227]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VideoResourcesInput.ProtoReflect.Descriptor instead.
+func (*VideoResourcesInput) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{227}
+}
+
+func (x *VideoResourcesInput) GetResources() []*VideoResource {
+	if x != nil {
+		return x.Resources
+	}
+	return nil
+}
+
 type WaBroadcast struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -19866,7 +19983,7 @@ type WaBroadcast struct {
 
 func (x *WaBroadcast) Reset() {
 	*x = WaBroadcast{}
-	mi := &file_lms_v1_types_proto_msgTypes[226]
+	mi := &file_lms_v1_types_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19878,7 +19995,7 @@ func (x *WaBroadcast) String() string {
 func (*WaBroadcast) ProtoMessage() {}
 
 func (x *WaBroadcast) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[226]
+	mi := &file_lms_v1_types_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19891,7 +20008,7 @@ func (x *WaBroadcast) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaBroadcast.ProtoReflect.Descriptor instead.
 func (*WaBroadcast) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{226}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *WaBroadcast) GetId() string {
@@ -19999,7 +20116,7 @@ type WaBroadcastInput struct {
 
 func (x *WaBroadcastInput) Reset() {
 	*x = WaBroadcastInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[227]
+	mi := &file_lms_v1_types_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20011,7 +20128,7 @@ func (x *WaBroadcastInput) String() string {
 func (*WaBroadcastInput) ProtoMessage() {}
 
 func (x *WaBroadcastInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[227]
+	mi := &file_lms_v1_types_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20024,7 +20141,7 @@ func (x *WaBroadcastInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaBroadcastInput.ProtoReflect.Descriptor instead.
 func (*WaBroadcastInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{227}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *WaBroadcastInput) GetName() string {
@@ -20086,7 +20203,7 @@ type WaConfig struct {
 
 func (x *WaConfig) Reset() {
 	*x = WaConfig{}
-	mi := &file_lms_v1_types_proto_msgTypes[228]
+	mi := &file_lms_v1_types_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20098,7 +20215,7 @@ func (x *WaConfig) String() string {
 func (*WaConfig) ProtoMessage() {}
 
 func (x *WaConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[228]
+	mi := &file_lms_v1_types_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20111,7 +20228,7 @@ func (x *WaConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaConfig.ProtoReflect.Descriptor instead.
 func (*WaConfig) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{228}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *WaConfig) GetEnabled() bool {
@@ -20219,7 +20336,7 @@ type WaConfigInput struct {
 
 func (x *WaConfigInput) Reset() {
 	*x = WaConfigInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[229]
+	mi := &file_lms_v1_types_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20231,7 +20348,7 @@ func (x *WaConfigInput) String() string {
 func (*WaConfigInput) ProtoMessage() {}
 
 func (x *WaConfigInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[229]
+	mi := &file_lms_v1_types_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20244,7 +20361,7 @@ func (x *WaConfigInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaConfigInput.ProtoReflect.Descriptor instead.
 func (*WaConfigInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{229}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *WaConfigInput) GetEnabled() bool {
@@ -20350,7 +20467,7 @@ type WaContact struct {
 
 func (x *WaContact) Reset() {
 	*x = WaContact{}
-	mi := &file_lms_v1_types_proto_msgTypes[230]
+	mi := &file_lms_v1_types_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20362,7 +20479,7 @@ func (x *WaContact) String() string {
 func (*WaContact) ProtoMessage() {}
 
 func (x *WaContact) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[230]
+	mi := &file_lms_v1_types_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20375,7 +20492,7 @@ func (x *WaContact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaContact.ProtoReflect.Descriptor instead.
 func (*WaContact) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{230}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *WaContact) GetId() string {
@@ -20517,7 +20634,7 @@ type WaMessage struct {
 
 func (x *WaMessage) Reset() {
 	*x = WaMessage{}
-	mi := &file_lms_v1_types_proto_msgTypes[231]
+	mi := &file_lms_v1_types_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20529,7 +20646,7 @@ func (x *WaMessage) String() string {
 func (*WaMessage) ProtoMessage() {}
 
 func (x *WaMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[231]
+	mi := &file_lms_v1_types_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20542,7 +20659,7 @@ func (x *WaMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaMessage.ProtoReflect.Descriptor instead.
 func (*WaMessage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{231}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *WaMessage) GetId() string {
@@ -20640,7 +20757,7 @@ type WaQuickReply struct {
 
 func (x *WaQuickReply) Reset() {
 	*x = WaQuickReply{}
-	mi := &file_lms_v1_types_proto_msgTypes[232]
+	mi := &file_lms_v1_types_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20652,7 +20769,7 @@ func (x *WaQuickReply) String() string {
 func (*WaQuickReply) ProtoMessage() {}
 
 func (x *WaQuickReply) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[232]
+	mi := &file_lms_v1_types_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20665,7 +20782,7 @@ func (x *WaQuickReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaQuickReply.ProtoReflect.Descriptor instead.
 func (*WaQuickReply) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{232}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *WaQuickReply) GetId() string {
@@ -20699,7 +20816,7 @@ type WaQuickReplyInput struct {
 
 func (x *WaQuickReplyInput) Reset() {
 	*x = WaQuickReplyInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[233]
+	mi := &file_lms_v1_types_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20711,7 +20828,7 @@ func (x *WaQuickReplyInput) String() string {
 func (*WaQuickReplyInput) ProtoMessage() {}
 
 func (x *WaQuickReplyInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[233]
+	mi := &file_lms_v1_types_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20724,7 +20841,7 @@ func (x *WaQuickReplyInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaQuickReplyInput.ProtoReflect.Descriptor instead.
 func (*WaQuickReplyInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{233}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *WaQuickReplyInput) GetShortcut() string {
@@ -20754,7 +20871,7 @@ type WaSendInput struct {
 
 func (x *WaSendInput) Reset() {
 	*x = WaSendInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[234]
+	mi := &file_lms_v1_types_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20766,7 +20883,7 @@ func (x *WaSendInput) String() string {
 func (*WaSendInput) ProtoMessage() {}
 
 func (x *WaSendInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[234]
+	mi := &file_lms_v1_types_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20779,7 +20896,7 @@ func (x *WaSendInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaSendInput.ProtoReflect.Descriptor instead.
 func (*WaSendInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{234}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *WaSendInput) GetText() string {
@@ -20826,7 +20943,7 @@ type WaTemplate struct {
 
 func (x *WaTemplate) Reset() {
 	*x = WaTemplate{}
-	mi := &file_lms_v1_types_proto_msgTypes[235]
+	mi := &file_lms_v1_types_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20838,7 +20955,7 @@ func (x *WaTemplate) String() string {
 func (*WaTemplate) ProtoMessage() {}
 
 func (x *WaTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[235]
+	mi := &file_lms_v1_types_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20851,7 +20968,7 @@ func (x *WaTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaTemplate.ProtoReflect.Descriptor instead.
 func (*WaTemplate) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{235}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *WaTemplate) GetId() string {
@@ -20921,7 +21038,7 @@ type WaTemplateSend struct {
 
 func (x *WaTemplateSend) Reset() {
 	*x = WaTemplateSend{}
-	mi := &file_lms_v1_types_proto_msgTypes[236]
+	mi := &file_lms_v1_types_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20933,7 +21050,7 @@ func (x *WaTemplateSend) String() string {
 func (*WaTemplateSend) ProtoMessage() {}
 
 func (x *WaTemplateSend) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[236]
+	mi := &file_lms_v1_types_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20946,7 +21063,7 @@ func (x *WaTemplateSend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaTemplateSend.ProtoReflect.Descriptor instead.
 func (*WaTemplateSend) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{236}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *WaTemplateSend) GetName() string {
@@ -20981,7 +21098,7 @@ type WaThread struct {
 
 func (x *WaThread) Reset() {
 	*x = WaThread{}
-	mi := &file_lms_v1_types_proto_msgTypes[237]
+	mi := &file_lms_v1_types_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20993,7 +21110,7 @@ func (x *WaThread) String() string {
 func (*WaThread) ProtoMessage() {}
 
 func (x *WaThread) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[237]
+	mi := &file_lms_v1_types_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21006,7 +21123,7 @@ func (x *WaThread) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaThread.ProtoReflect.Descriptor instead.
 func (*WaThread) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{237}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *WaThread) GetContact() *WaContact {
@@ -21040,7 +21157,7 @@ type WatchPage struct {
 
 func (x *WatchPage) Reset() {
 	*x = WatchPage{}
-	mi := &file_lms_v1_types_proto_msgTypes[238]
+	mi := &file_lms_v1_types_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21052,7 +21169,7 @@ func (x *WatchPage) String() string {
 func (*WatchPage) ProtoMessage() {}
 
 func (x *WatchPage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[238]
+	mi := &file_lms_v1_types_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21065,7 +21182,7 @@ func (x *WatchPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchPage.ProtoReflect.Descriptor instead.
 func (*WatchPage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{238}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *WatchPage) GetVideo() *Video {
@@ -22568,10 +22685,10 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"task_count\x18\a \x01(\x05R\ttaskCount\x12%\n" +
 	"\x0eapproved_count\x18\b \x01(\x05R\rapprovedCount\x12\x12\n" +
-	"\x04done\x18\t \x01(\bR\x04done\"\xd4\x01\n" +
-	"\fPresignInput\x12_\n" +
-	"\apurpose\x18\x01 \x01(\tBE\xbaHBr@R\n" +
-	"submissionR\acommentR\x06avatarR\tthumbnailR\x03cmsR\x04blogR\vcertificateR\apurpose\x12'\n" +
+	"\x04done\x18\t \x01(\bR\x04done\"\xde\x01\n" +
+	"\fPresignInput\x12i\n" +
+	"\apurpose\x18\x01 \x01(\tBO\xbaHLrJR\n" +
+	"submissionR\acommentR\x06avatarR\tthumbnailR\x03cmsR\x04blogR\vcertificateR\bresourceR\apurpose\x12'\n" +
 	"\tfile_name\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xc8\x01R\bfileName\x12\x1d\n" +
 	"\x04mime\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18xR\x04mime\x12\x1b\n" +
@@ -23239,7 +23356,7 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\fmax_image_mb\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x01R\n" +
 	"maxImageMb\x12*\n" +
 	"\vmax_file_mb\x18\x02 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xf4\x03(\x01R\tmaxFileMb\"\xd4\x03\n" +
+	"\xbaH\a\x1a\x05\x18\xf4\x03(\x01R\tmaxFileMb\"\x89\x04\n" +
 	"\x05Video\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12%\n" +
 	"\tcourse_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\bcourseId\x12\x1a\n" +
@@ -23257,7 +23374,8 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\x10duration_seconds\x18\v \x01(\x05R\x0fdurationSeconds\x12\x1d\n" +
 	"\n" +
 	"is_preview\x18\f \x01(\bR\tisPreview\x12\"\n" +
-	"\x05tasks\x18\r \x03(\v2\f.lms.v1.TaskR\x05tasks\"\xfb\x03\n" +
+	"\x05tasks\x18\r \x03(\v2\f.lms.v1.TaskR\x05tasks\x123\n" +
+	"\tresources\x18\x0e \x03(\v2\x15.lms.v1.VideoResourceR\tresources\"\xfb\x03\n" +
 	"\fVideoComment\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12#\n" +
 	"\bvideo_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\avideoId\x12y\n" +
@@ -23302,7 +23420,15 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\bprovider\x18\x01 \x01(\tB(\xbaH%r#R\ayoutubeR\x05vimeoR\x05bunnyR\n" +
 	"cloudflareR\bprovider\x12\x1c\n" +
 	"\x03url\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x03\x18\xd8\x04R\x03url\"\xf1\x03\n" +
+	"\xbaH\ar\x05\x10\x03\x18\xd8\x04R\x03url\"v\n" +
+	"\rVideoResource\x12 \n" +
+	"\x05title\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xc8\x01R\x05title\x12\x1c\n" +
+	"\x03url\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xe8\aR\x03url\x12%\n" +
+	"\x04kind\x18\x03 \x01(\tB\x11\xbaH\x0er\fR\x04linkR\x04fileR\x04kind\"T\n" +
+	"\x13VideoResourcesInput\x12=\n" +
+	"\tresources\x18\x01 \x03(\v2\x15.lms.v1.VideoResourceB\b\xbaH\x05\x92\x01\x02\x10\x1eR\tresources\"\xf1\x03\n" +
 	"\vWaBroadcast\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
@@ -23466,7 +23592,7 @@ func file_lms_v1_types_proto_rawDescGZIP() []byte {
 	return file_lms_v1_types_proto_rawDescData
 }
 
-var file_lms_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 243)
+var file_lms_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 245)
 var file_lms_v1_types_proto_goTypes = []any{
 	(*StringList)(nil),                // 0: lms.v1.StringList
 	(*ApiInfo)(nil),                   // 1: lms.v1.ApiInfo
@@ -23694,31 +23820,33 @@ var file_lms_v1_types_proto_goTypes = []any{
 	(*VideoInput)(nil),                // 223: lms.v1.VideoInput
 	(*VideoLink)(nil),                 // 224: lms.v1.VideoLink
 	(*VideoLinkInput)(nil),            // 225: lms.v1.VideoLinkInput
-	(*WaBroadcast)(nil),               // 226: lms.v1.WaBroadcast
-	(*WaBroadcastInput)(nil),          // 227: lms.v1.WaBroadcastInput
-	(*WaConfig)(nil),                  // 228: lms.v1.WaConfig
-	(*WaConfigInput)(nil),             // 229: lms.v1.WaConfigInput
-	(*WaContact)(nil),                 // 230: lms.v1.WaContact
-	(*WaMessage)(nil),                 // 231: lms.v1.WaMessage
-	(*WaQuickReply)(nil),              // 232: lms.v1.WaQuickReply
-	(*WaQuickReplyInput)(nil),         // 233: lms.v1.WaQuickReplyInput
-	(*WaSendInput)(nil),               // 234: lms.v1.WaSendInput
-	(*WaTemplate)(nil),                // 235: lms.v1.WaTemplate
-	(*WaTemplateSend)(nil),            // 236: lms.v1.WaTemplateSend
-	(*WaThread)(nil),                  // 237: lms.v1.WaThread
-	(*WatchPage)(nil),                 // 238: lms.v1.WatchPage
-	nil,                               // 239: lms.v1.LeadList.StageCountsEntry
-	nil,                               // 240: lms.v1.Presigned.HeadersEntry
-	nil,                               // 241: lms.v1.Role.PermissionsEntry
-	nil,                               // 242: lms.v1.RoleInput.PermissionsEntry
-	(*timestamppb.Timestamp)(nil),     // 243: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),           // 244: google.protobuf.Struct
-	(*Person)(nil),                    // 245: lms.v1.Person
+	(*VideoResource)(nil),             // 226: lms.v1.VideoResource
+	(*VideoResourcesInput)(nil),       // 227: lms.v1.VideoResourcesInput
+	(*WaBroadcast)(nil),               // 228: lms.v1.WaBroadcast
+	(*WaBroadcastInput)(nil),          // 229: lms.v1.WaBroadcastInput
+	(*WaConfig)(nil),                  // 230: lms.v1.WaConfig
+	(*WaConfigInput)(nil),             // 231: lms.v1.WaConfigInput
+	(*WaContact)(nil),                 // 232: lms.v1.WaContact
+	(*WaMessage)(nil),                 // 233: lms.v1.WaMessage
+	(*WaQuickReply)(nil),              // 234: lms.v1.WaQuickReply
+	(*WaQuickReplyInput)(nil),         // 235: lms.v1.WaQuickReplyInput
+	(*WaSendInput)(nil),               // 236: lms.v1.WaSendInput
+	(*WaTemplate)(nil),                // 237: lms.v1.WaTemplate
+	(*WaTemplateSend)(nil),            // 238: lms.v1.WaTemplateSend
+	(*WaThread)(nil),                  // 239: lms.v1.WaThread
+	(*WatchPage)(nil),                 // 240: lms.v1.WatchPage
+	nil,                               // 241: lms.v1.LeadList.StageCountsEntry
+	nil,                               // 242: lms.v1.Presigned.HeadersEntry
+	nil,                               // 243: lms.v1.Role.PermissionsEntry
+	nil,                               // 244: lms.v1.RoleInput.PermissionsEntry
+	(*timestamppb.Timestamp)(nil),     // 245: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),           // 246: google.protobuf.Struct
+	(*Person)(nil),                    // 247: lms.v1.Person
 }
 var file_lms_v1_types_proto_depIdxs = []int32{
-	243, // 0: lms.v1.ApiInfo.started_at:type_name -> google.protobuf.Timestamp
-	243, // 1: lms.v1.Admission.created_at:type_name -> google.protobuf.Timestamp
-	243, // 2: lms.v1.Admission.approved_at:type_name -> google.protobuf.Timestamp
+	245, // 0: lms.v1.ApiInfo.started_at:type_name -> google.protobuf.Timestamp
+	245, // 1: lms.v1.Admission.created_at:type_name -> google.protobuf.Timestamp
+	245, // 2: lms.v1.Admission.approved_at:type_name -> google.protobuf.Timestamp
 	2,   // 3: lms.v1.AdmissionDetail.admission:type_name -> lms.v1.Admission
 	3,   // 4: lms.v1.AdmissionDetail.course_lines:type_name -> lms.v1.AdmissionCourse
 	93,  // 5: lms.v1.AdmissionDetail.installments:type_name -> lms.v1.Installment
@@ -23730,69 +23858,69 @@ var file_lms_v1_types_proto_depIdxs = []int32{
 	94,  // 11: lms.v1.AdmissionInput.installments:type_name -> lms.v1.InstallmentInput
 	95,  // 12: lms.v1.AdmissionInput.plan:type_name -> lms.v1.InstallmentPlan
 	137, // 13: lms.v1.AdmissionInput.advance:type_name -> lms.v1.PaymentInput
-	243, // 14: lms.v1.Announcement.created_at:type_name -> google.protobuf.Timestamp
+	245, // 14: lms.v1.Announcement.created_at:type_name -> google.protobuf.Timestamp
 	15,  // 15: lms.v1.AttendanceInput.records:type_name -> lms.v1.AttendanceMark
-	244, // 16: lms.v1.AuditEntry.data:type_name -> google.protobuf.Struct
-	243, // 17: lms.v1.AuditEntry.created_at:type_name -> google.protobuf.Timestamp
-	243, // 18: lms.v1.Batch.created_at:type_name -> google.protobuf.Timestamp
+	246, // 16: lms.v1.AuditEntry.data:type_name -> google.protobuf.Struct
+	245, // 17: lms.v1.AuditEntry.created_at:type_name -> google.protobuf.Timestamp
+	245, // 18: lms.v1.Batch.created_at:type_name -> google.protobuf.Timestamp
 	19,  // 19: lms.v1.BatchDetail.batch:type_name -> lms.v1.Batch
-	245, // 20: lms.v1.BatchDetail.mentors:type_name -> lms.v1.Person
+	247, // 20: lms.v1.BatchDetail.mentors:type_name -> lms.v1.Person
 	23,  // 21: lms.v1.BatchDetail.students:type_name -> lms.v1.BatchStudent
-	243, // 22: lms.v1.BlogPost.published_at:type_name -> google.protobuf.Timestamp
-	243, // 23: lms.v1.BlogPost.created_at:type_name -> google.protobuf.Timestamp
-	243, // 24: lms.v1.BlogPost.updated_at:type_name -> google.protobuf.Timestamp
-	244, // 25: lms.v1.CmsBlock.data:type_name -> google.protobuf.Struct
-	243, // 26: lms.v1.CmsBlock.updated_at:type_name -> google.protobuf.Timestamp
-	244, // 27: lms.v1.CmsInput.data:type_name -> google.protobuf.Struct
-	243, // 28: lms.v1.CallInput.started_at:type_name -> google.protobuf.Timestamp
-	243, // 29: lms.v1.Certificate.issued_at:type_name -> google.protobuf.Timestamp
-	243, // 30: lms.v1.Certificate.revoked_at:type_name -> google.protobuf.Timestamp
+	245, // 22: lms.v1.BlogPost.published_at:type_name -> google.protobuf.Timestamp
+	245, // 23: lms.v1.BlogPost.created_at:type_name -> google.protobuf.Timestamp
+	245, // 24: lms.v1.BlogPost.updated_at:type_name -> google.protobuf.Timestamp
+	246, // 25: lms.v1.CmsBlock.data:type_name -> google.protobuf.Struct
+	245, // 26: lms.v1.CmsBlock.updated_at:type_name -> google.protobuf.Timestamp
+	246, // 27: lms.v1.CmsInput.data:type_name -> google.protobuf.Struct
+	245, // 28: lms.v1.CallInput.started_at:type_name -> google.protobuf.Timestamp
+	245, // 29: lms.v1.Certificate.issued_at:type_name -> google.protobuf.Timestamp
+	245, // 30: lms.v1.Certificate.revoked_at:type_name -> google.protobuf.Timestamp
 	37,  // 31: lms.v1.CertificateTemplate.fields:type_name -> lms.v1.CertificateField
-	243, // 32: lms.v1.CertificateTemplate.created_at:type_name -> google.protobuf.Timestamp
-	243, // 33: lms.v1.CertificateTemplate.updated_at:type_name -> google.protobuf.Timestamp
+	245, // 32: lms.v1.CertificateTemplate.created_at:type_name -> google.protobuf.Timestamp
+	245, // 33: lms.v1.CertificateTemplate.updated_at:type_name -> google.protobuf.Timestamp
 	37,  // 34: lms.v1.CertificateTemplateInput.fields:type_name -> lms.v1.CertificateField
-	243, // 35: lms.v1.CertificateVerification.issued_at:type_name -> google.protobuf.Timestamp
-	243, // 36: lms.v1.ClassInput.starts_at:type_name -> google.protobuf.Timestamp
-	243, // 37: lms.v1.ClassInput.ends_at:type_name -> google.protobuf.Timestamp
-	243, // 38: lms.v1.ClassQr.expires_at:type_name -> google.protobuf.Timestamp
-	243, // 39: lms.v1.ClassSession.starts_at:type_name -> google.protobuf.Timestamp
-	243, // 40: lms.v1.ClassSession.ends_at:type_name -> google.protobuf.Timestamp
-	243, // 41: lms.v1.ClassSession.qr_expires_at:type_name -> google.protobuf.Timestamp
+	245, // 35: lms.v1.CertificateVerification.issued_at:type_name -> google.protobuf.Timestamp
+	245, // 36: lms.v1.ClassInput.starts_at:type_name -> google.protobuf.Timestamp
+	245, // 37: lms.v1.ClassInput.ends_at:type_name -> google.protobuf.Timestamp
+	245, // 38: lms.v1.ClassQr.expires_at:type_name -> google.protobuf.Timestamp
+	245, // 39: lms.v1.ClassSession.starts_at:type_name -> google.protobuf.Timestamp
+	245, // 40: lms.v1.ClassSession.ends_at:type_name -> google.protobuf.Timestamp
+	245, // 41: lms.v1.ClassSession.qr_expires_at:type_name -> google.protobuf.Timestamp
 	48,  // 42: lms.v1.CollectionsReport.rows:type_name -> lms.v1.CollectionRow
-	243, // 43: lms.v1.CommissionEntry.created_at:type_name -> google.protobuf.Timestamp
+	245, // 43: lms.v1.CommissionEntry.created_at:type_name -> google.protobuf.Timestamp
 	208, // 44: lms.v1.CommissionRow.target:type_name -> lms.v1.TargetProgress
 	52,  // 45: lms.v1.CommissionSummary.rows:type_name -> lms.v1.CommissionRow
 	52,  // 46: lms.v1.CommissionSummary.totals:type_name -> lms.v1.CommissionRow
 	186, // 47: lms.v1.CommissionTarget.slabs:type_name -> lms.v1.Slab
 	186, // 48: lms.v1.CommissionTargetInput.slabs:type_name -> lms.v1.Slab
-	243, // 49: lms.v1.Counsellor.last_assigned_at:type_name -> google.protobuf.Timestamp
-	243, // 50: lms.v1.Counsellor.last_seen_at:type_name -> google.protobuf.Timestamp
-	245, // 51: lms.v1.Course.mentors:type_name -> lms.v1.Person
-	243, // 52: lms.v1.Course.created_at:type_name -> google.protobuf.Timestamp
-	243, // 53: lms.v1.Course.updated_at:type_name -> google.protobuf.Timestamp
-	243, // 54: lms.v1.DbTable.last_vacuum:type_name -> google.protobuf.Timestamp
+	245, // 49: lms.v1.Counsellor.last_assigned_at:type_name -> google.protobuf.Timestamp
+	245, // 50: lms.v1.Counsellor.last_seen_at:type_name -> google.protobuf.Timestamp
+	247, // 51: lms.v1.Course.mentors:type_name -> lms.v1.Person
+	245, // 52: lms.v1.Course.created_at:type_name -> google.protobuf.Timestamp
+	245, // 53: lms.v1.Course.updated_at:type_name -> google.protobuf.Timestamp
+	245, // 54: lms.v1.DbTable.last_vacuum:type_name -> google.protobuf.Timestamp
 	69,  // 55: lms.v1.Dashboard.stats:type_name -> lms.v1.DashboardStats
 	122, // 56: lms.v1.Dashboard.courses:type_name -> lms.v1.MyCourse
 	127, // 57: lms.v1.Dashboard.next_tasks:type_name -> lms.v1.MyTask
 	113, // 58: lms.v1.Dashboard.upcoming_live:type_name -> lms.v1.LiveSession
 	8,   // 59: lms.v1.Dashboard.announcements:type_name -> lms.v1.Announcement
-	243, // 60: lms.v1.DatabaseStats.started_at:type_name -> google.protobuf.Timestamp
+	245, // 60: lms.v1.DatabaseStats.started_at:type_name -> google.protobuf.Timestamp
 	64,  // 61: lms.v1.DatabaseStats.pool:type_name -> lms.v1.DbPool
 	67,  // 62: lms.v1.DatabaseStats.users:type_name -> lms.v1.DbUser
 	66,  // 63: lms.v1.DatabaseStats.tables:type_name -> lms.v1.DbTable
 	65,  // 64: lms.v1.DatabaseStats.running:type_name -> lms.v1.DbQuery
 	73,  // 65: lms.v1.DuesReport.rows:type_name -> lms.v1.DueRow
 	7,   // 66: lms.v1.DuesReport.aging:type_name -> lms.v1.AgingBucket
-	243, // 67: lms.v1.Enrollment.enrolled_at:type_name -> google.protobuf.Timestamp
-	243, // 68: lms.v1.Enrollment.completed_at:type_name -> google.protobuf.Timestamp
+	245, // 67: lms.v1.Enrollment.enrolled_at:type_name -> google.protobuf.Timestamp
+	245, // 68: lms.v1.Enrollment.completed_at:type_name -> google.protobuf.Timestamp
 	3,   // 69: lms.v1.FeeQuote.lines:type_name -> lms.v1.AdmissionCourse
 	94,  // 70: lms.v1.FeeQuote.installments:type_name -> lms.v1.InstallmentInput
 	79,  // 71: lms.v1.FeeQuoteInput.courses:type_name -> lms.v1.FeeLineInput
 	95,  // 72: lms.v1.FeeQuoteInput.plan:type_name -> lms.v1.InstallmentPlan
-	243, // 73: lms.v1.FollowUp.due_at:type_name -> google.protobuf.Timestamp
-	243, // 74: lms.v1.FollowUp.done_at:type_name -> google.protobuf.Timestamp
-	243, // 75: lms.v1.FollowUp.created_at:type_name -> google.protobuf.Timestamp
-	243, // 76: lms.v1.FollowUpInput.due_at:type_name -> google.protobuf.Timestamp
+	245, // 73: lms.v1.FollowUp.due_at:type_name -> google.protobuf.Timestamp
+	245, // 74: lms.v1.FollowUp.done_at:type_name -> google.protobuf.Timestamp
+	245, // 75: lms.v1.FollowUp.created_at:type_name -> google.protobuf.Timestamp
+	245, // 76: lms.v1.FollowUpInput.due_at:type_name -> google.protobuf.Timestamp
 	85,  // 77: lms.v1.FunnelReport.stages:type_name -> lms.v1.FunnelStage
 	187, // 78: lms.v1.FunnelReport.sources:type_name -> lms.v1.SourceRow
 	166, // 79: lms.v1.FunnelReport.lost_reasons:type_name -> lms.v1.ReasonRow
@@ -23800,84 +23928,84 @@ var file_lms_v1_types_proto_depIdxs = []int32{
 	86,  // 81: lms.v1.GstReport.totals:type_name -> lms.v1.GstMonth
 	94,  // 82: lms.v1.InstallmentsInput.installments:type_name -> lms.v1.InstallmentInput
 	95,  // 83: lms.v1.InstallmentsInput.plan:type_name -> lms.v1.InstallmentPlan
-	243, // 84: lms.v1.Lead.assigned_at:type_name -> google.protobuf.Timestamp
-	243, // 85: lms.v1.Lead.sla_due_at:type_name -> google.protobuf.Timestamp
-	243, // 86: lms.v1.Lead.first_contacted_at:type_name -> google.protobuf.Timestamp
-	243, // 87: lms.v1.Lead.last_activity_at:type_name -> google.protobuf.Timestamp
-	243, // 88: lms.v1.Lead.next_follow_up_at:type_name -> google.protobuf.Timestamp
-	243, // 89: lms.v1.Lead.created_at:type_name -> google.protobuf.Timestamp
-	243, // 90: lms.v1.Lead.updated_at:type_name -> google.protobuf.Timestamp
-	244, // 91: lms.v1.LeadActivity.data:type_name -> google.protobuf.Struct
-	243, // 92: lms.v1.LeadActivity.created_at:type_name -> google.protobuf.Timestamp
+	245, // 84: lms.v1.Lead.assigned_at:type_name -> google.protobuf.Timestamp
+	245, // 85: lms.v1.Lead.sla_due_at:type_name -> google.protobuf.Timestamp
+	245, // 86: lms.v1.Lead.first_contacted_at:type_name -> google.protobuf.Timestamp
+	245, // 87: lms.v1.Lead.last_activity_at:type_name -> google.protobuf.Timestamp
+	245, // 88: lms.v1.Lead.next_follow_up_at:type_name -> google.protobuf.Timestamp
+	245, // 89: lms.v1.Lead.created_at:type_name -> google.protobuf.Timestamp
+	245, // 90: lms.v1.Lead.updated_at:type_name -> google.protobuf.Timestamp
+	246, // 91: lms.v1.LeadActivity.data:type_name -> google.protobuf.Struct
+	245, // 92: lms.v1.LeadActivity.created_at:type_name -> google.protobuf.Timestamp
 	98,  // 93: lms.v1.LeadCreated.lead:type_name -> lms.v1.Lead
 	98,  // 94: lms.v1.LeadDetail.lead:type_name -> lms.v1.Lead
 	99,  // 95: lms.v1.LeadDetail.activities:type_name -> lms.v1.LeadActivity
 	82,  // 96: lms.v1.LeadDetail.follow_ups:type_name -> lms.v1.FollowUp
-	230, // 97: lms.v1.LeadDetail.whatsapp:type_name -> lms.v1.WaContact
+	232, // 97: lms.v1.LeadDetail.whatsapp:type_name -> lms.v1.WaContact
 	98,  // 98: lms.v1.LeadList.items:type_name -> lms.v1.Lead
-	239, // 99: lms.v1.LeadList.stage_counts:type_name -> lms.v1.LeadList.StageCountsEntry
+	241, // 99: lms.v1.LeadList.stage_counts:type_name -> lms.v1.LeadList.StageCountsEntry
 	109, // 100: lms.v1.LiveAttendanceInput.records:type_name -> lms.v1.LiveAttendanceMark
 	113, // 101: lms.v1.LiveDetail.session:type_name -> lms.v1.LiveSession
 	112, // 102: lms.v1.LiveDetail.roster:type_name -> lms.v1.LiveRosterRow
-	243, // 103: lms.v1.LiveInput.starts_at:type_name -> google.protobuf.Timestamp
-	243, // 104: lms.v1.LiveInput.ends_at:type_name -> google.protobuf.Timestamp
+	245, // 103: lms.v1.LiveInput.starts_at:type_name -> google.protobuf.Timestamp
+	245, // 104: lms.v1.LiveInput.ends_at:type_name -> google.protobuf.Timestamp
 	114, // 105: lms.v1.LiveInput.targets:type_name -> lms.v1.LiveTarget
-	243, // 106: lms.v1.LiveRosterRow.joined_at:type_name -> google.protobuf.Timestamp
-	243, // 107: lms.v1.LiveSession.starts_at:type_name -> google.protobuf.Timestamp
-	243, // 108: lms.v1.LiveSession.ends_at:type_name -> google.protobuf.Timestamp
-	243, // 109: lms.v1.LiveSession.last_synced_at:type_name -> google.protobuf.Timestamp
+	245, // 106: lms.v1.LiveRosterRow.joined_at:type_name -> google.protobuf.Timestamp
+	245, // 107: lms.v1.LiveSession.starts_at:type_name -> google.protobuf.Timestamp
+	245, // 108: lms.v1.LiveSession.ends_at:type_name -> google.protobuf.Timestamp
+	245, // 109: lms.v1.LiveSession.last_synced_at:type_name -> google.protobuf.Timestamp
 	114, // 110: lms.v1.LiveSession.targets:type_name -> lms.v1.LiveTarget
-	243, // 111: lms.v1.ModerationComment.created_at:type_name -> google.protobuf.Timestamp
-	243, // 112: lms.v1.MyClassAttendance.starts_at:type_name -> google.protobuf.Timestamp
-	243, // 113: lms.v1.MyClassAttendance.marked_at:type_name -> google.protobuf.Timestamp
-	243, // 114: lms.v1.MyCourse.enrolled_at:type_name -> google.protobuf.Timestamp
+	245, // 111: lms.v1.ModerationComment.created_at:type_name -> google.protobuf.Timestamp
+	245, // 112: lms.v1.MyClassAttendance.starts_at:type_name -> google.protobuf.Timestamp
+	245, // 113: lms.v1.MyClassAttendance.marked_at:type_name -> google.protobuf.Timestamp
+	245, // 114: lms.v1.MyCourse.enrolled_at:type_name -> google.protobuf.Timestamp
 	122, // 115: lms.v1.MyCourseDetail.course:type_name -> lms.v1.MyCourse
-	245, // 116: lms.v1.MyCourseDetail.mentors:type_name -> lms.v1.Person
+	247, // 116: lms.v1.MyCourseDetail.mentors:type_name -> lms.v1.Person
 	145, // 117: lms.v1.MyCourseDetail.playlist:type_name -> lms.v1.PlaylistItem
 	52,  // 118: lms.v1.MyEarnings.row:type_name -> lms.v1.CommissionRow
 	51,  // 119: lms.v1.MyEarnings.entries:type_name -> lms.v1.CommissionEntry
 	139, // 120: lms.v1.MyEarnings.payouts:type_name -> lms.v1.Payout
 	178, // 121: lms.v1.MySales.counts:type_name -> lms.v1.SalesCounts
 	208, // 122: lms.v1.MySales.target:type_name -> lms.v1.TargetProgress
-	243, // 123: lms.v1.MyTask.due_at:type_name -> google.protobuf.Timestamp
-	243, // 124: lms.v1.MyTask.submitted_at:type_name -> google.protobuf.Timestamp
-	243, // 125: lms.v1.Notification.read_at:type_name -> google.protobuf.Timestamp
-	243, // 126: lms.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
+	245, // 123: lms.v1.MyTask.due_at:type_name -> google.protobuf.Timestamp
+	245, // 124: lms.v1.MyTask.submitted_at:type_name -> google.protobuf.Timestamp
+	245, // 125: lms.v1.Notification.read_at:type_name -> google.protobuf.Timestamp
+	245, // 126: lms.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
 	130, // 127: lms.v1.NotificationFeed.items:type_name -> lms.v1.Notification
-	243, // 128: lms.v1.OnlineUser.last_seen:type_name -> google.protobuf.Timestamp
+	245, // 128: lms.v1.OnlineUser.last_seen:type_name -> google.protobuf.Timestamp
 	59,  // 129: lms.v1.Overview.counts:type_name -> lms.v1.Counts
 	72,  // 130: lms.v1.Overview.daily:type_name -> lms.v1.DayPoint
 	63,  // 131: lms.v1.Overview.courses:type_name -> lms.v1.CourseStat
 	16,  // 132: lms.v1.Overview.attendance:type_name -> lms.v1.AttendanceStat
-	243, // 133: lms.v1.Payment.approved_at:type_name -> google.protobuf.Timestamp
-	243, // 134: lms.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
-	243, // 135: lms.v1.Payout.created_at:type_name -> google.protobuf.Timestamp
+	245, // 133: lms.v1.Payment.approved_at:type_name -> google.protobuf.Timestamp
+	245, // 134: lms.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
+	245, // 135: lms.v1.Payout.created_at:type_name -> google.protobuf.Timestamp
 	58,  // 136: lms.v1.PerformanceReport.rows:type_name -> lms.v1.CounsellorPerformance
 	119, // 137: lms.v1.PermissionCatalog.modules:type_name -> lms.v1.ModuleDef
 	143, // 138: lms.v1.PlayQuestion.options:type_name -> lms.v1.PlayOption
 	218, // 139: lms.v1.Presigned.upload:type_name -> lms.v1.Upload
-	240, // 140: lms.v1.Presigned.headers:type_name -> lms.v1.Presigned.HeadersEntry
+	242, // 140: lms.v1.Presigned.headers:type_name -> lms.v1.Presigned.HeadersEntry
 	149, // 141: lms.v1.PublicCourseDetail.course:type_name -> lms.v1.PublicCourse
 	151, // 142: lms.v1.PublicCourseDetail.lessons:type_name -> lms.v1.PublicLesson
-	245, // 143: lms.v1.PublicCourseDetail.mentors:type_name -> lms.v1.Person
+	247, // 143: lms.v1.PublicCourseDetail.mentors:type_name -> lms.v1.Person
 	148, // 144: lms.v1.PublicCourseDetail.batches:type_name -> lms.v1.PublicBatch
-	243, // 145: lms.v1.PublicPost.published_at:type_name -> google.protobuf.Timestamp
+	245, // 145: lms.v1.PublicPost.published_at:type_name -> google.protobuf.Timestamp
 	161, // 146: lms.v1.Quiz.questions:type_name -> lms.v1.QuizQuestion
-	243, // 147: lms.v1.QuizAttemptRow.started_at:type_name -> google.protobuf.Timestamp
-	243, // 148: lms.v1.QuizAttemptRow.submitted_at:type_name -> google.protobuf.Timestamp
+	245, // 147: lms.v1.QuizAttemptRow.started_at:type_name -> google.protobuf.Timestamp
+	245, // 148: lms.v1.QuizAttemptRow.submitted_at:type_name -> google.protobuf.Timestamp
 	162, // 149: lms.v1.QuizInput.questions:type_name -> lms.v1.QuizQuestionInput
-	243, // 150: lms.v1.QuizPlay.started_at:type_name -> google.protobuf.Timestamp
-	243, // 151: lms.v1.QuizPlay.deadline:type_name -> google.protobuf.Timestamp
+	245, // 150: lms.v1.QuizPlay.started_at:type_name -> google.protobuf.Timestamp
+	245, // 151: lms.v1.QuizPlay.deadline:type_name -> google.protobuf.Timestamp
 	144, // 152: lms.v1.QuizPlay.questions:type_name -> lms.v1.PlayQuestion
 	158, // 153: lms.v1.QuizQuestion.options:type_name -> lms.v1.QuizOption
 	159, // 154: lms.v1.QuizQuestionInput.options:type_name -> lms.v1.QuizOptionInput
 	153, // 155: lms.v1.QuizResult.review:type_name -> lms.v1.QuestionReview
 	155, // 156: lms.v1.QuizSubmitInput.answers:type_name -> lms.v1.QuizAnswer
-	243, // 157: lms.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
-	243, // 158: lms.v1.RequestLog.at:type_name -> google.protobuf.Timestamp
-	241, // 159: lms.v1.Role.permissions:type_name -> lms.v1.Role.PermissionsEntry
-	242, // 160: lms.v1.RoleInput.permissions:type_name -> lms.v1.RoleInput.PermissionsEntry
-	243, // 161: lms.v1.RosterRow.marked_at:type_name -> google.protobuf.Timestamp
+	245, // 157: lms.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
+	245, // 158: lms.v1.RequestLog.at:type_name -> google.protobuf.Timestamp
+	243, // 159: lms.v1.Role.permissions:type_name -> lms.v1.Role.PermissionsEntry
+	244, // 160: lms.v1.RoleInput.permissions:type_name -> lms.v1.RoleInput.PermissionsEntry
+	245, // 161: lms.v1.RosterRow.marked_at:type_name -> google.protobuf.Timestamp
 	31,  // 162: lms.v1.SalesSettings.business:type_name -> lms.v1.BusinessSettings
 	138, // 163: lms.v1.SalesSettings.payments:type_name -> lms.v1.PaymentSettings
 	34,  // 164: lms.v1.SalesSettings.crm:type_name -> lms.v1.CrmSettings
@@ -23889,7 +24017,7 @@ var file_lms_v1_types_proto_depIdxs = []int32{
 	132, // 170: lms.v1.ServerOverview.online:type_name -> lms.v1.OnlineCount
 	70,  // 171: lms.v1.ServerOverview.database:type_name -> lms.v1.DatabaseBrief
 	181, // 172: lms.v1.ServerOverview.points:type_name -> lms.v1.ServerPoint
-	243, // 173: lms.v1.ServerPoint.at:type_name -> google.protobuf.Timestamp
+	245, // 173: lms.v1.ServerPoint.at:type_name -> google.protobuf.Timestamp
 	28,  // 174: lms.v1.Settings.branding:type_name -> lms.v1.Branding
 	88,  // 175: lms.v1.Settings.google:type_name -> lms.v1.GoogleSettings
 	219, // 176: lms.v1.Settings.uploads:type_name -> lms.v1.UploadSettings
@@ -23897,12 +24025,12 @@ var file_lms_v1_types_proto_depIdxs = []int32{
 	182, // 178: lms.v1.SettingsView.settings:type_name -> lms.v1.Settings
 	89,  // 179: lms.v1.SettingsView.google_status:type_name -> lms.v1.GoogleStatus
 	28,  // 180: lms.v1.SiteInfo.branding:type_name -> lms.v1.Branding
-	244, // 181: lms.v1.SiteInfo.blocks:type_name -> google.protobuf.Struct
-	243, // 182: lms.v1.Staff.last_login_at:type_name -> google.protobuf.Timestamp
-	243, // 183: lms.v1.Staff.created_at:type_name -> google.protobuf.Timestamp
+	246, // 181: lms.v1.SiteInfo.blocks:type_name -> google.protobuf.Struct
+	245, // 182: lms.v1.Staff.last_login_at:type_name -> google.protobuf.Timestamp
+	245, // 183: lms.v1.Staff.created_at:type_name -> google.protobuf.Timestamp
 	176, // 184: lms.v1.Staff.roles:type_name -> lms.v1.RoleRef
-	243, // 185: lms.v1.Student.last_login_at:type_name -> google.protobuf.Timestamp
-	243, // 186: lms.v1.Student.created_at:type_name -> google.protobuf.Timestamp
+	245, // 185: lms.v1.Student.last_login_at:type_name -> google.protobuf.Timestamp
+	245, // 186: lms.v1.Student.created_at:type_name -> google.protobuf.Timestamp
 	192, // 187: lms.v1.StudentDetail.student:type_name -> lms.v1.Student
 	77,  // 188: lms.v1.StudentDetail.enrollments:type_name -> lms.v1.Enrollment
 	2,   // 189: lms.v1.StudentFeeAccount.admission:type_name -> lms.v1.Admission
@@ -23911,59 +24039,61 @@ var file_lms_v1_types_proto_depIdxs = []int32{
 	194, // 192: lms.v1.StudentFees.accounts:type_name -> lms.v1.StudentFeeAccount
 	135, // 193: lms.v1.StudentFees.pay:type_name -> lms.v1.PayInfo
 	76,  // 194: lms.v1.StudentInput.enrollments:type_name -> lms.v1.EnrollInput
-	243, // 195: lms.v1.Submission.reviewed_at:type_name -> google.protobuf.Timestamp
-	243, // 196: lms.v1.Submission.created_at:type_name -> google.protobuf.Timestamp
+	245, // 195: lms.v1.Submission.reviewed_at:type_name -> google.protobuf.Timestamp
+	245, // 196: lms.v1.Submission.created_at:type_name -> google.protobuf.Timestamp
 	201, // 197: lms.v1.Submission.items:type_name -> lms.v1.SubmissionItem
 	210, // 198: lms.v1.SubmissionDetail.task:type_name -> lms.v1.TaskBrief
-	245, // 199: lms.v1.SubmissionDetail.student:type_name -> lms.v1.Person
+	247, // 199: lms.v1.SubmissionDetail.student:type_name -> lms.v1.Person
 	198, // 200: lms.v1.SubmissionDetail.current:type_name -> lms.v1.Submission
 	198, // 201: lms.v1.SubmissionDetail.history:type_name -> lms.v1.Submission
 	216, // 202: lms.v1.SubmissionDetail.comments:type_name -> lms.v1.ThreadComment
 	202, // 203: lms.v1.SubmissionInput.items:type_name -> lms.v1.SubmissionItemInput
-	243, // 204: lms.v1.SubmissionRow.created_at:type_name -> google.protobuf.Timestamp
-	243, // 205: lms.v1.SubmissionRow.reviewed_at:type_name -> google.protobuf.Timestamp
+	245, // 204: lms.v1.SubmissionRow.created_at:type_name -> google.protobuf.Timestamp
+	245, // 205: lms.v1.SubmissionRow.reviewed_at:type_name -> google.protobuf.Timestamp
 	206, // 206: lms.v1.SyncResult.calendar:type_name -> lms.v1.SyncStep
 	206, // 207: lms.v1.SyncResult.attendance:type_name -> lms.v1.SyncStep
 	206, // 208: lms.v1.SyncResult.recording:type_name -> lms.v1.SyncStep
 	113, // 209: lms.v1.SyncResult.session:type_name -> lms.v1.LiveSession
-	243, // 210: lms.v1.SystemInfo.boot_time:type_name -> google.protobuf.Timestamp
-	243, // 211: lms.v1.SystemInfo.sampled_at:type_name -> google.protobuf.Timestamp
+	245, // 210: lms.v1.SystemInfo.boot_time:type_name -> google.protobuf.Timestamp
+	245, // 211: lms.v1.SystemInfo.sampled_at:type_name -> google.protobuf.Timestamp
 	186, // 212: lms.v1.TargetProgress.next_slab:type_name -> lms.v1.Slab
-	243, // 213: lms.v1.Task.due_at:type_name -> google.protobuf.Timestamp
-	243, // 214: lms.v1.TaskBrief.due_at:type_name -> google.protobuf.Timestamp
-	243, // 215: lms.v1.TaskInput.due_at:type_name -> google.protobuf.Timestamp
+	245, // 213: lms.v1.Task.due_at:type_name -> google.protobuf.Timestamp
+	245, // 214: lms.v1.TaskBrief.due_at:type_name -> google.protobuf.Timestamp
+	245, // 215: lms.v1.TaskInput.due_at:type_name -> google.protobuf.Timestamp
 	210, // 216: lms.v1.TaskPage.task:type_name -> lms.v1.TaskBrief
 	213, // 217: lms.v1.TaskPage.rules:type_name -> lms.v1.TaskRules
 	198, // 218: lms.v1.TaskPage.attempts:type_name -> lms.v1.Submission
 	216, // 219: lms.v1.TaskPage.comments:type_name -> lms.v1.ThreadComment
-	243, // 220: lms.v1.Team.created_at:type_name -> google.protobuf.Timestamp
+	245, // 220: lms.v1.Team.created_at:type_name -> google.protobuf.Timestamp
 	13,  // 221: lms.v1.ThreadComment.attachment:type_name -> lms.v1.Attachment
-	243, // 222: lms.v1.ThreadComment.created_at:type_name -> google.protobuf.Timestamp
+	245, // 222: lms.v1.ThreadComment.created_at:type_name -> google.protobuf.Timestamp
 	209, // 223: lms.v1.Video.tasks:type_name -> lms.v1.Task
-	243, // 224: lms.v1.VideoComment.created_at:type_name -> google.protobuf.Timestamp
-	221, // 225: lms.v1.VideoComment.replies:type_name -> lms.v1.VideoComment
-	29,  // 226: lms.v1.WaBroadcast.audience:type_name -> lms.v1.BroadcastAudience
-	243, // 227: lms.v1.WaBroadcast.created_at:type_name -> google.protobuf.Timestamp
-	243, // 228: lms.v1.WaBroadcast.finished_at:type_name -> google.protobuf.Timestamp
-	29,  // 229: lms.v1.WaBroadcastInput.audience:type_name -> lms.v1.BroadcastAudience
-	243, // 230: lms.v1.WaContact.last_inbound_at:type_name -> google.protobuf.Timestamp
-	243, // 231: lms.v1.WaContact.last_message_at:type_name -> google.protobuf.Timestamp
-	243, // 232: lms.v1.WaMessage.created_at:type_name -> google.protobuf.Timestamp
-	236, // 233: lms.v1.WaSendInput.template:type_name -> lms.v1.WaTemplateSend
-	243, // 234: lms.v1.WaTemplate.synced_at:type_name -> google.protobuf.Timestamp
-	230, // 235: lms.v1.WaThread.contact:type_name -> lms.v1.WaContact
-	231, // 236: lms.v1.WaThread.messages:type_name -> lms.v1.WaMessage
-	220, // 237: lms.v1.WatchPage.video:type_name -> lms.v1.Video
-	145, // 238: lms.v1.WatchPage.playlist:type_name -> lms.v1.PlaylistItem
-	127, // 239: lms.v1.WatchPage.tasks:type_name -> lms.v1.MyTask
-	125, // 240: lms.v1.WatchPage.quizzes:type_name -> lms.v1.MyQuiz
-	0,   // 241: lms.v1.Role.PermissionsEntry.value:type_name -> lms.v1.StringList
-	0,   // 242: lms.v1.RoleInput.PermissionsEntry.value:type_name -> lms.v1.StringList
-	243, // [243:243] is the sub-list for method output_type
-	243, // [243:243] is the sub-list for method input_type
-	243, // [243:243] is the sub-list for extension type_name
-	243, // [243:243] is the sub-list for extension extendee
-	0,   // [0:243] is the sub-list for field type_name
+	226, // 224: lms.v1.Video.resources:type_name -> lms.v1.VideoResource
+	245, // 225: lms.v1.VideoComment.created_at:type_name -> google.protobuf.Timestamp
+	221, // 226: lms.v1.VideoComment.replies:type_name -> lms.v1.VideoComment
+	226, // 227: lms.v1.VideoResourcesInput.resources:type_name -> lms.v1.VideoResource
+	29,  // 228: lms.v1.WaBroadcast.audience:type_name -> lms.v1.BroadcastAudience
+	245, // 229: lms.v1.WaBroadcast.created_at:type_name -> google.protobuf.Timestamp
+	245, // 230: lms.v1.WaBroadcast.finished_at:type_name -> google.protobuf.Timestamp
+	29,  // 231: lms.v1.WaBroadcastInput.audience:type_name -> lms.v1.BroadcastAudience
+	245, // 232: lms.v1.WaContact.last_inbound_at:type_name -> google.protobuf.Timestamp
+	245, // 233: lms.v1.WaContact.last_message_at:type_name -> google.protobuf.Timestamp
+	245, // 234: lms.v1.WaMessage.created_at:type_name -> google.protobuf.Timestamp
+	238, // 235: lms.v1.WaSendInput.template:type_name -> lms.v1.WaTemplateSend
+	245, // 236: lms.v1.WaTemplate.synced_at:type_name -> google.protobuf.Timestamp
+	232, // 237: lms.v1.WaThread.contact:type_name -> lms.v1.WaContact
+	233, // 238: lms.v1.WaThread.messages:type_name -> lms.v1.WaMessage
+	220, // 239: lms.v1.WatchPage.video:type_name -> lms.v1.Video
+	145, // 240: lms.v1.WatchPage.playlist:type_name -> lms.v1.PlaylistItem
+	127, // 241: lms.v1.WatchPage.tasks:type_name -> lms.v1.MyTask
+	125, // 242: lms.v1.WatchPage.quizzes:type_name -> lms.v1.MyQuiz
+	0,   // 243: lms.v1.Role.PermissionsEntry.value:type_name -> lms.v1.StringList
+	0,   // 244: lms.v1.RoleInput.PermissionsEntry.value:type_name -> lms.v1.StringList
+	245, // [245:245] is the sub-list for method output_type
+	245, // [245:245] is the sub-list for method input_type
+	245, // [245:245] is the sub-list for extension type_name
+	245, // [245:245] is the sub-list for extension extendee
+	0,   // [0:245] is the sub-list for field type_name
 }
 
 func init() { file_lms_v1_types_proto_init() }
@@ -24016,16 +24146,16 @@ func file_lms_v1_types_proto_init() {
 	file_lms_v1_types_proto_msgTypes[203].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[221].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[222].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[230].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[234].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[238].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[232].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[236].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[240].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lms_v1_types_proto_rawDesc), len(file_lms_v1_types_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   243,
+			NumMessages:   245,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

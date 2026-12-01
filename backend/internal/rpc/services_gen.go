@@ -374,6 +374,16 @@ func (c courseServer) UpdateVideo(ctx context.Context, req *connect.Request[lmsv
 	return connect.NewResponse(&lmsv1.UpdateVideoResponse{Video: videoToPB(out)}), nil
 }
 
+// UpdateVideoResources: Replace the links and files shown under a video
+func (c courseServer) UpdateVideoResources(ctx context.Context, req *connect.Request[lmsv1.UpdateVideoResourcesRequest]) (*connect.Response[lmsv1.UpdateVideoResourcesResponse], error) {
+	m := req.Msg
+	out, err := c.s.Courses.SetVideoResources(ctx, actor(ctx), idOf(m), videoResourcesInputFromPB(m.GetInput()))
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.UpdateVideoResourcesResponse{Video: videoToPB(out)}), nil
+}
+
 // DeleteVideo: Delete a video and its tasks
 func (c courseServer) DeleteVideo(ctx context.Context, req *connect.Request[lmsv1.DeleteVideoRequest]) (*connect.Response[lmsv1.DeleteVideoResponse], error) {
 	m := req.Msg

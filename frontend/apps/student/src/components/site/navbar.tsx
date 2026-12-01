@@ -3,9 +3,9 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AuthService, useRpcQuery } from "@lms/api-client";
-import { BrandMark, ThemeToggle, cn } from "@lms/ui";
+import { BrandLockup, ThemeToggle, cn } from "@lms/ui";
 import { imageUrl } from "@lms/api-client/image";
 
 const LINKS = [
@@ -16,16 +16,16 @@ const LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+/** Site logo: an uploaded logo (CMS branding) if set, otherwise the MS Ai school lockup. */
 export function Brand({ name, logo }: { name: string; logo?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2 rounded-full text-[22px] font-bold tracking-[-0.035em] text-[var(--site-violet)]">
+    <Link href="/" aria-label={`${name} home`} className="flex items-center rounded-lg text-foreground">
       {logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={imageUrl(logo, 320)} decoding="async" alt="" className="h-8 w-auto" />
+        <img src={imageUrl(logo, 320)} decoding="async" alt={name} className="h-9 w-auto" />
       ) : (
-        <BrandMark />
+        <BrandLockup className="text-[var(--site-blue-brand)] dark:text-white" />
       )}
-      <span>{name}</span>
     </Link>
   );
 }
@@ -47,13 +47,13 @@ export function Navbar({ name, logo, signup }: { name: string; logo?: string; si
   const active = (href: string) => !href.startsWith("/#") && path.startsWith(href);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 bg-background/85 backdrop-blur-xl transition-shadow", scrolled && "shadow-[0_1px_0_var(--border),0_8px_24px_-18px_rgb(var(--site-shadow)/0.35)]")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow]", scrolled ? "bg-background/85 shadow-[0_1px_0_var(--border),0_8px_24px_-18px_rgb(var(--site-shadow)/0.35)] backdrop-blur-xl" : "bg-transparent")}>
       <div className="mx-auto grid h-[72px] max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 md:h-[76px] lg:grid-cols-[1fr_auto_1fr]">
         <Brand name={name} logo={logo} />
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="site-glass hidden items-center gap-0.5 rounded-full p-1 lg:flex">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={cn("rounded-full px-4 py-2 text-[16px] font-medium transition-colors hover:text-foreground", active(l.href) ? "text-foreground" : "text-foreground/70")}>
+              className={cn("rounded-full px-4 py-1.5 text-[14px] font-medium transition-colors hover:bg-foreground/5 hover:text-foreground", active(l.href) ? "bg-foreground/[0.06] text-foreground" : "text-foreground/70")}>
               {l.label}
             </Link>
           ))}
@@ -61,11 +61,11 @@ export function Navbar({ name, logo, signup }: { name: string; logo?: string; si
         <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           {me.data ? (
-            <Link href="/learn/courses" className="site-btn site-btn-md site-btn-violet hidden sm:inline-flex">My learning</Link>
+            <Link href="/learn/courses" className="site-btn site-btn-sm site-btn-brand hidden sm:inline-flex">My learning <ArrowUpRight /></Link>
           ) : (
             <>
-              <Link href="/login" className="site-btn site-btn-md site-btn-light hidden sm:inline-flex">Sign in</Link>
-              {signup && <Link href="/register" className="site-btn site-btn-md site-btn-violet hidden sm:inline-flex">Get started</Link>}
+              <Link href="/login" className="site-btn site-btn-sm site-btn-light hidden sm:inline-flex">Sign in</Link>
+              {signup && <Link href="/register" className="site-btn site-btn-sm site-btn-brand hidden sm:inline-flex">Get started <ArrowUpRight /></Link>}
             </>
           )}
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Menu"}
@@ -82,11 +82,11 @@ export function Navbar({ name, logo, signup }: { name: string; logo?: string; si
           ))}
           <div className="mt-2 grid grid-cols-2 gap-2">
             {me.data ? (
-              <Link href="/learn/courses" className="site-btn site-btn-md site-btn-violet col-span-2">My learning</Link>
+              <Link href="/learn/courses" className="site-btn site-btn-md site-btn-brand col-span-2">My learning</Link>
             ) : (
               <>
                 <Link href="/login" className={cn("site-btn site-btn-md site-btn-light", !signup && "col-span-2")}>Sign in</Link>
-                {signup && <Link href="/register" className="site-btn site-btn-md site-btn-violet">Get started</Link>}
+                {signup && <Link href="/register" className="site-btn site-btn-md site-btn-brand">Get started</Link>}
               </>
             )}
           </div>

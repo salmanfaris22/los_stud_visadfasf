@@ -17,7 +17,7 @@ const site = createClient(SiteService, cached);
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const fallbackSite: SiteInfo = create(SiteInfoSchema, {
-  branding: { name: "LMS", tagline: "Learn by doing", logoUrl: "", primaryColor: "#6366f1", supportEmail: "" },
+  branding: { name: "MS Ai School", tagline: "Create with AI", logoUrl: "", primaryColor: "#12367c", supportEmail: "" },
   signup: true,
   google: false,
   blocks: {},

@@ -2,8 +2,11 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
+	"strconv"
 	"strings"
 
 	"github.com/google/uuid"
@@ -39,7 +42,46 @@ func toVideo(v repository.Video, tasks []dto.Task) dto.Video {
 	}
 	return dto.Video{ID: v.ID, CourseID: v.CourseID, Position: v.Position, Title: v.Title, Description: v.Description, Provider: v.Provider,
 		ProviderRef: v.ProviderRef, SourceURL: v.SourceUrl, EmbedURL: EmbedURL(v.Provider, v.ProviderRef), ThumbnailURL: ThumbnailURL(v.Provider, v.ProviderRef),
-		DurationSeconds: v.DurationSeconds, IsPreview: v.IsPreview, Tasks: tasks}
+		DurationSeconds: v.DurationSeconds, IsPreview: v.IsPreview, Tasks: tasks, Resources: parseResources(v.Resources)}
+}
+
+// parseResources reads a video's resources column; bad JSON reads as none.
+func parseResources(raw json.RawMessage) []dto.VideoResource {
+	out := []dto.VideoResource{}
+	_ = json.Unmarshal(raw, &out)
+	return out
+}
+
+// isUploadedFileURL reports whether s is our own file link, /api/v1/files/<uuid> (used when S3_PUBLIC_URL is not set).
+func isUploadedFileURL(s string) bool {
+	rest, ok := strings.CutPrefix(s, "/api/v1/files/")
+	if !ok {
+		return false
+	}
+	_, err := uuid.Parse(rest)
+	return err == nil
+}
+
+// cleanResources trims the list and keeps only web links or our own file links, so a resource can never be a javascript: or data: URL.
+func cleanResources(in []dto.VideoResource) ([]dto.VideoResource, error) {
+	out := make([]dto.VideoResource, 0, len(in))
+	for i, r := range in {
+		r.Title, r.URL = strings.TrimSpace(r.Title), strings.TrimSpace(r.URL)
+		if r.Title == "" || r.URL == "" {
+			return nil, apperr.Invalid("resource %d needs a title and a link", i+1)
+		}
+		if !isUploadedFileURL(r.URL) {
+			u, err := url.Parse(r.URL)
+			if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+				return nil, apperr.Invalid("resource %q: use a full http(s) link", r.Title)
+			}
+		}
+		if r.Kind != "file" {
+			r.Kind = "link"
+		}
+		out = append(out, r)
+	}
+	return out, nil
 }
 
 // mentors returns a course's mentors (shared by admin, portal and public site).
@@ -302,6 +344,24 @@ func (s *CourseService) UpdateVideo(ctx context.Context, actor *auth.Principal, 
 		return dto.Video{}, dbErr(err, "video")
 	}
 	s.audit.Log(ctx, actor, "update", "video", id, map[string]string{"title": v.Title, "provider": v.Provider})
+	return toVideo(v, nil), nil
+}
+
+// SetVideoResources replaces the links and files shown under a video.
+func (s *CourseService) SetVideoResources(ctx context.Context, actor *auth.Principal, id uuid.UUID, in dto.VideoResourcesInput) (dto.Video, error) {
+	if _, err := s.loadVideo(ctx, actor, id); err != nil {
+		return dto.Video{}, err
+	}
+	list, err := cleanResources(in.Resources)
+	if err != nil {
+		return dto.Video{}, err
+	}
+	raw, _ := json.Marshal(list)
+	v, err := s.Q.UpdateVideoResources(ctx, repository.UpdateVideoResourcesParams{ID: id, Resources: raw})
+	if err != nil {
+		return dto.Video{}, dbErr(err, "video")
+	}
+	s.audit.Log(ctx, actor, "update", "video", id, map[string]string{"title": v.Title, "resources": strconv.Itoa(len(list))})
 	return toVideo(v, nil), nil
 }
 

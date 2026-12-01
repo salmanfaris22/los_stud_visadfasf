@@ -2,10 +2,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Award, Check, CheckCircle2, ChevronRight, ClipboardCheck, MonitorPlay, Play } from "lucide-react";
+import { ArrowLeft, Award, Check, Play } from "lucide-react";
 import { Avatar, Button, EmptyState, Markdown, Skeleton, cn, formatDuration, formatHours } from "@lms/ui";
 
-import { CourseCover, ThinProgress, accent } from "@/features/learn/course-card";
+import { CourseCover, accent } from "@/features/learn/course-card";
 import { PortalService, useRpcQuery } from "@lms/api-client";
 
 export default function MyCoursePage() {
@@ -26,74 +26,112 @@ export default function MyCoursePage() {
   const cta = finished ? "Watch again" : c.progressPct > 0 ? "Continue course" : "Start course";
   const longText = description.length > 600;
 
-  const sideCard = (
-    <div className="overflow-hidden rounded-lg border bg-card text-card-foreground shadow-xl dark:border-rail-border">
-      <Link href={next ? `/learn/watch/${next.id}` : "#"} className="group relative block aspect-video overflow-hidden bg-muted">
-        <CourseCover id={id} title={c.title} label={c.category} src={c.thumbnailUrl || next?.thumbnailUrl} />
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/25 transition group-hover:bg-black/40">
-          <span className="flex size-14 items-center justify-center rounded-full bg-white text-black shadow-lg transition group-hover:scale-110"><Play className="size-6 translate-x-0.5 fill-current" /></span>
-        </span>
-      </Link>
-      <div className="p-5">
-        {next ? (
-          <Button size="lg" asChild className={cn("h-12 w-full rounded-md text-base font-bold", accent.button)}>
-            <Link href={`/learn/watch/${next.id}`}>{cta}</Link>
-          </Button>
-        ) : <p className="text-sm text-muted-foreground">Lessons will appear here soon.</p>}
-        {next && !finished && <p className="mt-2.5 truncate text-center text-xs text-muted-foreground">Up next: <b className="text-foreground">{next.title}</b></p>}
-        <h3 className="mt-5 text-sm font-bold">This course includes:</h3>
-        <ul className="mt-2.5 space-y-2 text-sm">
-          <li className="flex items-center gap-2.5"><MonitorPlay className="size-4 text-muted-foreground" />{formatHours(totalSec)} of video in {playlist.length} lectures</li>
-          <li className="flex items-center gap-2.5"><ClipboardCheck className="size-4 text-muted-foreground" />{taskCount} hands-on task{taskCount === 1 ? "" : "s"} reviewed by mentors</li>
-          <li className="flex items-center gap-2.5"><Award className="size-4 text-muted-foreground" />Certificate of completion</li>
-        </ul>
-      </div>
-    </div>
-  );
+  const videoTotal = playlist.length;
+  const ring = 2 * Math.PI * 34;
 
   return (
-    <div className="relative">
-      {/* Desktop: card floats over the hero and sticks while scrolling, like Udemy */}
-      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
-        <div className="mx-auto flex h-full max-w-7xl justify-end pt-11">
-          <div className="pointer-events-auto w-[340px]"><div className="sticky top-20">{sideCard}</div></div>
-        </div>
-      </div>
+    <div className="mx-auto max-w-7xl">
+      <Link href="/learn/courses" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-foreground">
+        <ArrowLeft className="size-4" />My learning
+      </Link>
 
-      {/* Hero band */}
-      <div className="-mx-4 -mt-7 bg-rail text-rail-foreground sm:-mx-6 lg:-mx-8">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_340px] lg:px-8 lg:py-10">
-          <div className="min-w-0 lg:py-2">
-            <nav className="flex flex-wrap items-center gap-1 text-sm font-bold text-blue-300" aria-label="Breadcrumb">
-              <Link href="/learn/courses" className="hover:text-blue-200">My learning</Link>
-              {c.category && <><ChevronRight className="size-4 text-rail-muted" /><span>{c.category}</span></>}
-            </nav>
-            <h1 className="mt-3 font-display text-[28px] leading-tight font-extrabold sm:text-[36px]">{c.title}</h1>
-            {c.subtitle && <p className="mt-3 max-w-3xl text-base sm:text-lg">{c.subtitle}</p>}
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              {c.level && <span className="rounded bg-amber-200 px-2 py-0.5 text-xs font-bold text-amber-950 capitalize">{c.level}</span>}
-              {c.batchName && <span>Batch <b>{c.batchName}</b></span>}
-              <span className="text-rail-muted">{playlist.length} lectures · {formatHours(totalSec)} total</span>
+      {/* Hero: cover on the left, title + progress + CTA on the right */}
+      <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,520px)_1fr]">
+        <Link href={next ? `/learn/watch/${next.id}` : "#"} className="group relative block aspect-video overflow-hidden rounded-2xl bg-muted shadow-xl">
+          <CourseCover id={id} title={c.title} label={c.category} src={c.thumbnailUrl || next?.thumbnailUrl} className="transition duration-300 group-hover:scale-[1.03]" />
+          {c.level && (
+            <span className="absolute top-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-bold text-white capitalize backdrop-blur">{c.level}</span>
+          )}
+        </Link>
+
+        <div className="min-w-0">
+          <h1 className="font-display text-[22px] leading-snug font-extrabold sm:text-3xl lg:text-4xl lg:leading-tight">{c.title}</h1>
+          <p className="mt-3 text-base text-muted-foreground">
+            {[c.category, `${videoTotal} lesson${videoTotal === 1 ? "" : "s"}`, formatHours(totalSec), c.batchName && `Batch ${c.batchName}`].filter(Boolean).join(" · ")}
+          </p>
+          {c.subtitle && <p className="mt-3 max-w-2xl text-base">{c.subtitle}</p>}
+
+          <div className="mt-6 flex items-center gap-5">
+            <div className="relative size-20 shrink-0">
+              <svg viewBox="0 0 80 80" className="size-20 -rotate-90">
+                <circle cx="40" cy="40" r="34" fill="none" strokeWidth="6" className="stroke-muted" />
+                <circle cx="40" cy="40" r="34" fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-blue-500 transition-all"
+                  strokeDasharray={ring} strokeDashoffset={ring * (1 - Math.min(100, c.progressPct) / 100)} />
+              </svg>
+              <span className="absolute inset-0 grid place-items-center text-sm font-bold tabular-nums">{c.progressPct}%</span>
             </div>
-            {mentors.length > 0 && (
-              <p className="mt-3 text-sm">Mentors {mentors.map((m, i) => <React.Fragment key={m.id}>{i > 0 && ", "}<b className="text-blue-300">{m.name}</b></React.Fragment>)}</p>
-            )}
-            <div className="mt-6 max-w-md">
-              <div className="mb-1.5 flex justify-between text-xs text-rail-muted">
-                <span><b className="text-rail-foreground tabular-nums">{c.progressPct}%</b> complete</span>
-                <span className="tabular-nums">{c.approvedTasks}/{c.totalTasks} tasks approved</span>
-              </div>
-              <ThinProgress value={c.progressPct} className="bg-white/15" />
+            <div>
+              <p className="text-xl font-bold">{doneCount} of {videoTotal} lessons done</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">Lifetime access</p>
             </div>
           </div>
 
-          {/* Side card on phones and tablets */}
-          <div className="lg:hidden">{sideCard}</div>
+          {next ? (
+            <Button size="lg" asChild className="mt-6 h-12 w-full rounded-full bg-white px-7 sm:w-auto text-base font-bold text-black hover:bg-white/90">
+              <Link href={`/learn/watch/${next.id}`}><Play className="mr-1 size-4 fill-current" />{cta}</Link>
+            </Button>
+          ) : <p className="mt-6 text-sm text-muted-foreground">Lessons will appear here soon.</p>}
+          {next && !finished && <p className="mt-3 truncate text-sm text-muted-foreground">Up next: <b className="text-foreground">{next.title}</b></p>}
+          {mentors.length > 0 && (
+            <p className="mt-3 text-sm text-muted-foreground">Mentors {mentors.map((m, i) => <React.Fragment key={m.id}>{i > 0 && ", "}<b className="text-foreground">{m.name}</b></React.Fragment>)}</p>
+          )}
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-8 pt-8 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-9">
+      {/* Certificate */}
+      <section className="mt-8 flex items-start gap-4 rounded-2xl border p-4 sm:mt-10 sm:gap-5 sm:p-6">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted sm:size-14"><Award className="size-6" /></span>
+        <div className="min-w-0">
+          <h2 className="text-lg font-bold">{finished ? "Certificate unlocked" : "Earn your certificate"}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Finish every video and task to unlock a certificate with your name and an ID anyone can verify.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <span className="rounded-full border px-3 py-1 text-sm font-semibold tabular-nums">Videos {doneCount}/{videoTotal}</span>
+            <span className="rounded-full border px-3 py-1 text-sm font-semibold tabular-nums">Tasks {c.approvedTasks}/{c.totalTasks}</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-10 space-y-10">
+          <section>
+            <h2 className="flex items-baseline gap-3 font-display text-2xl font-extrabold">Lessons <span className="text-sm font-semibold text-muted-foreground">{doneCount} of {videoTotal} done</span></h2>
+            {playlist.length === 0 ? (
+              <p className="mt-4 rounded-lg border p-5 text-sm text-muted-foreground">No lessons yet.</p>
+            ) : (
+              <ol className="mt-5 grid gap-x-5 gap-y-4 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-3 xl:grid-cols-4">
+                {playlist.map((v, i) => {
+                  const isNext = v.id === next?.id && !finished;
+                  return (
+                    <li key={v.id}>
+                      <Link href={`/learn/watch/${v.id}`} className="group flex items-start gap-3 rounded-xl outline-offset-4 sm:block">
+                        <div className={cn("relative aspect-video w-40 shrink-0 overflow-hidden rounded-xl bg-muted ring-2 sm:w-auto ring-transparent transition", isNext && "ring-white/80")}>
+                          <CourseCover id={id} title={v.title} label={`Lesson ${i + 1}`} src={v.thumbnailUrl} className="transition duration-300 group-hover:scale-105 max-sm:[&>span]:hidden" />
+                          <span className="absolute inset-0 grid place-items-center bg-black/30 opacity-0 transition group-hover:opacity-100">
+                            <Play className="size-9 fill-white text-white drop-shadow" />
+                          </span>
+                          {v.durationSeconds > 0 && <span className="absolute right-1.5 bottom-1.5 rounded-md bg-black/80 px-1.5 py-0.5 text-xs font-bold sm:right-2 sm:bottom-2 sm:px-2 sm:text-sm text-white tabular-nums">{formatDuration(v.durationSeconds)}</span>}
+                        </div>
+                        <div className="flex min-w-0 gap-3 sm:mt-3">
+                          <span className={cn("hidden size-9 shrink-0 place-items-center sm:grid rounded-full text-sm font-bold tabular-nums",
+                            v.done ? "bg-emerald-500 text-white" : isNext ? "bg-white text-black" : "bg-muted text-muted-foreground")}>
+                            {v.done ? <Check className="size-4" /> : i + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <span className="line-clamp-2 text-sm leading-snug font-bold sm:text-base group-hover:underline"><span className="sm:hidden">{i + 1}. </span>{v.title}</span>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                              {isNext && <span className="rounded-full bg-muted px-2.5 py-1 font-bold">Up next</span>}
+                              {v.done && <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 font-bold text-emerald-500">Done</span>}
+                              {v.taskCount > 0 && <span className="rounded-full bg-muted px-2.5 py-1 font-bold">{v.approvedCount}/{v.taskCount} Task{v.taskCount === 1 ? "" : "s"}</span>}
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </section>
+
           {whatYouLearn.length > 0 && (
             <section className="rounded-lg border p-6">
               <h2 className="font-display text-xl font-extrabold">What you'll learn</h2>
@@ -102,39 +140,6 @@ export default function MyCoursePage() {
               </ul>
             </section>
           )}
-
-          <section>
-            <h2 className="font-display text-xl font-extrabold">Course content</h2>
-            <p className="mt-2 mb-4 text-sm text-muted-foreground">{playlist.length} lectures · {formatHours(totalSec)} total length · {doneCount} done</p>
-            {playlist.length === 0 ? (
-              <p className="rounded-lg border p-5 text-sm text-muted-foreground">No lectures yet.</p>
-            ) : (
-              <ol className="grid gap-x-4 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
-                {playlist.map((v, i) => {
-                  const isNext = v.id === next?.id && !finished;
-                  return (
-                    <li key={v.id}>
-                      <Link href={`/learn/watch/${v.id}`} className="group block rounded-xl outline-offset-4">
-                        <div className={cn("relative aspect-video overflow-hidden rounded-xl bg-muted ring-2 ring-transparent transition", isNext && "ring-blue-500")}>
-                          <CourseCover id={id} title={v.title} label={`Lecture ${i + 1}`} src={v.thumbnailUrl} className="transition duration-300 group-hover:scale-105" />
-                          <span className="absolute inset-0 grid place-items-center bg-black/30 opacity-0 transition group-hover:opacity-100">
-                            <Play className="size-9 fill-white text-white drop-shadow" />
-                          </span>
-                          {v.done && <CheckCircle2 className="absolute top-2 left-2 size-5 rounded-full bg-black/60 text-white" aria-label="Done" />}
-                          {v.durationSeconds > 0 && <span className="absolute right-1.5 bottom-1.5 rounded bg-black/80 px-1.5 py-0.5 text-[11px] font-medium text-white tabular-nums">{formatDuration(v.durationSeconds)}</span>}
-                        </div>
-                        <span className="mt-2.5 line-clamp-2 text-sm leading-snug font-bold group-hover:underline">{i + 1}. {v.title}</span>
-                        <span className="mt-1 block text-xs text-muted-foreground">
-                          {isNext ? <span className={cn("font-bold", accent.text)}>Up next · </span> : null}
-                          {v.taskCount > 0 ? `${v.approvedCount}/${v.taskCount} tasks approved` : "No tasks"}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            )}
-          </section>
 
           {description && (
             <section>
@@ -163,7 +168,6 @@ export default function MyCoursePage() {
               </div>
             </section>
           )}
-        </div>
       </div>
     </div>
   );

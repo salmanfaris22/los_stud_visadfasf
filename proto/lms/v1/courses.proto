@@ -57,6 +57,10 @@ service CourseService {
   rpc UpdateVideo(UpdateVideoRequest) returns (UpdateVideoResponse) {
     option (lms.v1.access) = {perm: {module: "courses", action: "edit"}};
   }
+  // Replace the links and files shown under a video
+  rpc UpdateVideoResources(UpdateVideoResourcesRequest) returns (UpdateVideoResourcesResponse) {
+    option (lms.v1.access) = {perm: {module: "courses", action: "edit"}};
+  }
   // Delete a video and its tasks
   rpc DeleteVideo(DeleteVideoRequest) returns (DeleteVideoResponse) {
     option (lms.v1.access) = {perm: {module: "courses", action: "delete"}};
@@ -168,6 +172,15 @@ message UpdateVideoRequest {
 }
 
 message UpdateVideoResponse {
+  Video video = 1;
+}
+
+message UpdateVideoResourcesRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  VideoResourcesInput input = 2 [(buf.validate.field).required = true];
+}
+
+message UpdateVideoResourcesResponse {
   Video video = 1;
 }
 

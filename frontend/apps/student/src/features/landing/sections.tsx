@@ -2,10 +2,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Award, CheckCircle2, ChevronRight, Clock, PlayCircle, Plus, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, BarChart3, CheckCircle2, ChevronRight, Clock, Globe, PlayCircle, Plus, Users } from "lucide-react";
 import type { PublicCourse } from "@lms/api-client";
 import { cn, formatHours } from "@lms/ui";
 import { FeatureVignette } from "./vignettes";
+import { SWIPE_ITEM, SWIPE_ROW, SwipeHint } from "./swipe";
 import { imageUrl } from "@lms/api-client/image";
 
 type Block = Record<string, unknown>;
@@ -16,7 +17,7 @@ function SectionHeading({ title, subtitle, center, action }: { title: string; su
   return (
     <div className={cn("flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between", center && "items-center text-center sm:flex-col sm:items-center")}>
       <div className={cn("max-w-2xl", center && "mx-auto")}>
-        <h2 className="font-display text-[34px] leading-[1.05] font-extrabold tracking-[-0.04em] sm:text-[50px]">{title}</h2>
+        <h2 className="site-serif text-[40px] leading-[1.02] sm:text-[56px]">{title}</h2>
         {subtitle && <p className="mt-4 text-[17px] leading-8 text-muted-foreground sm:text-lg">{subtitle}</p>}
       </div>
       {action}
@@ -35,7 +36,7 @@ export function Stats({ data }: { data?: Block }) {
         {items.map((s, i) => (
           <div key={s.label} className={cn("flex flex-col items-center gap-2 px-6 py-7 text-center sm:py-8", i % 2 === 1 && "border-l", i >= 2 && "border-t md:border-t-0", i > 0 && "md:border-l")}>
             <dt className="text-[15px] text-muted-foreground">{s.label}</dt>
-            <dd className="font-display order-first text-[36px] leading-none font-extrabold tracking-[-0.04em] tabular-nums sm:text-[44px]">{s.value}</dd>
+            <dd className="site-serif order-first text-[44px] leading-none tabular-nums sm:text-[56px]">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -53,18 +54,19 @@ export function Features({ data }: { data?: Block }) {
   if (!items.length) return null;
   const bento = items.length === 6;
   return (
-    <section id="features" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-28 pb-24 sm:px-6 sm:pt-36 sm:pb-32">
+    <section id="features" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10 pb-16 sm:px-6 sm:pt-24 sm:pb-32">
       <SectionHeading center title={str(data, "title", "Everything you need to learn by doing")} subtitle="Each part of a course lives in one place, from the first video to the certificate." />
-      <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+      <SwipeHint />
+      <div className={cn("mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6", SWIPE_ROW)}>
         {items.map((f, i) => {
           const span = bento ? SPANS_6[i]! : "lg:col-span-2";
           const wide = span.includes("lg:col-span-4");
           return (
-            <article key={f.title} className={cn("flex flex-col overflow-hidden rounded-[28px] border bg-card", span)}>
+            <article key={f.title} className={cn(SWIPE_ITEM, "flex flex-col overflow-hidden rounded-[28px] border bg-card", span)}>
               <div aria-hidden className="h-56 border-b bg-[var(--site-tile)] p-5">
                 <FeatureVignette icon={f.icon} wide={wide} />
               </div>
-              <div className="p-7">
+              <div className="p-6 sm:p-7">
                 <h3 className="text-[19px] font-bold tracking-[-0.01em]">{f.title}</h3>
                 <p className="mt-2 max-w-prose text-[15px] leading-7 text-muted-foreground">{f.body}</p>
               </div>
@@ -79,10 +81,10 @@ export function Features({ data }: { data?: Block }) {
 /* ───────────────────────── Courses ───────────────────────── */
 
 const COVERS: [string, string][] = [
-  ["#ece6ff", "#dcebff"],
-  ["#ffe7d6", "#fbdcef"],
-  ["#dcf5ea", "#dcecff"],
-  ["#fff2c9", "#ffe0cf"],
+  ["#e3ecff", "#d4e4ff"],
+  ["#e6f3ff", "#dbe7ff"],
+  ["#e1f0fb", "#d9e6fb"],
+  ["#eaf0ff", "#dde9ff"],
 ];
 
 function hash(s: string) {
@@ -92,7 +94,7 @@ function hash(s: string) {
 }
 
 /** Cover for a course without a thumbnail: two lesson cards on a pastel ground. */
-function CourseCover({ id }: { id: string }) {
+export function CourseCover({ id }: { id: string }) {
   const [a, b] = COVERS[hash(id) % COVERS.length]!;
   return (
     <div className="relative size-full" style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}>
@@ -100,46 +102,97 @@ function CourseCover({ id }: { id: string }) {
         <div className="aspect-[16/7] rounded-lg bg-white/70" />
         <div className="mt-2 h-1.5 w-2/3 rounded-full bg-white/80" />
       </div>
-      <div className="absolute top-1/2 left-1/2 w-[58%] -translate-x-1/2 -translate-y-[42%] rounded-xl bg-white p-2.5 shadow-[0_12px_30px_-12px_rgb(35_24_84/0.35)]">
-        <div className="flex aspect-[16/7] items-center justify-center rounded-lg bg-[#1c1830]">
+      <div className="absolute top-1/2 left-1/2 w-[58%] -translate-x-1/2 -translate-y-[42%] rounded-xl bg-white p-2.5 shadow-[0_12px_30px_-12px_rgb(18_40_100/0.35)]">
+        <div className="flex aspect-[16/7] items-center justify-center rounded-lg bg-[#12367c]">
           <span className="flex size-7 items-center justify-center rounded-full bg-white">
-            <svg viewBox="0 0 24 24" className="ml-0.5 size-3 fill-[#6d45f5]" aria-hidden><path d="M7 4.8v14.4c0 .9.97 1.45 1.74.98l11.5-7.2a1.15 1.15 0 0 0 0-1.96L8.74 3.82C7.97 3.35 7 3.9 7 4.8Z" /></svg>
+            <svg viewBox="0 0 24 24" className="ml-0.5 size-3 fill-[var(--site-violet)]" aria-hidden><path d="M7 4.8v14.4c0 .9.97 1.45 1.74.98l11.5-7.2a1.15 1.15 0 0 0 0-1.96L8.74 3.82C7.97 3.35 7 3.9 7 4.8Z" /></svg>
           </span>
         </div>
-        <div className="mt-2 h-1.5 w-3/4 rounded-full bg-[#e9e6f2]" />
-        <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-[#f0eef6]" />
+        <div className="mt-2 h-1.5 w-3/4 rounded-full bg-[#e3e9f5]" />
+        <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-[#eef2f9]" />
       </div>
     </div>
   );
 }
 
+/** Course thumbnail, or the drawn cover when there is none. */
+function CourseImage({ c, width = 640 }: { c: PublicCourse; width?: number }) {
+  return c.thumbnailUrl ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={imageUrl(c.thumbnailUrl, width)} loading="lazy" decoding="async" alt="" className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+  ) : (
+    <CourseCover id={c.id} />
+  );
+}
+
+/** Public course card: image with price, category, title, then lessons and length, and an arrow that slides on hover. */
 export function CourseCard({ c }: { c: PublicCourse; index?: number }) {
   return (
     <Link href={`/courses/${c.slug}`}
-      className="group flex h-full flex-col rounded-[28px] border bg-card p-3 transition-colors hover:border-[var(--site-violet-line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-violet)]">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[20px]">
-        {c.thumbnailUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl(c.thumbnailUrl, 640)} loading="lazy" decoding="async" alt="" className="size-full object-cover" />
-        ) : (
-          <CourseCover id={c.id} />
-        )}
-        {c.priceLabel && <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-[13px] font-bold text-[#19171f] shadow-sm">{c.priceLabel}</span>}
+      className="group flex h-full flex-col overflow-hidden rounded-[26px] border bg-card transition duration-300 hover:-translate-y-1 hover:border-[var(--site-violet-line)] hover:shadow-[0_24px_50px_-28px_rgb(var(--site-shadow)/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-violet)]">
+      <div className="relative m-2 mb-0 aspect-[16/10] overflow-hidden rounded-[20px] bg-muted">
+        <CourseImage c={c} />
+        {c.priceLabel && <span className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-[13px] font-bold text-[#0d1b3d] shadow-sm backdrop-blur">{c.priceLabel}</span>}
+        {c.category && <span className="absolute top-3 left-3 rounded-full bg-[#0d1b3d]/70 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur">{c.category}</span>}
       </div>
-      <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
-        <div className="flex flex-wrap gap-2 text-[12px] font-semibold">
-          {c.level && <span className="rounded-full bg-[var(--site-violet-soft)] px-2.5 py-1 text-[var(--site-violet)] capitalize">{c.level}</span>}
-          {c.category && <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{c.category}</span>}
-        </div>
-        <h3 className="mt-3 line-clamp-2 text-[19px] leading-snug font-bold tracking-[-0.01em]">{c.title}</h3>
+      <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+        <h3 className="line-clamp-2 text-[19px] leading-snug font-bold tracking-[-0.01em]">{c.title}</h3>
         {c.subtitle && <p className="mt-1.5 line-clamp-2 text-[15px] leading-6 text-muted-foreground">{c.subtitle}</p>}
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-[13px] font-medium text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5"><PlayCircle className="size-4" />{c.videoCount} {c.videoCount === 1 ? "lesson" : "lessons"}</span>
-          {c.totalSeconds > 0 && <span className="inline-flex items-center gap-1.5"><Clock className="size-4" />{formatHours(c.totalSeconds)}</span>}
-          {c.studentCount > 0 && <span className="inline-flex items-center gap-1.5"><Users className="size-4" />{c.studentCount} {c.studentCount === 1 ? "learner" : "learners"}</span>}
+        <div className="mt-auto flex items-center gap-3 pt-5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5"><PlayCircle className="size-4" />{c.videoCount} {c.videoCount === 1 ? "lesson" : "lessons"}</span>
+            {c.totalSeconds > 0 && <span className="inline-flex items-center gap-1.5"><Clock className="size-4" />{formatHours(c.totalSeconds)}</span>}
+            {c.level && <span className="inline-flex items-center gap-1.5 capitalize"><BarChart3 className="size-4" />{c.level}</span>}
+          </div>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--site-violet-soft)] text-[var(--site-violet)] transition group-hover:bg-[var(--site-blue-brand)] group-hover:text-white">
+            <ArrowUpRight className="size-[18px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </div>
       </div>
     </Link>
+  );
+}
+
+/** The first course on the catalog, shown big: image left, details and a button right. */
+export function FeaturedCourse({ c }: { c: PublicCourse }) {
+  return (
+    <Link href={`/courses/${c.slug}`}
+      className="group grid overflow-hidden rounded-[30px] border bg-card transition duration-300 hover:border-[var(--site-violet-line)] hover:shadow-[0_30px_60px_-30px_rgb(var(--site-shadow)/0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-violet)] md:grid-cols-[1.25fr_1fr]">
+      <div className="relative m-2 aspect-[16/10] overflow-hidden rounded-[24px] bg-muted md:mr-0 md:aspect-auto md:min-h-[340px]">
+        <CourseImage c={c} width={1100} />
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--site-blue-brand)] px-3 py-1.5 text-[12px] font-bold tracking-wide text-white uppercase shadow-md">Featured</span>
+      </div>
+      <div className="flex flex-col p-6 sm:p-8 md:p-10">
+        <div className="flex flex-wrap gap-2 text-[12px] font-semibold">
+          {c.category && <span className="rounded-full bg-[var(--site-violet-soft)] px-3 py-1 text-[var(--site-violet)]">{c.category}</span>}
+          {c.level && <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground capitalize">{c.level}</span>}
+        </div>
+        <h2 className="site-serif mt-4 text-[34px] leading-[1.05] sm:text-[44px]">{c.title}</h2>
+        {c.subtitle && <p className="mt-3 text-[16px] leading-7 text-muted-foreground">{c.subtitle}</p>}
+        <dl className="mt-6 grid grid-cols-2 gap-3 text-[14px]">
+          <Fact icon={<PlayCircle />} label="Lessons" value={String(c.videoCount)} />
+          {c.totalSeconds > 0 && <Fact icon={<Clock />} label="Length" value={formatHours(c.totalSeconds)} />}
+          {c.language && <Fact icon={<Globe />} label="Language" value={c.language} />}
+          {c.studentCount >= 10 && <Fact icon={<Users />} label="Learners" value={String(c.studentCount)} />}
+        </dl>
+        <div className="mt-auto flex flex-wrap items-center gap-4 pt-8">
+          <span className="site-btn site-btn-md site-btn-brand">View course<ArrowRight className="transition-transform group-hover:translate-x-0.5" /></span>
+          {c.priceLabel && <span className="text-[22px] font-bold tracking-tight">{c.priceLabel}</span>}
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl bg-muted/60 px-3 py-2.5">
+      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-card text-[var(--site-violet)] [&>svg]:size-4">{icon}</span>
+      <span className="min-w-0">
+        <dt className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">{label}</dt>
+        <dd className="truncate font-semibold capitalize">{value}</dd>
+      </span>
+    </div>
   );
 }
 
@@ -149,7 +202,7 @@ export function CoursesShowcase({ courses }: { courses: PublicCourse[] }) {
     <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32">
       <SectionHeading title="Start with a course" subtitle="Short video lessons with a task after each one. Finish every task and your certificate is issued."
         action={<Link href="/courses" className="site-btn site-btn-md site-btn-light self-start sm:self-auto">All courses<ChevronRight /></Link>} />
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{courses.slice(0, 6).map((c) => <CourseCard key={c.id} c={c} />)}</div>
+      <SwipeHint /><div className={cn("mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3", SWIPE_ROW)}>{courses.slice(0, 6).map((c) => <div key={c.id} className={SWIPE_ITEM}><CourseCard c={c} /></div>)}</div>
     </section>
   );
 }
@@ -262,12 +315,12 @@ export function FAQ({ data }: { data?: Block }) {
 export function CTA({ data }: { data?: Block }) {
   return (
     <section className="px-4 pb-24 sm:px-6 sm:pb-32">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[36px] px-7 py-16 text-white sm:px-16 sm:py-20"
-        style={{ background: "linear-gradient(135deg, color-mix(in oklab, var(--site-violet) 78%, #ff8cc6) 0%, var(--site-violet) 48%, color-mix(in oklab, var(--site-violet) 72%, #170c45) 100%)" }}>
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] px-6 py-14 text-white sm:rounded-[36px] sm:px-16 sm:py-20"
+        style={{ background: "linear-gradient(135deg, #3b6ff0 0%, #1f56d6 45%, #0b1f4d 100%)" }}>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.09)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(70%_90%_at_85%_50%,#000,transparent)]" />
         <div className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <h2 className="font-display text-[36px] leading-[1.04] font-extrabold tracking-[-0.04em] sm:text-[54px]">{str(data, "title", "Start learning today")}</h2>
+            <h2 className="site-serif text-[40px] leading-[1.02] sm:text-[60px]">{str(data, "title", "Start creating with AI")}</h2>
             <p className="mt-5 max-w-lg text-lg leading-8 text-white/80">{str(data, "subtitle", "Join the next batch and build real projects with mentor support.")}</p>
             <Link href={str(data, "button_link", "/register")} className="site-btn site-btn-lg site-btn-white mt-9">{str(data, "button_text", "Get started")}<ChevronRight /></Link>
           </div>
@@ -280,7 +333,7 @@ export function CTA({ data }: { data?: Block }) {
             </div>
             <div className="absolute right-24 bottom-4 w-[300px] rotate-[-4deg] rounded-[22px] bg-white p-4 text-[#19171f] shadow-[0_24px_50px_-20px_rgb(20_8_70/0.6)]">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-full bg-[#ece6ff] text-[#6d45f5]"><Award className="size-5" /></span>
+                <span className="flex size-10 items-center justify-center rounded-full bg-[var(--site-violet-soft)] text-[var(--site-violet)]"><Award className="size-5" /></span>
                 <span className="leading-tight"><b className="block text-[15px]">Certificate issued</b><span className="text-[13px] text-[#6b6880]">Ready to share and verify</span></span>
               </div>
             </div>

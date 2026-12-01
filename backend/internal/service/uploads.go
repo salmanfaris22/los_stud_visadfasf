@@ -40,6 +40,8 @@ var uploadRules = map[string]uploadRule{
 	"cms":         {public: true, staffOnly: true, imagesOnly: true},
 	"blog":        {public: true, staffOnly: true, imagesOnly: true},
 	"certificate": {public: true, staffOnly: true, imagesOnly: true},
+	// Lesson resources (slides, PDFs, templates): any file type, stable public link stored on the video.
+	"resource": {public: true, staffOnly: true},
 }
 
 // IsImage reports whether a mime type is an accepted image.

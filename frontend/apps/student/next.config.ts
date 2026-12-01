@@ -2,6 +2,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  // NEXT_DIST_DIR lets a production build run beside `next dev` without touching its .next folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   transpilePackages: ["@lms/ui", "@lms/api-client", "@lms/shared"],
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../"),

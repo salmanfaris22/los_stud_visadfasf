@@ -2,267 +2,257 @@
 import * as React from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
-import { ArrowRight, Bell, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Flame } from "lucide-react";
-import { cn } from "@lms/ui";
+import { ArrowRight, Award, BarChart3, Check, GraduationCap, MessageCircle, PlayCircle, Sparkles, Video } from "lucide-react";
+import { MsLetters, cn } from "@lms/ui";
+import { TOOLS, ToolMark, ToolTile, toolByName, type Tool } from "./tools";
 
 type Block = Record<string, unknown>;
 const str = (b: Block | undefined, k: string, d = "") => (typeof b?.[k] === "string" && b[k] ? (b[k] as string) : d);
 const EASE = [0.21, 0.6, 0.35, 1] as const;
-const rise = (delay: number) => ({ initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.7, ease: EASE } });
+const rise = (delay: number) => ({ initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.8, ease: EASE } });
 
-/** Grid cells (column from the page centre, row) that are filled with lilac, like sticky squares on graph paper. */
-const CELLS: [number, number][] = [[-12, 2], [-9, 5], [-5, 1], [-14, 10], [-10, 12], [7, 3], [11, 6], [13, 1], [9, 12], [14, 9], [-3, 16], [5, 17]];
+/** Splits the headline in two: the second half is set in italics. */
+function splitTitle(title: string) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 3) return [title, ""] as const;
+  const cut = Math.floor(words.length / 2);
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] as const;
+}
 
 /**
- * The landing hero: an announcement pill, the CMS headline and subtitle, two actions, then the app on a
- * phone between two tilted cards. The whole hero plays one entrance sequence on load.
- * `today` (YYYY-MM-DD from the server) drives the phone's week strip until the browser's own date is known.
+ * The landing hero: a serif headline, two actions, then an "AI core" orb circled by a slowly turning ring of
+ * the AI tools students learn, with a few floating cards around it.
  */
-export function Hero({ data, today, course }: { data?: Block; today: string; course?: string }) {
+export function Hero({ data }: { data?: Block }) {
   const ctaLink = str(data, "cta_link", "/courses");
-  const secondary = str(data, "secondary_text");
+  const secondary = str(data, "secondary_text", "Talk to us");
   const badge = str(data, "badge");
+  const [first, second] = splitTitle(str(data, "title", "The academy for AI creators"));
+
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative isolate overflow-hidden pt-32 sm:pt-40">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="site-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)]">
-            {CELLS.map(([col, row]) => (
-              <span key={`${col}:${row}`} className="absolute size-[47px] bg-[var(--site-cell)]" style={{ left: `calc(50% + ${col * 48 + 1}px)`, top: `${row * 48 + 1}px` }} />
-            ))}
-          </div>
-          <div className="site-glow absolute inset-x-[-10%] top-[8%] h-[900px]" />
-        </div>
+      <section className="relative isolate overflow-hidden bg-white pt-28 dark:bg-background sm:pt-32">
+        {/* soft light from above, fading into the white page below */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(55%_40%_at_50%_8%,rgb(219_232_255/0.75),transparent_70%)] dark:bg-[radial-gradient(60%_45%_at_50%_0%,rgb(91_140_255/0.16),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-background" />
 
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
+        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
+          <SpinningBadge />
+          <HeadlineFloaters />
           {badge && (
-            <motion.div {...rise(0)} className="mb-7 flex justify-center">
-              <Link href={str(data, "badge_link", ctaLink)}
-                className="group inline-flex max-w-full items-center gap-3 rounded-full bg-[var(--site-butter)] py-1.5 pr-1.5 pl-4 text-[14px] font-medium text-[var(--site-butter-ink)] shadow-[0_0_0_1px_rgb(220_180_40/0.18)] sm:text-[15px]">
+            <motion.div {...rise(0)} className="mb-6 flex justify-center">
+              <Link href={str(data, "badge_link", ctaLink)} className="site-glass group inline-flex max-w-full items-center gap-2 rounded-full py-1.5 pr-2 pl-4 text-[14px] font-medium">
                 <span className="truncate">{badge}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--site-butter-strong)] px-3 py-1 text-[13px] font-semibold text-[#3b3216] sm:text-sm">
-                  {str(data, "badge_cta", "Check it out")}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--site-blue-brand)] text-white"><ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
               </Link>
             </motion.div>
           )}
-          <motion.h1 {...rise(0.08)} className="font-display mx-auto max-w-[15ch] text-[44px] leading-[1.02] font-extrabold tracking-[-0.045em] min-[400px]:text-[50px] sm:text-[72px] lg:text-[92px]">
-            {str(data, "title", "Learn skills that get you hired")}
+          <motion.h1 {...rise(0.08)} className="site-serif mx-auto max-w-[16ch] text-[46px] leading-[0.98] min-[400px]:text-[54px] sm:text-[72px] lg:text-[84px]">
+            <span className="block">{first}</span>
+            {second && <span className="block italic">{second}</span>}
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mx-auto mt-6 max-w-[40rem] text-[17px] leading-8 text-muted-foreground sm:text-xl sm:leading-[1.65]">
-            {str(data, "subtitle", "Video lessons, hands-on tasks reviewed by mentors, live classes and certificates.")}
+          <motion.p {...rise(0.16)} className="mx-auto mt-6 max-w-[34rem] text-[16px] leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            {str(data, "subtitle", "Master AI video production, editing, digital marketing, design and automation with structured courses, live classes, mentor-reviewed projects and certificates.")}
           </motion.p>
-          <motion.div {...rise(0.24)} className="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-            {secondary && <Link href={str(data, "secondary_link", "/contact")} className="site-btn site-btn-lg site-btn-light order-last sm:order-none">{secondary}</Link>}
-            <Link href={ctaLink} className="site-btn site-btn-lg site-btn-violet">{str(data, "cta_text", "Explore courses")}<ChevronRight /></Link>
+          <motion.div {...rise(0.24)} className="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
+            <Link href={ctaLink} className="site-btn site-btn-md site-btn-brand">{str(data, "cta_text", "Explore courses")}<ArrowRight /></Link>
+            <Link href={str(data, "secondary_link", "/contact")} className="site-btn site-btn-md site-btn-light">
+              <MessageCircle className="text-muted-foreground" />
+              {secondary}
+            </Link>
           </motion.div>
         </div>
 
-        <HeroStage today={today} course={course} />
+        <ToolStage />
       </section>
     </MotionConfig>
   );
 }
 
-/* ───────────────────────── Phone + side cards ───────────────────────── */
+/* ───────────────────────── Orb + turning tool ring ───────────────────────── */
 
-function HeroStage({ today, course }: { today: string; course?: string }) {
+function ToolStage() {
   return (
-    // A picture of the app: decorative, so screen readers skip the sample content.
-    <div aria-hidden className="relative mx-auto mt-14 h-[430px] max-w-6xl sm:mt-20 sm:h-[560px]">
-      <motion.div initial={{ opacity: 0, x: 150, rotate: 0 }} animate={{ opacity: 1, x: 0, rotate: -7 }} transition={{ delay: 0.75, duration: 0.9, ease: EASE }}
-        className="absolute top-[104px] hidden w-[410px] lg:block" style={{ left: "calc(50% - min(530px, 50vw - 24px))" }}>
-        <LessonCard />
+    // Decorative picture of the tools taught (screen readers skip it).
+    <div aria-hidden className="relative mx-auto mt-4 h-[430px] max-w-6xl sm:mt-6 sm:h-[600px]">
+      <Connectors />
+
+      {/* 3D scene: a flat orb at the centre and a ring of cards turning around it */}
+      <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.35, duration: 1.1, ease: EASE }}
+        className="absolute inset-x-0 top-[30px] flex justify-center [perspective:1400px] sm:top-[40px]">
+        <div className="relative size-[210px] [--ring-r:185px] [transform-style:preserve-3d] [transform:rotateX(-16deg)] sm:size-[300px] sm:[--ring-r:300px]">
+          <div className="absolute inset-0 [transform-style:preserve-3d] [transform:translateY(22%)]">
+          <div className="site-ring-spin absolute inset-0 [transform-style:preserve-3d]">
+            {TOOLS.map((t, i) => (
+              <div key={t.name} className="absolute top-1/2 left-1/2 -mt-[34px] -ml-[78px] [transform-style:preserve-3d] sm:-mt-[42px] sm:-ml-[100px]"
+                style={{ transform: `rotateY(${(360 / TOOLS.length) * i}deg) translateZ(var(--ring-r))` }}>
+                <div className="[backface-visibility:hidden]"><ToolCard t={t} /></div>
+                {/* back of the card: seen on the far side of the ring, behind the orb */}
+                <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]"><CardBack t={t} /></div>
+              </div>
+            ))}
+          </div>
+          </div>
+          <Orb />
+        </div>
       </motion.div>
-      <motion.div initial={{ opacity: 0, x: -150, rotate: 0 }} animate={{ opacity: 1, x: 0, rotate: 7 }} transition={{ delay: 0.85, duration: 0.9, ease: EASE }}
-        className="absolute top-[84px] hidden w-[410px] lg:block" style={{ left: "calc(50% + min(120px, 50vw - 434px))" }}>
-        <GrowthCard />
-      </motion.div>
-      <div className="absolute inset-x-0 top-0 flex justify-center">
-        <motion.div initial={{ opacity: 0, y: 110 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 1, ease: EASE }} className="w-[318px] min-[400px]:w-[340px]">
-          <Phone today={today} course={course} />
+
+      {/* floating side cards (wide screens) */}
+      <div className="site-bob absolute top-[30px] left-[2%] hidden w-[220px] lg:block xl:left-0">
+        <motion.div {...rise(0.9)} className="site-glass rounded-[22px] p-5 text-left">
+          <GraduationCap className="size-5 text-[var(--site-violet)]" />
+          <p className="mt-6 text-[17px] leading-snug font-semibold">Structured courses, start to finish.</p>
+          <p className="mt-2 text-[13px] text-muted-foreground">From your first prompt to a portfolio of real projects.</p>
         </motion.div>
       </div>
-      {/* the stage is cut off at the bottom, like the fold in the reference */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-background" />
+      <div className="site-bob-late absolute top-[110px] right-[2%] hidden w-[220px] lg:block xl:right-0">
+        <motion.div {...rise(1)} className="site-glass rounded-[22px] p-5 text-left">
+          <Avatars />
+          <p className="mt-5 text-[17px] leading-snug font-semibold">Mentors review every project.</p>
+          <p className="mt-2 text-[13px] text-muted-foreground">Real feedback on your work, plus live classes every week.</p>
+        </motion.div>
+      </div>
+      <motion.div {...rise(1.1)} className="absolute bottom-[150px] left-[3%] hidden text-left lg:block">
+        <span className="mb-3 block h-px w-10 bg-foreground/30" />
+        <p className="text-[13px] leading-snug text-muted-foreground">Online & classroom<br />batches.</p>
+      </motion.div>
+      <motion.div {...rise(1.2)} className="absolute right-[3%] bottom-[150px] hidden items-start gap-3 text-left lg:flex">
+        <Sparkles className="mt-0.5 size-4" />
+        <p className="text-[13px] leading-snug text-muted-foreground">Learn it. Make it.<br />Get certified.</p>
+      </motion.div>
     </div>
   );
 }
 
-function LessonCard() {
-  // A lesson's audio, drawn as a waveform: tall in the middle, quiet at the edges.
-  const bars = Array.from({ length: 26 }, (_, i) => {
-    const wave = Math.abs(Math.sin(i * 0.9) * 0.6 + Math.sin(i * 0.37) * 0.4);
-    const envelope = Math.sin((Math.PI * (i + 1)) / 27);
-    return 0.18 + wave * envelope * 0.82;
-  });
+function ToolCard({ t }: { t: Tool }) {
   return (
-    <div className="site-float rounded-[28px] border bg-card p-7 pr-24 pb-8 lg:pr-28">
-      <p className="text-left text-[23px] leading-[1.25] font-semibold tracking-[-0.02em]">Watch a short lesson, then build it yourself!</p>
-      <div className="relative mt-7 flex h-20 items-center gap-[5px] overflow-hidden pl-24">
-        {bars.map((h, i) => (
-          <span key={i} className={cn("w-[5px] rounded-full", i < 7 ? "bg-[var(--site-rose)]/70" : "bg-muted-foreground/25")} style={{ height: `${Math.round(h * 100)}%` }} />
-        ))}
-        <span className="absolute top-1/2 left-6 flex size-16 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--site-rose)] shadow-[0_10px_24px_-8px_rgb(232_103_156/0.8)] ring-8 ring-[color-mix(in_oklab,var(--site-rose)_18%,transparent)]">
-          <svg viewBox="0 0 24 24" className="ml-1 size-6 fill-white" aria-hidden><path d="M7 4.8v14.4c0 .9.97 1.45 1.74.98l11.5-7.2a1.15 1.15 0 0 0 0-1.96L8.74 3.82C7.97 3.35 7 3.9 7 4.8Z" /></svg>
-        </span>
+    <div className="site-glass flex h-[68px] w-[156px] items-center gap-2.5 rounded-2xl px-3 sm:h-[84px] sm:w-[200px] sm:gap-3 sm:px-4">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white shadow-[0_0_0_1px_rgb(15_30_70/0.08),0_4px_10px_-4px_rgb(15_30_70/0.25)] sm:size-11" style={{ color: t.tint }}>
+        <ToolMark t={t} className="size-[18px] sm:size-[22px]" />
+      </span>
+      <span className="min-w-0 text-left">
+        <span className="block truncate text-[14px] font-semibold sm:text-[16px]">{t.name}</span>
+        <span className="block truncate text-[11px] text-muted-foreground sm:text-[12px]">{t.job}</span>
+      </span>
+    </div>
+  );
+}
+
+/** Back face of a ring card: same glass, just the tool's colour dot, so the far side of the ring stays visible. */
+function CardBack({ t }: { t: Tool }) {
+  return (
+    <div className="site-glass flex h-[68px] w-[156px] items-center justify-center rounded-2xl opacity-70 sm:h-[84px] sm:w-[200px]">
+      <span className="size-3 rounded-full" style={{ background: t.tint }} />
+    </div>
+  );
+}
+
+/** The "AI core": a dark glassy sphere with the MS letters. */
+function Orb() {
+  return (
+    <div className="absolute inset-[18%] [transform:translateZ(0)]">
+      <div className="absolute inset-[-30%] rounded-full bg-[radial-gradient(circle,rgb(40_100_255/0.32),transparent_65%)] blur-2xl" />
+      <div className="relative grid size-full place-items-center overflow-hidden rounded-full shadow-[0_30px_60px_-20px_rgb(18_54_124/0.65)]"
+        style={{ background: "radial-gradient(circle at 32% 28%, #8db8ff 0%, #2f6ae6 26%, #12367c 60%, #061436 100%)" }}>
+        <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_70%_80%,rgb(80_200_255/0.35),transparent_45%)]" />
+        <span className="absolute top-[10%] left-[18%] h-[22%] w-[40%] rotate-[-25deg] rounded-full bg-white/25 blur-md" />
+        <MsLetters className="relative h-[24%] text-white drop-shadow-[0_4px_12px_rgb(0_0_0/0.4)]" />
       </div>
     </div>
   );
 }
 
-function GrowthCard() {
-  const rows = [52, 74, 38, 88];
+/** Thin curved lines from the side cards towards the orb. */
+function Connectors() {
   return (
-    <div className="site-float rounded-[28px] border bg-card p-7 pl-20 lg:pl-24">
-      <div className="flex items-center justify-between">
-        <span className="text-[23px] font-semibold tracking-[-0.02em]">This month</span>
-        <ArrowRight className="size-6" />
-      </div>
-      <div className="mt-6 flex items-end gap-5">
-        <div className="site-float -ml-8 w-[150px] shrink-0 rounded-[18px] border bg-card p-3.5 text-left">
-          <div className="flex items-center gap-2 text-[19px] font-bold"><span className="size-2.5 rounded-full bg-[var(--site-butter-strong)]" />+21%</div>
-          <div className="mt-1 text-[13px] leading-snug text-muted-foreground">more tasks approved by mentors</div>
+    <svg className="pointer-events-none absolute inset-0 hidden size-full text-foreground/15 lg:block" viewBox="0 0 1000 540" preserveAspectRatio="none" fill="none">
+      <path d="M200 150 C 300 160, 360 230, 420 260" stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+      <path d="M800 230 C 700 230, 650 260, 590 280" stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+      <circle cx="420" cy="260" r="3" fill="currentColor" />
+      <circle cx="590" cy="280" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Avatars() {
+  const people = [["AS", "from-[#9ec2ff] to-[#3b6ff0]"], ["PN", "from-[#7fa8f5] to-[#1f56d6]"], ["RM", "from-[#5b8cff] to-[#12367c]"]] as const;
+  return (
+    <div className="flex items-center">
+      {people.map(([n, g], i) => (
+        <span key={n} className={cn("grid size-8 place-items-center rounded-full bg-gradient-to-br text-[11px] font-bold text-white ring-2 ring-card", g, i > 0 && "-ml-2")}>{n}</span>
+      ))}
+      <span className="-ml-2 grid size-8 place-items-center rounded-full bg-card text-[14px] ring-2 ring-card">+</span>
+    </div>
+  );
+}
+
+/**
+ * Academy moments floating around the headline (wide screens only): course progress and a live class on
+ * the left; a mentor review and a certificate on the right.
+ */
+function HeadlineFloaters() {
+  return (
+    <div aria-hidden className="pointer-events-none hidden xl:block">
+      {/* left: course progress card */}
+      <motion.div {...rise(0.5)} className="absolute top-[80px] -left-[90px] 2xl:-left-[150px]">
+        <div className="site-bob site-glass w-[230px] -rotate-[5deg] rounded-[22px] p-3 text-left">
+          <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[14px] bg-gradient-to-br from-[#5b8cff] via-[#1f56d6] to-[#12367c]">
+            <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold text-[#12367c]">Module 3 of 8</span>
+            <PlayCircle className="size-9 text-white/90" />
+          </div>
+          <p className="mt-2.5 px-1 text-[13px] font-semibold">AI Video Production</p>
+          <div className="mt-1.5 flex items-center gap-2 px-1">
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span className="block h-full w-[38%] rounded-full bg-[var(--site-violet)]" /></span>
+            <span className="text-[11px] font-semibold text-muted-foreground tabular-nums">38%</span>
+          </div>
         </div>
-        <div className="grid flex-1 gap-2.5 pb-1">
-          {rows.map((w, i) => (
-            <span key={i} className={cn("h-3 rounded-full", i === 3 ? "bg-[var(--site-violet)]" : "bg-muted")} style={{ width: `${w}%` }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ───────────────────────── The app on a phone ───────────────────────── */
-
-const pad = (n: number) => String(n).padStart(2, "0");
-const localISO = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-
-function weekOf(iso: string) {
-  const t = new Date(`${iso}T12:00:00`);
-  const dow = (t.getDay() + 6) % 7; // Monday = 0
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(t);
-    d.setDate(t.getDate() - dow + i);
-    return { key: localISO(d), label: "MTWTFSS"[i]!, date: d.getDate(), today: i === dow, weekend: i >= 5 };
-  });
-  return { days, month: `${t.toLocaleDateString("en-US", { month: "long" })}, ${t.getFullYear()}` };
-}
-
-function Phone({ today, course }: { today: string; course?: string }) {
-  // Start from the server's date (no hydration mismatch), then switch to the visitor's own date.
-  const [iso, setIso] = React.useState(today);
-  React.useEffect(() => setIso(localISO(new Date())), []);
-  const { days, month } = weekOf(iso);
-
-  return (
-    <div className="site-float rounded-[56px] bg-[#16141c] p-[10px] ring-1 ring-black/60">
-      <div className="relative overflow-hidden rounded-[46px] bg-white pb-8 text-left text-[#19171f] [font-stretch:100%]">
-        <div aria-hidden className="absolute top-[11px] left-1/2 h-[30px] w-[98px] -translate-x-1/2 rounded-full bg-black" />
-        <div className="flex h-[50px] items-center justify-between px-7 pt-1 text-[14px] font-semibold">
-          <span>11:20</span>
-          <span className="flex items-center gap-1.5" aria-hidden>
-            <svg viewBox="0 0 18 12" className="h-3 w-[18px] fill-current"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
-            <svg viewBox="0 0 16 12" className="h-3 w-4 fill-current"><path d="M8 2.5a9 9 0 0 1 6.3 2.6l1.2-1.3A10.8 10.8 0 0 0 8 .7 10.8 10.8 0 0 0 .5 3.8l1.2 1.3A9 9 0 0 1 8 2.5Zm0 3.6a5.4 5.4 0 0 1 3.8 1.6l1.2-1.3A7.2 7.2 0 0 0 8 4.3a7.2 7.2 0 0 0-5 2.1l1.2 1.3A5.4 5.4 0 0 1 8 6.1Zm0 3.6a1.8 1.8 0 0 0-1.3.5L8 11.7l1.3-1.5a1.8 1.8 0 0 0-1.3-.5Z" /></svg>
-            <svg viewBox="0 0 27 12" className="h-3 w-[26px]"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="19" height="8" rx="2.2" fill="currentColor" /><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4" /></svg>
+      </motion.div>
+      {/* left: live class */}
+      <motion.div {...rise(0.65)} className="absolute top-[320px] -left-[10px] 2xl:-left-[40px]">
+        <div className="site-bob-late site-glass flex items-center gap-2.5 rounded-2xl py-2 pr-4 pl-2 rotate-[3deg]">
+          <span className="relative grid size-8 place-items-center rounded-lg bg-[var(--site-blue-brand)] text-white"><Video className="size-4" />
+            <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-white" />
+          </span>
+          <span className="text-left leading-tight">
+            <span className="block text-[13px] font-semibold">Live class · Today 7 PM</span>
+            <span className="block text-[11px] text-muted-foreground">AI Video Editing</span>
           </span>
         </div>
-
-        <div className="px-4">
-          <div className="flex items-center gap-2.5 pt-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#ffd2b8] to-[#f59cc4] text-[14px] font-bold text-white ring-2 ring-white">PN</span>
-            <div className="min-w-0 leading-tight">
-              <div className="text-[12px] text-[#77748a]">Hello,</div>
-              <div className="truncate text-[15px] font-semibold">Priya Nair</div>
-            </div>
-            <span className="ml-auto flex h-9 shrink-0 items-center gap-1 rounded-full border border-[#efedf5] px-2.5 text-[14px] font-bold"><Flame className="size-4 fill-[#ff9f43] text-[#ff7a1a]" />12</span>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#efedf5]"><Bell className="size-4" /></span>
+      </motion.div>
+      {/* right: mentor review */}
+      <motion.div {...rise(0.75)} className="absolute top-[200px] -right-[60px] 2xl:-right-[120px]">
+        <div className="site-bob site-glass w-[220px] -rotate-[4deg] rounded-2xl p-3 text-left">
+          <div className="flex items-center gap-2">
+            <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#7fa8f5] to-[#1f56d6] text-[10px] font-bold text-white">MM</span>
+            <span className="text-[12px] font-semibold">Mentor review</span>
+            <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600">9/10</span>
           </div>
-
-          <div className="mt-4 rounded-[22px] border border-[#f0eef6] p-3">
-            <div className="flex items-center justify-between px-1 text-[14px] font-semibold">
-              <ChevronLeft className="size-4 text-[#77748a]" /><span suppressHydrationWarning>{month}</span><ChevronRight className="size-4 text-[#77748a]" />
-            </div>
-            <div className="mt-3 grid grid-cols-7 gap-1 text-center">
-              {days.map((d) => (
-                <div key={d.key} className="grid justify-items-center gap-1.5">
-                  <span className={cn("text-[11px] font-medium", d.weekend ? "text-[#b8b5c6]" : "text-[#4a4757]")}>{d.label}</span>
-                  <span className={cn("flex size-[30px] items-center justify-center rounded-full text-[12px] font-semibold",
-                    d.today ? "bg-[#ffd9c2] text-[#19171f]" : d.weekend ? "bg-[#f7f6fa] text-[#b8b5c6]" : "bg-[#f4f3f8] text-[#2c2a36]")}>{d.date}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-3 rounded-[22px] bg-[#ece6ff] p-4">
-            <div className="flex items-start gap-1">
-              <div className="min-w-0 flex-1 pt-1">
-                <div className="text-[16px] leading-tight font-bold">Today&apos;s lesson</div>
-                <div className="mt-1 line-clamp-2 text-[12px] leading-snug text-[#5b4fa0]">{course || "Go Backend Mastery"}</div>
-                <div className="mt-2 flex items-center gap-1.5 text-[12px] text-[#6b6880]"><BookOpen className="size-3.5" />Lesson 3 of 12</div>
-              </div>
-              <Mascot className="-mt-3 -mr-2 w-[92px] shrink-0" />
-            </div>
-            <span className="mt-2 flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-[14px] font-semibold shadow-sm">Continue <ArrowRight className="size-4" /></span>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between px-1 text-[14px] font-semibold"><span>Your tasks</span><span className="text-[12px] font-medium text-[#77748a]">See all</span></div>
-          <div className="mt-2 grid gap-2">
-            <TaskRow title="Build a REST API" meta="Due Friday" state="review" />
-            <TaskRow title="Share your repo" meta="Marked 9/10" state="done" />
-          </div>
+          <p className="mt-2 text-[12px] leading-snug text-muted-foreground">“Great storytelling. Tighten the first 3 seconds.”</p>
+          <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600"><Check className="size-3.5" />Approved</span>
         </div>
-      </div>
+      </motion.div>
+      {/* right: certificate */}
+      <motion.div {...rise(0.9)} className="absolute top-[350px] right-0 2xl:-right-[40px]">
+        <div className="site-bob-late flex items-center gap-2.5 rounded-full bg-[var(--site-blue-brand)] py-2 pr-4 pl-2 text-white shadow-[0_14px_30px_-12px_rgb(18_54_124/0.7)] rotate-[2deg]">
+          <span className="grid size-7 place-items-center rounded-full bg-white/15"><Award className="size-4" /></span>
+          <span className="text-[13px] font-semibold">Certificate earned</span>
+          <BarChart3 className="size-4 opacity-70" />
+        </div>
+      </motion.div>
     </div>
   );
 }
 
-function TaskRow({ title, meta, state }: { title: string; meta: string; state: "review" | "done" }) {
+/** Circular text badge that slowly turns, top right of the headline. */
+function SpinningBadge() {
+  const text = "LEARN • CREATE • GET CERTIFIED • ";
   return (
-    <div className="flex items-center gap-3 rounded-[16px] border border-[#f0eef6] px-3 py-2.5">
-      <span className={cn("flex size-8 items-center justify-center rounded-full", state === "done" ? "bg-[#e3f7ec] text-[#13955a]" : "bg-[#fff4cf] text-[#a07400]")}>
-        {state === "done" ? <CheckCircle2 className="size-4" /> : <Clock3 className="size-4" />}
-      </span>
-      <div className="min-w-0 leading-tight">
-        <div className="truncate text-[13px] font-semibold">{title}</div>
-        <div className="text-[11px] text-[#77748a]">{meta}</div>
-      </div>
-      <span className={cn("ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold", state === "done" ? "bg-[#e3f7ec] text-[#13955a]" : "bg-[#fff4cf] text-[#8a6400]")}>{state === "done" ? "Approved" : "In review"}</span>
+    <div aria-hidden className="absolute top-2 right-6 hidden size-[104px] lg:block xl:-right-4">
+      <svg viewBox="0 0 100 100" className="site-spin-slow size-full text-foreground/70">
+        <defs><path id="hero-badge-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
+        <text className="fill-current text-[9.5px] font-semibold tracking-[0.18em]"><textPath href="#hero-badge-circle" textLength="236" lengthAdjust="spacing">{text}</textPath></text>
+      </svg>
+      <Sparkles className="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 text-[var(--site-violet)]" />
     </div>
-  );
-}
-
-/** A small study robot waving a pencil. */
-function Mascot({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden>
-      <ellipse cx="60" cy="112" rx="30" ry="4" fill="#5b4fa0" opacity=".12" />
-      <path d="M60 14v10" stroke="#8b6bff" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="60" cy="11" r="6" fill="#ff8fb8" />
-      <rect x="40" y="76" width="40" height="30" rx="13" fill="#ffffff" stroke="#d9d0ff" strokeWidth="2" />
-      <circle cx="60" cy="90" r="5" fill="#8b6bff" opacity=".85" />
-      <path d="M41 84c-10-2-17-10-19-20" stroke="#d9d0ff" strokeWidth="7" strokeLinecap="round" fill="none" />
-      <path d="M41 84c-10-2-17-10-19-20" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <circle cx="21" cy="61" r="6.5" fill="#ffffff" stroke="#d9d0ff" strokeWidth="2" />
-      <path d="M79 86c9 1 15-3 19-10" stroke="#d9d0ff" strokeWidth="7" strokeLinecap="round" fill="none" />
-      <path d="M79 86c9 1 15-3 19-10" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <g transform="rotate(28 104 60)">
-        <rect x="100" y="38" width="8" height="34" rx="2" fill="#ffc94a" />
-        <path d="M100 72h8l-4 8z" fill="#f2d7b5" />
-        <path d="M103 77h2l-1 3z" fill="#19171f" />
-        <rect x="100" y="36" width="8" height="5" rx="1.5" fill="#ff8fb8" />
-      </g>
-      <circle cx="99" cy="74" r="6.5" fill="#ffffff" stroke="#d9d0ff" strokeWidth="2" />
-      <rect x="24" y="24" width="72" height="54" rx="24" fill="#ffffff" stroke="#d9d0ff" strokeWidth="2" />
-      <rect x="33" y="35" width="54" height="32" rx="16" fill="#2a2350" />
-      <ellipse cx="48" cy="51" rx="6" ry="7" fill="#9ef0ff" />
-      <ellipse cx="72" cy="51" rx="6" ry="7" fill="#9ef0ff" />
-      <circle cx="50" cy="48" r="2" fill="#ffffff" />
-      <circle cx="74" cy="48" r="2" fill="#ffffff" />
-      <path d="M55 60q5 4 10 0" stroke="#9ef0ff" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      <circle cx="29" cy="58" r="4" fill="#ffb3cf" opacity=".7" />
-      <circle cx="91" cy="58" r="4" fill="#ffb3cf" opacity=".7" />
-    </svg>
   );
 }

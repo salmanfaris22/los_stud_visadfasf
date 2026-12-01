@@ -7,6 +7,7 @@ package repository
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"github.com/google/uuid"
@@ -250,7 +251,7 @@ const createVideo = `-- name: CreateVideo :one
 INSERT INTO videos (course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview)
 VALUES ($1, (SELECT COALESCE(max(position) + 1, 0) FROM videos WHERE course_id = $1 AND archived_at IS NULL)::int,
         $2, $3, $4, $5, $6, $7, $8)
-RETURNING id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at
+RETURNING id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at, resources
 `
 
 type CreateVideoParams struct {
@@ -290,6 +291,7 @@ func (q *Queries) CreateVideo(ctx context.Context, arg CreateVideoParams) (Video
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.ArchivedAt,
+		&i.Resources,
 	)
 	return i, err
 }
@@ -439,7 +441,7 @@ func (q *Queries) GetTask(ctx context.Context, id uuid.UUID) (GetTaskRow, error)
 }
 
 const getVideo = `-- name: GetVideo :one
-SELECT id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at FROM videos WHERE id = $1
+SELECT id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at, resources FROM videos WHERE id = $1
 `
 
 func (q *Queries) GetVideo(ctx context.Context, id uuid.UUID) (Video, error) {
@@ -459,6 +461,7 @@ func (q *Queries) GetVideo(ctx context.Context, id uuid.UUID) (Video, error) {
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.ArchivedAt,
+		&i.Resources,
 	)
 	return i, err
 }
@@ -554,7 +557,7 @@ func (q *Queries) ListCourseOpenBatches(ctx context.Context, courseID uuid.UUID)
 }
 
 const listCourseVideos = `-- name: ListCourseVideos :many
-SELECT id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at FROM videos WHERE course_id = $1 AND archived_at IS NULL ORDER BY position, created_at
+SELECT id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at, resources FROM videos WHERE course_id = $1 AND archived_at IS NULL ORDER BY position, created_at
 `
 
 // The working copy (archived lessons stay only in the versions that contain them).
@@ -581,6 +584,7 @@ func (q *Queries) ListCourseVideos(ctx context.Context, courseID uuid.UUID) ([]V
 			&i.CreatedAt,
 			&i.UpdatedAt,
 			&i.ArchivedAt,
+			&i.Resources,
 		); err != nil {
 			return nil, err
 		}
@@ -996,7 +1000,7 @@ UPDATE videos
 SET title = $1, description = $2, provider = $3, provider_ref = $4, source_url = $5,
     duration_seconds = $6, is_preview = $7, updated_at = now()
 WHERE id = $8
-RETURNING id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at
+RETURNING id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at, resources
 `
 
 type UpdateVideoParams struct {
@@ -1036,6 +1040,39 @@ func (q *Queries) UpdateVideo(ctx context.Context, arg UpdateVideoParams) (Video
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.ArchivedAt,
+		&i.Resources,
+	)
+	return i, err
+}
+
+const updateVideoResources = `-- name: UpdateVideoResources :one
+UPDATE videos SET resources = $1, updated_at = now() WHERE id = $2
+RETURNING id, course_id, position, title, description, provider, provider_ref, source_url, duration_seconds, is_preview, created_at, updated_at, archived_at, resources
+`
+
+type UpdateVideoResourcesParams struct {
+	Resources json.RawMessage `json:"resources"`
+	ID        uuid.UUID       `json:"id"`
+}
+
+func (q *Queries) UpdateVideoResources(ctx context.Context, arg UpdateVideoResourcesParams) (Video, error) {
+	row := q.db.QueryRow(ctx, updateVideoResources, arg.Resources, arg.ID)
+	var i Video
+	err := row.Scan(
+		&i.ID,
+		&i.CourseID,
+		&i.Position,
+		&i.Title,
+		&i.Description,
+		&i.Provider,
+		&i.ProviderRef,
+		&i.SourceUrl,
+		&i.DurationSeconds,
+		&i.IsPreview,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.ArchivedAt,
+		&i.Resources,
 	)
 	return i, err
 }

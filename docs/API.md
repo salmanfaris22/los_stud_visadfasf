@@ -1,6 +1,6 @@
 # API reference
 
-The LMS API is gRPC only: **20 services, 196 RPCs**, served by one Go server on `:8080` that speaks gRPC, gRPC-Web and the Connect protocol (JSON or binary).
+The LMS API is gRPC only: **20 services, 197 RPCs**, served by one Go server on `:8080` that speaks gRPC, gRPC-Web and the Connect protocol (JSON or binary).
 The contract is `proto/lms/v1/*.proto` (generated from `backend/internal/dto` and `backend/tools/rpcgen/spec.txt` with `make gen`).
 
 | How to call | Detail |
@@ -144,6 +144,7 @@ Courses and their curriculum: videos and the tasks under them.
 | `CreateVideo` | write | `courses:create` | Add a video (YouTube / Vimeo / Bunny / Cloudflare) |
 | `ReorderVideos` | write | `courses:edit` | Reorder videos |
 | `UpdateVideo` | write | `courses:edit` | Update a video |
+| `UpdateVideoResources` | write | `courses:edit` | Replace the links and files shown under a video |
 | `DeleteVideo` | write | `courses:delete` | Delete a video and its tasks |
 | `CreateTask` | write | `courses:create` | Add a task under a video |
 | `ReorderTasks` | write | `courses:edit` | Reorder tasks of a video |

@@ -38,6 +38,7 @@ GetCurriculum perm:courses.view get | course_id:uuid | items:Video | Courses.Cur
 CreateVideo perm:courses.create | course_id:uuid input:VideoInput | item:video:Video | Courses.CreateVideo(ctx, actor(ctx), uuidFromPB(m.GetCourseId()), videoInputFromPB(m.GetInput())) | Add a video (YouTube / Vimeo / Bunny / Cloudflare)
 ReorderVideos perm:courses.edit | course_id:uuid ids:uuids[min=1,max=2000] | - | Courses.ReorderVideos(ctx, actor(ctx), uuidFromPB(m.GetCourseId()), uuidsFromPB(m.GetIds())) | Reorder videos
 UpdateVideo perm:courses.edit | id input:VideoInput | item:video:Video | Courses.UpdateVideo(ctx, actor(ctx), idOf(m), videoInputFromPB(m.GetInput())) | Update a video
+UpdateVideoResources perm:courses.edit | id input:VideoResourcesInput | item:video:Video | Courses.SetVideoResources(ctx, actor(ctx), idOf(m), videoResourcesInputFromPB(m.GetInput())) | Replace the links and files shown under a video
 DeleteVideo perm:courses.delete | id | - | Courses.DeleteVideo(ctx, actor(ctx), idOf(m)) | Delete a video and its tasks
 CreateTask perm:courses.create | video_id:uuid input:TaskInput | item:task:Task | Courses.CreateTask(ctx, actor(ctx), uuidFromPB(m.GetVideoId()), taskInputFromPB(m.GetInput())) | Add a task under a video
 ReorderTasks perm:courses.edit | video_id:uuid ids:uuids[min=1,max=2000] | - | Courses.ReorderTasks(ctx, actor(ctx), uuidFromPB(m.GetVideoId()), uuidsFromPB(m.GetIds())) | Reorder tasks of a video

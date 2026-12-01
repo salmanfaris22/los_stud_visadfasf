@@ -695,19 +695,20 @@ type UserRole struct {
 }
 
 type Video struct {
-	ID              uuid.UUID  `json:"id"`
-	CourseID        uuid.UUID  `json:"course_id"`
-	Position        int32      `json:"position"`
-	Title           string     `json:"title"`
-	Description     string     `json:"description"`
-	Provider        string     `json:"provider"`
-	ProviderRef     string     `json:"provider_ref"`
-	SourceUrl       string     `json:"source_url"`
-	DurationSeconds int32      `json:"duration_seconds"`
-	IsPreview       bool       `json:"is_preview"`
-	CreatedAt       time.Time  `json:"created_at"`
-	UpdatedAt       time.Time  `json:"updated_at"`
-	ArchivedAt      *time.Time `json:"archived_at"`
+	ID              uuid.UUID       `json:"id"`
+	CourseID        uuid.UUID       `json:"course_id"`
+	Position        int32           `json:"position"`
+	Title           string          `json:"title"`
+	Description     string          `json:"description"`
+	Provider        string          `json:"provider"`
+	ProviderRef     string          `json:"provider_ref"`
+	SourceUrl       string          `json:"source_url"`
+	DurationSeconds int32           `json:"duration_seconds"`
+	IsPreview       bool            `json:"is_preview"`
+	CreatedAt       time.Time       `json:"created_at"`
+	UpdatedAt       time.Time       `json:"updated_at"`
+	ArchivedAt      *time.Time      `json:"archived_at"`
+	Resources       json.RawMessage `json:"resources"`
 }
 
 type VideoComment struct {

@@ -37,6 +37,19 @@ gen: ## Regenerate the protos from internal/dto + backend/tools/rpcgen/spec.txt,
 proto: ## Regenerate Go + TypeScript code from proto/ (buf)
 	PATH="$(CURDIR)/frontend/node_modules/.bin:$$PATH" buf generate
 
+run: ## Run the apps (student :3000, admin :3001) and the Go API (:8080) if Go is installed
+	@pids=$$(lsof -ti tcp:8080 -sTCP:LISTEN; lsof -ti tcp:3000 -sTCP:LISTEN; lsof -ti tcp:3001 -sTCP:LISTEN); \
+	  if [ -n "$$pids" ]; then echo "Stopping old copy on 8080/3000/3001"; kill $$pids; sleep 2; fi
+	@if command -v go >/dev/null; then \
+		trap 'kill 0' EXIT; (cd backend && go run ./cmd/api) & cd frontend && pnpm dev; \
+	else \
+		echo "Go is not installed: starting in demo mode with dummy courses (brew install go for the real API)"; \
+		cd frontend && NEXT_PUBLIC_MOCK=1 pnpm dev; \
+	fi
+
+mock: ## Run the apps in demo mode: fake login + dummy courses, no backend needed
+	cd frontend && NEXT_PUBLIC_MOCK=1 pnpm dev
+
 dev: ## Run admin (:3001) and student (:3000) apps
 	cd frontend && pnpm dev
 
@@ -81,4 +94,4 @@ live: ## What is live: last deploys, API health, web pages
 	@for u in https://lms-student-neon.vercel.app/login https://lms-admin-ten-kohl.vercel.app/login; do \
 		printf '%-46s %s\n' "$$u" "$$(curl -s -o /dev/null -m 20 -w '%{http_code}' $$u)"; done
 
-.PHONY: help services db install migrate seed sqlc api gen proto dev build test e2e up latest check deploy deploy-api deploy-web live
+.PHONY: help services db install migrate seed sqlc api gen proto run mock dev build test e2e up latest check deploy deploy-api deploy-web live

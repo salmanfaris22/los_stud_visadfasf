@@ -111,41 +111,42 @@ func block(key string, v any) {
 
 func cms() {
 	block("hero", map[string]any{
-		"badge":     "New batches every month",
-		"title":     "Learn skills that get you hired",
-		"highlight": "hired",
-		"subtitle":  "Video lessons, hands-on tasks reviewed by real mentors, live classes and certificates — all in one place.",
+		"badge":     "Admissions open · New batches every month",
+		"title":     "The academy for AI creators",
+		"highlight": "AI creators",
+		"subtitle":  "Master AI video production, editing, digital marketing, design and automation with structured courses, live classes, mentor-reviewed projects and certificates.",
 		"cta_text":  "Explore courses", "cta_link": "/courses",
 		"secondary_text": "Talk to us", "secondary_link": "/contact",
 	})
 	block("stats", map[string]any{"items": []map[string]string{
-		{"value": "12k+", "label": "Learners"}, {"value": "95%", "label": "Task completion"}, {"value": "60+", "label": "Live classes / month"}, {"value": "4.8★", "label": "Average rating"},
+		{"value": "6", "label": "Creative programs"}, {"value": "Live", "label": "Classes every week"}, {"value": "Mentor", "label": "Reviewed projects"}, {"value": "QR", "label": "Verified certificates"},
 	}})
-	block("features", map[string]any{"title": "Everything you need to learn by doing", "items": []map[string]string{
-		{"icon": "play", "title": "YouTube-style lessons", "body": "Short focused videos with a playlist, notes and Q&A under every lesson."},
-		{"icon": "check", "title": "Tasks reviewed by mentors", "body": "Submit files, links, code or images. Get marks, feedback and approval."},
-		{"icon": "video", "title": "Live Google Meet classes", "body": "Join live sessions from your calendar, catch up with recordings."},
-		{"icon": "chart", "title": "Track your progress", "body": "See exactly which tasks are done and what is next."},
-		{"icon": "award", "title": "Verified certificates", "body": "Every certificate has a QR code employers can verify."},
-		{"icon": "users", "title": "Online & offline batches", "body": "Learn from home or join classroom batches near you."},
+	block("features", map[string]any{"title": "Why learn at MS Ai School", "items": []map[string]string{
+		{"icon": "play", "title": "Bite-size video lessons", "body": "Short, focused lessons with a playlist, resources and Q&A under every video."},
+		{"icon": "check", "title": "Projects reviewed by mentors", "body": "Submit your reel, ad or design. Get marks, feedback and approval."},
+		{"icon": "video", "title": "Live creative sessions", "body": "Build alongside mentors on live calls, and catch up with recordings."},
+		{"icon": "chart", "title": "Track your progress", "body": "See which projects are done and what to create next."},
+		{"icon": "award", "title": "Verified certificates", "body": "Every certificate has a QR code clients and employers can verify."},
+		{"icon": "users", "title": "Online & offline batches", "body": "Learn from home or join a classroom batch near you."},
 	}})
 	block("how", map[string]any{"title": "How it works", "steps": []map[string]string{
-		{"title": "Enroll", "body": "Pick a course and join a batch."}, {"title": "Watch & practice", "body": "Watch lessons and complete the tasks under each video."},
-		{"title": "Get reviewed", "body": "Mentors approve your work or help you improve it."}, {"title": "Get certified", "body": "Finish every task to unlock your certificate."},
+		{"title": "Pick a program", "body": "Choose video production, editing, marketing, design, voice or automation."}, {"title": "Watch & create", "body": "Watch a short lesson, then make the project with AI tools."},
+		{"title": "Get feedback", "body": "Mentors review your work and help you level it up."}, {"title": "Get certified", "body": "Finish every project to unlock your certificate."},
 	}})
 	block("testimonials", map[string]any{"items": []map[string]string{
-		{"name": "Aisha K.", "role": "Backend developer", "quote": "The task reviews were the game changer. Real feedback on real code."},
-		{"name": "Rahul M.", "role": "Frontend engineer", "quote": "Live classes plus recordings meant I never fell behind."},
-		{"name": "Neha S.", "role": "Career switcher", "quote": "Went from zero to my first job offer in six months."},
+		{"name": "Aisha K.", "role": "Content creator", "quote": "I now script, voice and edit a reel in under an hour. The mentor feedback made the difference."},
+		{"name": "Rahul M.", "role": "Freelance video editor", "quote": "The AI editing workflow doubled how many client videos I can deliver each week."},
+		{"name": "Neha S.", "role": "Marketing executive", "quote": "Our page finally posts every day: the automation track set it up for us."},
 	}})
 	block("faqs", map[string]any{"items": []map[string]string{
-		{"q": "Do I need any experience?", "a": "No. Every course starts from the basics and builds up with tasks."},
-		{"q": "How are tasks reviewed?", "a": "Mentors check every submission, give marks and feedback, and approve or ask you to resubmit."},
-		{"q": "Are classes online or offline?", "a": "Both. Choose an online batch or a classroom batch when you enroll."},
-		{"q": "Will I get a certificate?", "a": "Yes — complete all tasks in a course and the certificate is issued automatically."},
+		{"q": "Do I need editing or design experience?", "a": "No. Every track starts from the basics, and AI tools do much of the heavy lifting."},
+		{"q": "Which tools will I use?", "a": "Tools like Claude, ChatGPT, ElevenLabs, Gemini, Canva and n8n. Each lesson shows exactly what to use and why."},
+		{"q": "Do I need a powerful computer?", "a": "No. Most tools run in the browser, so a normal laptop is enough."},
+		{"q": "How are projects reviewed?", "a": "Mentors check every submission, give marks and feedback, and approve it or ask you to improve it."},
+		{"q": "Will I get a certificate?", "a": "Yes. Finish every project in a course and your certificate is issued automatically."},
 	}})
-	block("cta", map[string]any{"title": "Start learning today", "subtitle": "Join the next batch and build real projects with mentor support.", "button_text": "Get started", "button_link": "/register"})
-	block("footer", map[string]any{"about": "A modern learning platform with video lessons, mentor-reviewed tasks and live classes.",
+	block("cta", map[string]any{"title": "Start creating with AI", "subtitle": "Join the next batch and build a portfolio of real AI projects with mentor support.", "button_text": "Get started", "button_link": "/register"})
+	block("footer", map[string]any{"about": "MS Ai School teaches AI video production, editing, digital marketing and reel automation through hands-on projects.",
 		"email": "hello@lms.local", "phone": "+91 90000 00000", "address": "Kochi, Kerala, India"})
 }
 
@@ -158,26 +159,33 @@ func seedDemo(admin repository.User, mentorRole repository.Role, online, offline
 		user(auth.KindStudent, "rahul@lms.local", "Student@12345", "Rahul Menon", false),
 	}
 
-	goCourse := course("go-backend-mastery", "Go Backend Mastery", "Build fast, clean REST APIs with Go and PostgreSQL", "Backend", admin.ID,
-		[]string{"Go syntax and tooling", "REST APIs with net/http and chi", "PostgreSQL with sqlc", "Testing and deployment"})
-	nextCourse := course("nextjs-frontend-bootcamp", "Next.js Frontend Bootcamp", "Modern React apps with the Next.js App Router", "Frontend", admin.ID,
-		[]string{"React fundamentals", "App Router and server components", "Data fetching and forms", "Shipping to production"})
+	// Demo courses: the AI creative tracks. Lesson videos are placeholder links; replace them in admin.
+	goCourse := course("ai-reel-automation", "AI Reel Automation Masterclass", "Script, voice, edit and schedule 30 reels a month with AI", "AI Reel Automation", admin.ID,
+		[]string{"Write hooks and scripts with Claude", "Clone your voice with ElevenLabs", "Edit reels fast with templates", "Auto-post and reply to DMs with n8n"})
+	nextCourse := course("ai-video-production", "AI Video Production", "From idea to finished ad with AI scripts, visuals and voice", "AI Video Production", admin.ID,
+		[]string{"Plan a video with AI", "Generate scenes and b-roll", "Add an AI voiceover", "Deliver a 30-second ad"})
+	editCourse := course("ai-video-editing", "AI Video Editing Pro", "Captions, b-roll, clean audio and hooks, edited faster with AI", "AI Video Editing", admin.ID,
+		[]string{"Auto-captions that pop", "AI b-roll and cutaways", "Clean audio in one click", "Hooks that hold attention"})
+	mktCourse := course("ai-digital-marketing", "AI Digital Marketing", "Plan campaigns, write ads and grow pages with AI", "AI Digital Marketing", admin.ID,
+		[]string{"Research trends with AI", "Write ads that convert", "A 30-day content calendar", "Read your numbers and improve"})
 	_ = q.AddCourseMentors(ctx, repository.AddCourseMentorsParams{CourseID: goCourse.ID, UserIds: []uuid.UUID{mentor.ID}})
 
-	v1 := video(goCourse.ID, "Go in 100 seconds", "youtube", "https://www.youtube.com/watch?v=446E-r0rXHI", 140, true)
-	v2 := video(goCourse.ID, "Go programming full course", "youtube", "https://youtu.be/un6ZyFkqFKo", 25200, false)
-	v3 := video(goCourse.ID, "Project kickoff (Vimeo)", "vimeo", "https://vimeo.com/1084537", 597, false)
-	n1 := video(nextCourse.ID, "Next.js in 100 seconds", "youtube", "https://www.youtube.com/watch?v=Sklc_fQBmcs", 750, true)
-	video(nextCourse.ID, "React in 100 seconds", "youtube", "https://www.youtube.com/watch?v=Tn6-PIqc4UM", 140, false)
+	v1 := video(goCourse.ID, "Your first AI reel in 10 minutes", "youtube", "https://www.youtube.com/watch?v=446E-r0rXHI", 140, true)
+	v2 := video(goCourse.ID, "Clone your voice with ElevenLabs", "youtube", "https://youtu.be/un6ZyFkqFKo", 25200, false)
+	v3 := video(goCourse.ID, "Plan a month of reels (Vimeo)", "vimeo", "https://vimeo.com/1084537", 597, false)
+	n1 := video(nextCourse.ID, "From idea to storyboard with AI", "youtube", "https://www.youtube.com/watch?v=Sklc_fQBmcs", 750, true)
+	video(nextCourse.ID, "Generate scenes and b-roll", "youtube", "https://www.youtube.com/watch?v=Tn6-PIqc4UM", 140, false)
+	video(editCourse.ID, "Auto-captions that pop", "youtube", "https://www.youtube.com/watch?v=Tn6-PIqc4UM", 140, true)
+	video(mktCourse.ID, "Research trends with Perplexity", "youtube", "https://www.youtube.com/watch?v=Sklc_fQBmcs", 750, true)
 
 	due := time.Now().AddDate(0, 0, 7)
-	t1 := task(v1.ID, "Install Go and print hello", "Install Go, run `go version` and share a screenshot plus your hello.go code.", []string{"image", "code"}, nil)
-	t2 := task(v2.ID, "Build a CLI todo app", "Write a small CLI todo app. Push it to GitHub and share the link.", []string{"link", "file", "text"}, &due)
-	task(v3.ID, "Plan your project", "Write a one-page plan for your capstone API. Upload a PDF or share a Google Drive link.", []string{"file", "drive", "text"}, &due)
-	task(n1.ID, "Create a Next.js app", "Create an app with create-next-app and share the repo link.", []string{"link"}, nil)
+	t1 := task(v1.ID, "Make your first AI reel", "Write a hook with Claude, make a 15-second reel and share a screenshot of your edit.", []string{"image", "link"}, nil)
+	t2 := task(v2.ID, "Record an AI voiceover", "Clone your voice and voice a 30-second script. Share the audio file or a Drive link.", []string{"link", "file", "text"}, &due)
+	task(v3.ID, "Plan your content month", "Make a 30-day reel plan in Notion. Upload a PDF or share a Google Drive link.", []string{"file", "drive", "text"}, &due)
+	task(n1.ID, "Storyboard a 30-second ad", "Storyboard a product ad with AI and share the link.", []string{"link"}, nil)
 
-	goBatch := batch(goCourse.ID, online.ID, "Go — Online Jan 2027", "Mon, Wed, Fri · 7–9 PM IST", "")
-	kochi := batch(goCourse.ID, offline.ID, "Go — Kochi Classroom", "Sat & Sun · 10 AM–1 PM", "Infopark, Kochi")
+	goBatch := batch(goCourse.ID, online.ID, "Reels — Online Jan 2027", "Mon, Wed, Fri · 7–9 PM IST", "")
+	kochi := batch(goCourse.ID, offline.ID, "Reels — Kochi Classroom", "Sat & Sun · 10 AM–1 PM", "Infopark, Kochi")
 	_ = q.AddBatchMentors(ctx, repository.AddBatchMentorsParams{BatchID: goBatch.ID, UserIds: []uuid.UUID{mentor.ID}})
 	enroll(students[0].ID, goCourse.ID, &goBatch.ID, admin.ID)
 	enroll(students[1].ID, goCourse.ID, &kochi.ID, admin.ID)
@@ -188,33 +196,33 @@ func seedDemo(admin repository.User, mentorRole repository.Role, online, offline
 	if _, err := q.LatestSubmission(ctx, repository.LatestSubmissionParams{TaskID: t1.ID, StudentID: students[0].ID}); errors.Is(err, pgx.ErrNoRows) {
 		s1, err := q.CreateSubmission(ctx, repository.CreateSubmissionParams{TaskID: t1.ID, StudentID: students[0].ID})
 		must(err)
-		_, err = q.AddSubmissionItem(ctx, repository.AddSubmissionItemParams{SubmissionID: s1.ID, Kind: "code", Content: "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello, LMS\")\n}", Language: "go"})
+		_, err = q.AddSubmissionItem(ctx, repository.AddSubmissionItemParams{SubmissionID: s1.ID, Kind: "link", Content: "https://drive.google.com/example-first-reel"})
 		must(err)
 		marks := int32(9)
-		_, err = q.ReviewSubmission(ctx, repository.ReviewSubmissionParams{ID: s1.ID, Status: "approved", Marks: &marks, Feedback: "Clean and correct. Nice start!", ReviewedBy: &mentor.ID})
+		_, err = q.ReviewSubmission(ctx, repository.ReviewSubmissionParams{ID: s1.ID, Status: "approved", Marks: &marks, Feedback: "Strong hook and clean cuts. Nice start!", ReviewedBy: &mentor.ID})
 		must(err)
 		s2, err := q.CreateSubmission(ctx, repository.CreateSubmissionParams{TaskID: t2.ID, StudentID: students[0].ID})
 		must(err)
-		_, err = q.AddSubmissionItem(ctx, repository.AddSubmissionItemParams{SubmissionID: s2.ID, Kind: "link", Content: "https://github.com/example/go-todo"})
+		_, err = q.AddSubmissionItem(ctx, repository.AddSubmissionItemParams{SubmissionID: s2.ID, Kind: "link", Content: "https://drive.google.com/example-voiceover"})
 		must(err)
-		_, err = q.CreateTaskComment(ctx, repository.CreateTaskCommentParams{TaskID: t2.ID, StudentID: students[0].ID, AuthorID: students[0].ID, Body: "Should I add tests too?"})
+		_, err = q.CreateTaskComment(ctx, repository.CreateTaskCommentParams{TaskID: t2.ID, StudentID: students[0].ID, AuthorID: students[0].ID, Body: "Should I add background music too?"})
 		must(err)
 	}
 
-	// Quiz under the first Go video.
+	// Quiz under the first reel lesson.
 	if qs, _ := q.ListVideoQuizzes(ctx, v1.ID); len(qs) == 0 {
-		quiz, err := q.CreateQuiz(ctx, repository.CreateQuizParams{VideoID: v1.ID, Title: "Go basics check", Description: "Five quick questions", PassPct: 60, TimeLimitMinutes: 10, MaxAttempts: 3})
+		quiz, err := q.CreateQuiz(ctx, repository.CreateQuizParams{VideoID: v1.ID, Title: "Reel basics check", Description: "Five quick questions", PassPct: 60, TimeLimitMinutes: 10, MaxAttempts: 3})
 		must(err)
 		questions := []struct {
 			body    string
 			options []string
 			correct int
 		}{
-			{"Which keyword declares a function in Go?", []string{"func", "function", "def", "fn"}, 0},
-			{"What does `go run` do?", []string{"Formats code", "Compiles and runs", "Downloads modules", "Runs tests"}, 1},
-			{"Which type is used for text?", []string{"char", "text", "string", "str"}, 2},
-			{"How do you start a goroutine?", []string{"async f()", "go f()", "spawn f()", "thread f()"}, 1},
-			{"Which tool formats Go code?", []string{"gofmt", "prettier", "black", "eslint"}, 0},
+			{"What is the best aspect ratio for a reel?", []string{"9:16", "16:9", "4:3", "1:1"}, 0},
+			{"Where should the hook go?", []string{"At the end", "In the first 3 seconds", "In the caption only", "In the middle"}, 1},
+			{"Which tool clones your voice?", []string{"Canva", "Notion", "ElevenLabs", "Perplexity"}, 2},
+			{"What helps people watch without sound?", []string{"Longer intros", "Burned-in captions", "Higher bitrate", "A watermark"}, 1},
+			{"Which tool can auto-post on a schedule?", []string{"n8n", "Gemini", "ElevenLabs", "Notion"}, 0},
 		}
 		for i, qq := range questions {
 			row, err := q.CreateQuizQuestion(ctx, repository.CreateQuizQuestionParams{QuizID: quiz.ID, Position: int32(i), Body: qq.body, Points: 1})
@@ -229,16 +237,16 @@ func seedDemo(admin repository.User, mentorRole repository.Role, online, offline
 	// Live class tomorrow for the online batch.
 	if list, _ := q.ListLiveSessions(ctx, repository.ListLiveSessionsParams{Lim: 1}); len(list) == 0 {
 		start := time.Now().Add(24 * time.Hour).Truncate(time.Hour)
-		ls, err := q.CreateLiveSession(ctx, repository.CreateLiveSessionParams{Title: "Live: Building your first API", Description: "Walk-through of routing, handlers and JSON.",
+		ls, err := q.CreateLiveSession(ctx, repository.CreateLiveSessionParams{Title: "Live: Edit a reel with AI", Description: "Script, voice and edit a reel together, start to finish.",
 			MeetUrl: "https://meet.google.com/abc-defg-hij", StartsAt: start, EndsAt: start.Add(90 * time.Minute), HostID: &mentor.ID, CreatedBy: &admin.ID})
 		must(err)
 		must(q.AddLiveTarget(ctx, repository.AddLiveTargetParams{SessionID: ls.ID, TargetType: "batch", TargetID: goBatch.ID}))
-		_, err = q.CreateAnnouncement(ctx, repository.CreateAnnouncementParams{Title: "Welcome to the Go batch!", Body: "Watch the first lesson and finish the hello task before Friday's live class.",
+		_, err = q.CreateAnnouncement(ctx, repository.CreateAnnouncementParams{Title: "Welcome to the Reels batch!", Body: "Watch the first lesson and make your first AI reel before Friday's live class.",
 			TargetType: "course", TargetID: &goCourse.ID, Pinned: true, AuthorID: &admin.ID})
 		must(err)
-		_, err = q.CreateBlogPost(ctx, repository.CreateBlogPostParams{Slug: "why-learn-go-in-2027", Title: "Why learn Go in 2027?", Excerpt: "Fast, simple and loved by backend teams.",
-			Content: "## Go is simple\n\nGo has a tiny syntax and great tooling.\n\n## Go is fast\n\nCompiled binaries, easy concurrency with goroutines.\n\n## Go gets you hired\n\nCloud, DevOps and backend teams use Go everywhere.",
-			Tags: []string{"go", "careers"}, Status: "published", AuthorID: &admin.ID})
+		_, err = q.CreateBlogPost(ctx, repository.CreateBlogPostParams{Slug: "ai-reels-in-2027", Title: "Why every creator needs AI in 2027", Excerpt: "Script, voice and edit in a fraction of the time.",
+			Content: "## AI writes the first draft\n\nHooks, scripts and captions in seconds, so you spend time on ideas.\n\n## AI speaks for you\n\nA cloned voice means you can post daily without recording daily.\n\n## AI posts for you\n\nAutomations schedule reels and reply to DMs while you create.",
+			Tags: []string{"ai", "reels", "creators"}, Status: "published", AuthorID: &admin.ID})
 		must(err)
 		_, err = q.CreateLead(ctx, repository.CreateLeadParams{Name: "Fathima", Email: "fathima@example.com", Phone: "+91 98765 43210", CourseID: &goCourse.ID, Message: "Is there a weekend batch?", Source: "website"})
 		must(err)

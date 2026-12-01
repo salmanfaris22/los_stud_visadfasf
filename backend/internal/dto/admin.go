@@ -37,7 +37,7 @@ type Settings struct {
 
 func DefaultSettings() Settings {
 	return Settings{
-		Branding: Branding{Name: "LMS", Tagline: "Learn by doing", PrimaryColor: "#6366f1", SupportEmail: "support@lms.local"},
+		Branding: Branding{Name: "MS Ai School", Tagline: "Create with AI", PrimaryColor: "#6366f1", SupportEmail: "support@lms.local"},
 		Google:   GoogleSettings{CalendarSync: true},
 		Uploads:  UploadSettings{MaxImageMB: 2, MaxFileMB: 25},
 		Signup:   SignupSettings{Enabled: true},

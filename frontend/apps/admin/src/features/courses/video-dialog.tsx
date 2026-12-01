@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CourseVersionService, errorMessage, type Video, type VideoLink, CourseService, useRpcMutation } from "@lms/api-client";
-import { Button, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Field, Input, Switch, Textarea, VideoPlayer, cn } from "@lms/ui";
-import { rpc } from "@/lib/api";
-import { feedback } from "@/lib/feedback";
+import { CourseVersionService, errorMessage, type Video, type VideoLink, CourseService } from "@lms/api-client";
+import { Button, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Field, Input, Switch, Textarea, VideoPlayer, cn, toast } from "@lms/ui";
+import { invalidate, rpc } from "@/lib/api";
+import { ResourcesEditor, readyResources, toDrafts, unfinishedResources, type ResourceDraft } from "./resources-editor";
 
 const PROVIDERS = [
   { id: "youtube", label: "YouTube", hint: "youtube.com/watch?v=… or youtu.be/…", color: "bg-red-500" },
@@ -35,6 +35,8 @@ export function VideoDialog({ courseId, video, open, onOpenChange }: { courseId:
   const [preview, setPreview] = React.useState(false);
   const [parsed, setParsed] = React.useState<VideoLink | null>(null);
   const [linkError, setLinkError] = React.useState<string | null>(null);
+  const [resources, setResources] = React.useState<ResourceDraft[]>([]);
+  const [saving, setSaving] = React.useState(false);
 
   React.useEffect(() => {
     if (!open) return;
@@ -44,6 +46,7 @@ export function VideoDialog({ courseId, video, open, onOpenChange }: { courseId:
     setDescription(video?.description ?? "");
     setDuration(fromSeconds(video?.durationSeconds));
     setPreview(video?.isPreview ?? false);
+    setResources(toDrafts(video?.resources));
   }, [open, video]);
 
   React.useEffect(() => {
@@ -60,10 +63,29 @@ export function VideoDialog({ courseId, video, open, onOpenChange }: { courseId:
     return () => clearTimeout(t);
   }, [provider, url]);
 
-  const paths = [CourseService, CourseVersionService];
-  const create = useRpcMutation(CourseService.method.createVideo, feedback(qc, "Video added", paths, () => onOpenChange(false)));
-  const update = useRpcMutation(CourseService.method.updateVideo, feedback(qc, "Video saved", paths, () => onOpenChange(false)));
   const body = { title, description, provider, url, durationSeconds: toSeconds(duration), isPreview: preview };
+
+  /** Saves the video, then its resources (only when they changed). */
+  const save = async () => {
+    if (resources.some((r) => r.uploading)) return toast.error("Wait for the uploads to finish");
+    if (unfinishedResources(resources)) return toast.error("Give every resource a title and a link, or remove it");
+    setSaving(true);
+    try {
+      const svc = rpc(CourseService);
+      const saved = video ? await svc.updateVideo({ id: video.id, input: body }) : await svc.createVideo({ courseId, input: body });
+      const id = saved.video?.id ?? video?.id;
+      const next = readyResources(resources);
+      const before = JSON.stringify((video?.resources ?? []).map((r) => ({ title: r.title, url: r.url, kind: r.kind })));
+      if (id && JSON.stringify(next) !== before) await svc.updateVideoResources({ id, input: { resources: next } });
+      toast.success(video ? "Video saved" : "Video added");
+      void invalidate(qc, CourseService, CourseVersionService);
+      onOpenChange(false);
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -73,8 +95,7 @@ export function VideoDialog({ courseId, video, open, onOpenChange }: { courseId:
           className="grid gap-5 lg:grid-cols-2"
           onSubmit={(e) => {
             e.preventDefault();
-            if (video) update.mutate({ id: video.id, input: body });
-            else create.mutate({ courseId, input: body });
+            void save();
           }}
         >
           <div className="grid content-start gap-4">
@@ -103,10 +124,11 @@ export function VideoDialog({ courseId, video, open, onOpenChange }: { courseId:
               <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">Paste a valid link to preview</div>
             )}
             <p className="text-xs text-muted-foreground">Students see a moving watermark with their email. Restrict embedding to your domain in your video host settings.</p>
+            <div className="mt-2 border-t pt-4"><ResourcesEditor value={resources} onChange={setResources} /></div>
           </div>
           <DialogFooter className="lg:col-span-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={!parsed} loading={create.isPending || update.isPending}>{video ? "Save video" : "Add video"}</Button>
+            <Button type="submit" disabled={!parsed} loading={saving}>{video ? "Save video" : "Add video"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

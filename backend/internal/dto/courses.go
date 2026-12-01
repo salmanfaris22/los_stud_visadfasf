@@ -110,6 +110,20 @@ type Video struct {
 	DurationSeconds int32     `json:"duration_seconds"`
 	IsPreview       bool      `json:"is_preview"`
 	Tasks           []Task    `json:"tasks"`
+	// Extra material for the lesson: links and files shown under the video.
+	Resources []VideoResource `json:"resources"`
+}
+
+// VideoResource is one link or file given with a lesson (slides, templates, prompts, downloads).
+type VideoResource struct {
+	Title string `json:"title" minLength:"1" maxLength:"200"`
+	URL   string `json:"url" minLength:"1" maxLength:"1000" doc:"http(s) link, or the URL of an uploaded file"`
+	Kind  string `json:"kind" enum:"link,file" doc:"file = uploaded by staff; link = any web page"`
+}
+
+// VideoResourcesInput replaces the whole resource list of a video.
+type VideoResourcesInput struct {
+	Resources []VideoResource `json:"resources" maxItems:"30"`
 }
 
 type VideoInput struct {
