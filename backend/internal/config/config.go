@@ -50,6 +50,8 @@ type Config struct {
 	SMTPUser string
 	SMTPPass string
 	SMTPFrom string
+	// EnquiryEmail receives every website enquiry.
+	EnquiryEmail string
 
 	GoogleClientID     string
 	GoogleClientSecret string
@@ -96,6 +98,8 @@ func Load() (*Config, error) {
 		SMTPUser: get("SMTP_USER", ""),
 		SMTPPass: get("SMTP_PASS", ""),
 		SMTPFrom: get("SMTP_FROM", "LMS <no-reply@lms.local>"),
+
+		EnquiryEmail: get("ENQUIRY_EMAIL", "msaischoolofficial@gmail.com"),
 
 		GoogleClientID:     get("GOOGLE_CLIENT_ID", ""),
 		GoogleClientSecret: get("GOOGLE_CLIENT_SECRET", ""),

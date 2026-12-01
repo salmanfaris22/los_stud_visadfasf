@@ -44,6 +44,7 @@ func Register(r chi.Router, s *service.Services, d *service.Deps) {
 		r.Handle(storage.DiskPathPrefix+"*", disk)
 	}
 	r.Get("/api/v1/certificate-art/{name}", certificateArt)
+	r.Method(http.MethodGet, "/api/v1/video-thumbs/bunny/{library}/{video}", newBunnyThumbs(bunnyOEmbed))
 }
 
 // message is the user-facing text of a service error.

@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0e1424" }, { color: "#f4f5f7" }] };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 /** Ink or white, whichever reads better on the brand colour. */
 function textOn(hex: string) {

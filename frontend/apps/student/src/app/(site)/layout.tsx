@@ -1,6 +1,7 @@
 import "./site.css";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
+import { WhatsAppFloat } from "@/components/site/whatsapp";
 import { getSite } from "@/lib/server-api";
 
 /** The CMS brand colour replaces the website violet. #6366f1 is the old seed default, so it is ignored. */
@@ -17,6 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Navbar name={site.branding.name} logo={logo} signup={site.signup} />
       <main className="min-h-screen">{children}</main>
       <Footer name={site.branding.name} logo={logo} data={(site.blocks.footer ?? {}) as Record<string, string>} />
+      <WhatsAppFloat phone={(site.blocks.footer as Record<string, string>).phone} />
     </div>
   );
 }

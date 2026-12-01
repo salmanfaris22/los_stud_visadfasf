@@ -116,7 +116,7 @@ export function CourseCover({ id }: { id: string }) {
 }
 
 /** Course thumbnail, or the drawn cover when there is none. */
-function CourseImage({ c, width = 640 }: { c: PublicCourse; width?: number }) {
+export function CourseImage({ c, width = 640 }: { c: PublicCourse; width?: number }) {
   return c.thumbnailUrl ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={imageUrl(c.thumbnailUrl, width)} loading="lazy" decoding="async" alt="" className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
@@ -222,14 +222,14 @@ export function HowItWorks({ data }: { data?: Block }) {
             {steps.map((s, i) => {
               const last = i === steps.length - 1;
               return (
-                <li key={s.title} className="relative">
-                  {!last && <span aria-hidden className="absolute top-6 right-[-12px] left-16 hidden border-t-2 border-dashed border-[var(--site-violet-line)] md:block" />}
-                  <span className={cn("relative flex size-12 items-center justify-center rounded-full text-[17px] font-bold",
+                <li key={s.title} className="relative text-center">
+                  {!last && <span aria-hidden className="absolute top-6 left-[calc(50%+40px)] hidden w-[calc(100%-56px)] border-t-2 border-dashed border-[var(--site-violet-line)] md:block" />}
+                  <span className={cn("relative mx-auto flex size-12 items-center justify-center rounded-full text-[17px] font-bold",
                     last ? "bg-[var(--site-violet)] text-white shadow-[0_10px_24px_-10px_var(--site-violet)]" : "bg-card text-[var(--site-violet)] ring-1 ring-[var(--site-violet-line)]")}>
                     {last ? <Award className="size-5" aria-label={`Step ${i + 1}`} /> : i + 1}
                   </span>
                   <h3 className="mt-5 text-[19px] font-bold tracking-[-0.01em]">{s.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">{s.body}</p>
+                  <p className="mx-auto mt-1.5 max-w-[300px] text-[15px] leading-7 text-muted-foreground">{s.body}</p>
                 </li>
               );
             })}
@@ -275,8 +275,23 @@ export function Testimonials({ data }: { data?: Block }) {
 
 /* ───────────────────────── FAQ ───────────────────────── */
 
+/** Questions always shown after the ones saved in admin (skipped when admin already has the same question). */
+const MORE_FAQS = [
+  { q: "Which tools will I use?", a: "Tools like Claude, ChatGPT, ElevenLabs, Gemini, Canva and n8n. The tools depend on the course, and each lesson shows what to use and why." },
+  { q: "Do I need a powerful computer?", a: "No. Most AI tools run in the browser, so a normal laptop is enough." },
+  { q: "Can I learn on my phone?", a: "Yes. You can watch lessons and follow your progress in your phone’s browser. A laptop is easier for editing projects." },
+  { q: "Which course should I start with?", a: "Pick the skill you want to use first, such as video production, editing or reel automation. If you’re unsure, message us and we’ll help you choose." },
+  { q: "What if I get stuck on a lesson?", a: "Ask in the Q&A under the video." },
+  { q: "What happens if my task isn’t approved?", a: "Your mentor tells you what to improve. Make the changes and submit it again." },
+  { q: "Do I get files and links with the lessons?", a: "Yes. When a lesson has files or links to use, you’ll find them under Resources on the video page." },
+  { q: "How can someone check my certificate?", a: "Every certificate has a QR code. Anyone can scan it to confirm that it’s genuine." },
+  { q: "How much do the courses cost?", a: "The price is shown on each course page. Message us if you have a question about fees or payment." },
+  { q: "How do I join?", a: "Choose a course and message us. We’ll help you join the right batch and set up your account." },
+];
+
 export function FAQ({ data }: { data?: Block }) {
-  const items = list<{ q: string; a: string }>(data, "items");
+  const saved = list<{ q: string; a: string }>(data, "items");
+  const items = [...saved, ...MORE_FAQS.filter((m) => !saved.some((s) => s.q.trim().toLowerCase() === m.q.toLowerCase()))];
   const [open, setOpen] = React.useState<number | null>(0);
   if (!items.length) return null;
   return (

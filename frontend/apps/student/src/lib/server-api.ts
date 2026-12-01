@@ -1,4 +1,5 @@
 import "server-only";
+import { withContact } from "./contact";
 import { CertificateService, SiteInfoSchema, SiteService, create, createClient, createConnectTransport, type Branding, type PublicCourse, type PublicCourseDetail, type SiteInfo } from "@lms/api-client/rpc";
 
 /**
@@ -27,7 +28,7 @@ const fallbackSite: SiteInfo = create(SiteInfoSchema, {
 export type Site = Omit<SiteInfo, "branding" | "blocks"> & { branding: Branding; blocks: Record<string, Record<string, unknown> | undefined> };
 
 function normalizeSite(s: SiteInfo): Site {
-  return { ...s, branding: s.branding ?? fallbackSite.branding!, blocks: (s.blocks ?? {}) as Site["blocks"] };
+  return { ...s, branding: s.branding ?? fallbackSite.branding!, blocks: { ...s.blocks, footer: withContact((s.blocks?.footer ?? {}) as Record<string, unknown>) } as Site["blocks"] };
 }
 
 export async function getSite(): Promise<Site> {

@@ -37,7 +37,6 @@ export function Hero({ data }: { data?: Block }) {
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-background" />
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <SpinningBadge />
           <HeadlineFloaters />
           {badge && (
             <motion.div {...rise(0)} className="mb-6 flex justify-center">
@@ -51,9 +50,6 @@ export function Hero({ data }: { data?: Block }) {
             <span className="block">{first}</span>
             {second && <span className="block italic">{second}</span>}
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mx-auto mt-6 max-w-[34rem] text-[16px] leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            {str(data, "subtitle", "Master AI video production, editing, digital marketing, design and automation with structured courses, live classes, mentor-reviewed projects and certificates.")}
-          </motion.p>
           <motion.div {...rise(0.24)} className="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <Link href={ctaLink} className="site-btn site-btn-md site-btn-brand">{str(data, "cta_text", "Explore courses")}<ArrowRight /></Link>
             <Link href={str(data, "secondary_link", "/contact")} className="site-btn site-btn-md site-btn-light">
@@ -98,7 +94,7 @@ function ToolStage() {
       </motion.div>
 
       {/* floating side cards (wide screens) */}
-      <div className="site-bob absolute top-[30px] left-[2%] hidden w-[220px] lg:block xl:left-0">
+      <div className="site-bob absolute top-[84px] left-[2%] hidden w-[220px] lg:block xl:left-0">
         <motion.div {...rise(0.9)} className="site-glass rounded-[22px] p-5 text-left">
           <GraduationCap className="size-5 text-[var(--site-violet)]" />
           <p className="mt-6 text-[17px] leading-snug font-semibold">Structured courses, start to finish.</p>
@@ -194,7 +190,7 @@ function HeadlineFloaters() {
   return (
     <div aria-hidden className="pointer-events-none hidden xl:block">
       {/* left: course progress card */}
-      <motion.div {...rise(0.5)} className="absolute top-[80px] -left-[90px] 2xl:-left-[150px]">
+      <motion.div {...rise(0.5)} className="absolute bottom-[68px] -left-[90px] 2xl:-left-[150px]">
         <div className="site-bob site-glass w-[230px] -rotate-[5deg] rounded-[22px] p-3 text-left">
           <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[14px] bg-gradient-to-br from-[#5b8cff] via-[#1f56d6] to-[#12367c]">
             <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold text-[#12367c]">Module 3 of 8</span>
@@ -208,7 +204,7 @@ function HeadlineFloaters() {
         </div>
       </motion.div>
       {/* left: live class */}
-      <motion.div {...rise(0.65)} className="absolute top-[320px] -left-[10px] 2xl:-left-[40px]">
+      <motion.div {...rise(0.65)} className="absolute -bottom-[18px] -left-[10px] 2xl:-left-[40px]">
         <div className="site-bob-late site-glass flex items-center gap-2.5 rounded-2xl py-2 pr-4 pl-2 rotate-[3deg]">
           <span className="relative grid size-8 place-items-center rounded-lg bg-[var(--site-blue-brand)] text-white"><Video className="size-4" />
             <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-white" />
@@ -220,7 +216,7 @@ function HeadlineFloaters() {
         </div>
       </motion.div>
       {/* right: mentor review */}
-      <motion.div {...rise(0.75)} className="absolute top-[200px] -right-[60px] 2xl:-right-[120px]">
+      <motion.div {...rise(0.75)} className="absolute bottom-[40px] -right-[60px] 2xl:-right-[120px]">
         <div className="site-bob site-glass w-[220px] -rotate-[4deg] rounded-2xl p-3 text-left">
           <div className="flex items-center gap-2">
             <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#7fa8f5] to-[#1f56d6] text-[10px] font-bold text-white">MM</span>
@@ -232,27 +228,13 @@ function HeadlineFloaters() {
         </div>
       </motion.div>
       {/* right: certificate */}
-      <motion.div {...rise(0.9)} className="absolute top-[350px] right-0 2xl:-right-[40px]">
+      <motion.div {...rise(0.9)} className="absolute -bottom-[44px] right-0 2xl:-right-[40px]">
         <div className="site-bob-late flex items-center gap-2.5 rounded-full bg-[var(--site-blue-brand)] py-2 pr-4 pl-2 text-white shadow-[0_14px_30px_-12px_rgb(18_54_124/0.7)] rotate-[2deg]">
           <span className="grid size-7 place-items-center rounded-full bg-white/15"><Award className="size-4" /></span>
           <span className="text-[13px] font-semibold">Certificate earned</span>
           <BarChart3 className="size-4 opacity-70" />
         </div>
       </motion.div>
-    </div>
-  );
-}
-
-/** Circular text badge that slowly turns, top right of the headline. */
-function SpinningBadge() {
-  const text = "LEARN • CREATE • GET CERTIFIED • ";
-  return (
-    <div aria-hidden className="absolute top-2 right-6 hidden size-[104px] lg:block xl:-right-4">
-      <svg viewBox="0 0 100 100" className="site-spin-slow size-full text-foreground/70">
-        <defs><path id="hero-badge-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
-        <text className="fill-current text-[9.5px] font-semibold tracking-[0.18em]"><textPath href="#hero-badge-circle" textLength="236" lengthAdjust="spacing">{text}</textPath></text>
-      </svg>
-      <Sparkles className="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 text-[var(--site-violet)]" />
     </div>
   );
 }

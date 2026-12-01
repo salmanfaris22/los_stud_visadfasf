@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AuthService, useRpcQuery } from "@lms/api-client";
-import { BrandLockup, ThemeToggle, cn } from "@lms/ui";
+import { BrandLockup, cn } from "@lms/ui";
 import { imageUrl } from "@lms/api-client/image";
 
 const LINKS = [
@@ -59,7 +59,6 @@ export function Navbar({ name, logo, signup }: { name: string; logo?: string; si
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2">
-          <ThemeToggle />
           {me.data ? (
             <Link href="/learn/courses" className="site-btn site-btn-sm site-btn-brand hidden sm:inline-flex">My learning <ArrowUpRight /></Link>
           ) : (

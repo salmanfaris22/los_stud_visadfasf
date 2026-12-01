@@ -4,6 +4,7 @@ package mailer
 import (
 	"fmt"
 	"log/slog"
+	"mime"
 	"net/smtp"
 	"strings"
 	"time"
@@ -18,7 +19,12 @@ type Mailer struct {
 func New(cfg *config.Config) *Mailer { return &Mailer{cfg: cfg} }
 
 // Send delivers an HTML email. Failures are logged and returned.
-func (m *Mailer) Send(to, subject, html string) error {
+func (m *Mailer) Send(to, subject, html string) error { return m.send(to, "", subject, html) }
+
+// oneLine keeps user text from adding extra mail headers.
+var oneLine = strings.NewReplacer("\r", " ", "\n", " ")
+
+func (m *Mailer) send(to, replyTo, subject, html string) error {
 	addr := fmt.Sprintf("%s:%d", m.cfg.SMTPHost, m.cfg.SMTPPort)
 	var auth smtp.Auth
 	if m.cfg.SMTPUser != "" {
@@ -27,7 +33,10 @@ func (m *Mailer) Send(to, subject, html string) error {
 	var b strings.Builder
 	fmt.Fprintf(&b, "From: %s\r\n", m.cfg.SMTPFrom)
 	fmt.Fprintf(&b, "To: %s\r\n", to)
-	fmt.Fprintf(&b, "Subject: %s\r\n", subject)
+	if replyTo != "" {
+		fmt.Fprintf(&b, "Reply-To: %s\r\n", oneLine.Replace(replyTo))
+	}
+	fmt.Fprintf(&b, "Subject: %s\r\n", mime.QEncoding.Encode("utf-8", oneLine.Replace(subject)))
 	fmt.Fprintf(&b, "Date: %s\r\n", time.Now().Format(time.RFC1123Z))
 	b.WriteString("MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n")
 	b.WriteString(html)
@@ -45,6 +54,11 @@ func (m *Mailer) Send(to, subject, html string) error {
 // SendAsync sends without blocking the request.
 func (m *Mailer) SendAsync(to, subject, html string) {
 	go func() { _ = m.Send(to, subject, html) }()
+}
+
+// SendReplyAsync is SendAsync with a Reply-To address, so "Reply" answers that person.
+func (m *Mailer) SendReplyAsync(to, replyTo, subject, html string) {
+	go func() { _ = m.send(to, replyTo, subject, html) }()
 }
 
 // Layout wraps body HTML in a simple branded template.
