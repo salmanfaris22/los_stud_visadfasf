@@ -147,7 +147,7 @@ func cms() {
 	}})
 	block("cta", map[string]any{"title": "Start creating with AI", "subtitle": "Join the next batch and build a portfolio of real AI projects with mentor support.", "button_text": "Get started", "button_link": "/register"})
 	block("footer", map[string]any{"about": "MS Ai School teaches AI video production, editing, digital marketing and reel automation through hands-on projects.",
-		"email": "hello@lms.local", "phone": "+91 90000 00000", "address": "Kochi, Kerala, India"})
+		"email": "msaischoolofficial@gmail.com", "phone": "+91 79941 40707", "address": "Phase 1, First Floor, HiLITE Business Park", "instagram": "https://www.instagram.com/ms.aischool/"})
 }
 
 func seedDemo(admin repository.User, mentorRole repository.Role, online, offline repository.BatchType) {

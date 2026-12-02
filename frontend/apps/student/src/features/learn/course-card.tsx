@@ -45,9 +45,10 @@ export function CourseCover({
   src?: string;
   className?: string;
 }) {
-  if (src) {
+  const [failed, setFailed] = React.useState("");
+  if (src && failed !== src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={imageUrl(src, 640)} loading="lazy" decoding="async" alt="" className={cn("size-full object-cover", className)} />;
+    return <img src={imageUrl(src, 640)} onError={() => setFailed(src)} loading="lazy" decoding="async" alt="" className={cn("size-full object-cover", className)} />;
   }
   const color = lineColor(id);
   return (

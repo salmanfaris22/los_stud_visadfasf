@@ -4,7 +4,9 @@
  */
 import * as React from "react";
 import { Award, BookOpen, Check, CheckCircle2, Clock3, Link2, MapPin, MonitorPlay, Sparkles, Video } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@lms/ui";
+import lessonImage from "./programs/voice-audio.webp";
 
 function PlayGlyph({ className }: { className?: string }) {
   return (
@@ -24,8 +26,9 @@ function VideoVignette({ wide }: { wide?: boolean }) {
   return (
     <div className="flex h-full gap-4">
       <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-[#1f56d6] to-[#0b1f4d]">
-        <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_25%_15%,rgb(139_107_255/0.5),transparent_70%),radial-gradient(60%_60%_at_90%_100%,rgb(232_103_156/0.35),transparent_70%)]" />
-        <span className="absolute top-3 left-3 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">Lesson 3: AI voiceovers</span>
+        <Image src={lessonImage} alt="" fill sizes="(min-width: 640px) 420px, 90vw" placeholder="blur" className="object-cover object-[50%_35%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f4d]/85 via-[#0b1f4d]/10 to-transparent" />
+        <span className="absolute top-3 left-3 rounded-full bg-[#0b1f4d]/80 px-2.5 py-1 text-[11px] font-medium text-white">Lesson 3: AI voiceovers</span>
         <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg">
           <PlayGlyph className="ml-1 size-5 fill-[var(--site-violet)]" />
         </span>

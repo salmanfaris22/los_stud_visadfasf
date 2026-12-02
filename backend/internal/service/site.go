@@ -120,9 +120,23 @@ func (s *SiteService) Course(ctx context.Context, slug string) (dto.PublicCourse
 
 // CreateLead stores a website enquiry as a CRM lead (de-duplicated and auto-assigned).
 func (s *SiteService) CreateLead(ctx context.Context, in dto.LeadInput) error {
-	_, err := s.leads.Capture(ctx, nil, LeadCapture{Name: in.Name, Email: in.Email, Phone: in.Phone, CourseID: in.CourseID,
-		Message: in.Message, Source: orDefault(in.Source, "website")})
-	return err
+	if _, err := s.leads.Capture(ctx, nil, LeadCapture{Name: in.Name, Email: in.Email, Phone: in.Phone, CourseID: in.CourseID,
+		Message: in.Message, Source: orDefault(in.Source, "website")}); err != nil {
+		return err
+	}
+	// The lead is saved; the email is a copy, so a mail problem never fails the form.
+	if to := s.Cfg.EnquiryEmail; to != "" {
+		course := ""
+		if in.CourseID != nil {
+			if c, err := s.Q.GetCourse(ctx, *in.CourseID); err == nil {
+				course = c.Title
+			}
+		}
+		reply, _ := cleanEmail(in.Email)
+		subject, body := enquiryMail(s.settings.Get(ctx).Branding.Name, in, course)
+		s.Mail.SendReplyAsync(to, reply, subject, body)
+	}
+	return nil
 }
 
 // ── CMS ──

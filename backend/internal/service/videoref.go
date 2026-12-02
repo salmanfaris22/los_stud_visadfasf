@@ -181,6 +181,8 @@ func ThumbnailURL(provider, ref string) string {
 	case ProviderVimeo:
 		id, _, _ := strings.Cut(ref, ":")
 		return "https://vumbnail.com/" + id + ".jpg"
+	case ProviderBunny: // our own route: the CDN address has to be looked up (internal/httpx/videothumb.go)
+		return "/api/v1/video-thumbs/bunny/" + ref
 	}
 	return ""
 }

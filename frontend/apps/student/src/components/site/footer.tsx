@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { Brand } from "./navbar";
+import { telHref } from "@/lib/contact";
 
 type FooterData = { about?: string; email?: string; phone?: string; address?: string; instagram?: string; youtube?: string; linkedin?: string };
 
@@ -35,7 +36,7 @@ export function Footer({ name, logo, data }: { name: string; logo?: string; data
           <div className="mb-4 text-[15px] font-semibold">Contact</div>
           <ul className="space-y-3 text-[15px] text-muted-foreground">
             {data.email && <li className="flex items-center gap-2.5"><Mail className="size-4 shrink-0" /><a href={`mailto:${data.email}`} className={link}>{data.email}</a></li>}
-            {data.phone && <li className="flex items-center gap-2.5"><Phone className="size-4 shrink-0" /><a href={`tel:${data.phone}`} className={link}>{data.phone}</a></li>}
+            {data.phone && <li className="flex items-center gap-2.5"><Phone className="size-4 shrink-0" /><a href={telHref(data.phone)} className={link}>{data.phone}</a></li>}
             {data.address && <li className="flex items-center gap-2.5"><MapPin className="size-4 shrink-0" />{data.address}</li>}
           </ul>
         </div>

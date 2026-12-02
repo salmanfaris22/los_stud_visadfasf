@@ -11,7 +11,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   // The student portal (/learn) is black only; the public website keeps its light/dark choice.
   const portal = usePathname()?.startsWith("/learn");
   return (
-    <ThemeProvider defaultTheme="light" forcedTheme={portal ? "dark" : undefined}>
+    <ThemeProvider defaultTheme="light" forcedTheme={portal ? "dark" : "light"}>
       <QueryClientProvider client={qc}>
         <ApiProvider api={api}>
           <ConfirmProvider>

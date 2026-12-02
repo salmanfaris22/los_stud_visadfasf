@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, CheckCircle2, ClipboardList, Clock, Globe2, MapPin, PlayCircle, Signal } from "lucide-react";
 import { Avatar, Badge, Button, LineBadge, LineTrack, Markdown, formatHours, lineColor } from "@lms/ui";
+import { WhatsAppButton } from "@/components/site/whatsapp";
 import { LeadForm } from "@/components/site/lead-form";
-import { getCourse } from "@/lib/server-api";
+import { getCourse, getSite } from "@/lib/server-api";
 import { Lessons } from "./preview";
 import { imageUrl } from "@lms/api-client/image";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
-  const d = await getCourse((await params).slug);
+  const [d, site] = await Promise.all([getCourse((await params).slug), getSite()]);
   if (!d) notFound();
   const c = d.course;
   const color = lineColor(c.id);
@@ -103,6 +104,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           )}
           <div id="enquire" className="scroll-mt-28 rounded-[20px] border bg-card p-6">
             <h3 className="mb-4 font-display text-lg font-bold">Talk to our team</h3>
+            <WhatsAppButton phone={(site.blocks.footer as Record<string, string>).phone} message={`Hi MS Ai School, I’d like to know more about the ${c.title} course.`} className="mb-5 w-full" />
             <LeadForm courseId={c.id} source="course-page" compact />
           </div>
         </aside>

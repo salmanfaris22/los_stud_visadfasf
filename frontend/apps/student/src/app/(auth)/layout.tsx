@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, Award, BookOpen, CheckCircle2, MessageSquareText, Video } from "lucide-react";
 import { BrandLockup, MsLetters, cn } from "@lms/ui";
+import { WhatsAppFloat } from "@/components/site/whatsapp";
 import { TOOLS, ToolTile } from "@/features/landing/tools";
 
 /** What every learner gets: kept to facts, no numbers we can't back up. */
@@ -45,6 +46,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
         <p className="relative text-center text-xs text-muted-foreground">© {new Date().getFullYear()} MS Ai School</p>
       </main>
+      <WhatsAppFloat />
     </div>
   );
 }

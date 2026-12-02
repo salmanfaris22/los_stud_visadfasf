@@ -227,6 +227,7 @@ function TaskLine({ t }: { t: MyTask }) {
 }
 
 function LessonRow({ p, n, current, courseId }: { p: PlaylistItem; n: number; current: boolean; courseId: string }) {
+  const [failed, setFailed] = React.useState(false);
   return (
     <li>
       <Link href={`/learn/watch/${p.id}`} aria-current={current ? "true" : undefined}
@@ -235,9 +236,9 @@ function LessonRow({ p, n, current, courseId }: { p: PlaylistItem; n: number; cu
           {current ? <Play className="size-3 fill-foreground text-foreground" /> : p.done ? <Check className="size-4 text-emerald-500" /> : n}
         </span>
         <span className="relative aspect-video w-32 shrink-0 sm:w-36 overflow-hidden rounded-lg bg-muted">
-          {p.thumbnailUrl
+          {p.thumbnailUrl && !failed
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={imageUrl(p.thumbnailUrl, 320)} loading="lazy" decoding="async" alt="" className="size-full object-cover" />
+            ? <img src={imageUrl(p.thumbnailUrl, 320)} onError={() => setFailed(true)} loading="lazy" decoding="async" alt="" className="size-full object-cover" />
             : <span className="block size-full" style={{ background: `linear-gradient(135deg, ${lineColor(courseId)}, color-mix(in oklab, ${lineColor(courseId)} 40%, #0b0d14))` }} />}
           {p.durationSeconds > 0 && <span className="absolute right-1.5 bottom-1.5 rounded bg-black/80 px-1.5 text-xs font-bold text-white tabular-nums">{formatDuration(p.durationSeconds)}</span>}
         </span>
