@@ -39,6 +39,9 @@ func (srv *server) genMounts() []mount {
 		{lmsv1connect.StudentServiceName, func(o ...connect.HandlerOption) (string, http.Handler) {
 			return lmsv1connect.NewStudentServiceHandler(studentServer{srv}, o...)
 		}},
+		{lmsv1connect.MsAgentServiceName, func(o ...connect.HandlerOption) (string, http.Handler) {
+			return lmsv1connect.NewMsAgentServiceHandler(msAgentServer{srv}, o...)
+		}},
 		{lmsv1connect.StaffServiceName, func(o ...connect.HandlerOption) (string, http.Handler) {
 			return lmsv1connect.NewStaffServiceHandler(staffServer{srv}, o...)
 		}},
@@ -300,6 +303,15 @@ func (c courseServer) GetCourse(ctx context.Context, req *connect.Request[lmsv1.
 		return nil, err
 	}
 	return connect.NewResponse(&lmsv1.GetCourseResponse{Course: courseToPB(out)}), nil
+}
+
+// SetCourseMsAgent: Show or hide a course in the MS Agent CRM
+func (c courseServer) SetCourseMsAgent(ctx context.Context, req *connect.Request[lmsv1.SetCourseMsAgentRequest]) (*connect.Response[lmsv1.SetCourseMsAgentResponse], error) {
+	m := req.Msg
+	if err := c.s.MsAgent.SetCourseListed(ctx, actor(ctx), idOf(m), m.GetListed()); err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.SetCourseMsAgentResponse{}), nil
 }
 
 // UpdateCourse: Update a course
@@ -864,6 +876,72 @@ func (c studentServer) DeleteEnrollment(ctx context.Context, req *connect.Reques
 		return nil, err
 	}
 	return connect.NewResponse(&lmsv1.DeleteEnrollmentResponse{}), nil
+}
+
+// msAgentServer implements lms.v1.MsAgentService.
+type msAgentServer struct{ *server }
+
+// ListMsAgentStudents: List MS Agent students
+func (c msAgentServer) ListMsAgentStudents(ctx context.Context, req *connect.Request[lmsv1.ListMsAgentStudentsRequest]) (*connect.Response[lmsv1.ListMsAgentStudentsResponse], error) {
+	m := req.Msg
+	out, err := c.s.MsAgent.List(ctx, dto.MsAgentFilter{PageQuery: page(m), Q: m.GetQ(), Status: m.GetStatus()})
+	if err != nil {
+		return nil, err
+	}
+	res := &lmsv1.ListMsAgentStudentsResponse{Items: make([]*lmsv1.MsAgentStudent, 0, len(out.Items)), Total: int32(out.Total), Page: int32(out.Page), PerPage: int32(out.PerPage)}
+	for _, x := range out.Items {
+		res.Items = append(res.Items, msAgentStudentToPB(x))
+	}
+	return connect.NewResponse(res), nil
+}
+
+// GetMsAgentCounts: Pending / approved / locked counts
+func (c msAgentServer) GetMsAgentCounts(ctx context.Context, req *connect.Request[lmsv1.GetMsAgentCountsRequest]) (*connect.Response[lmsv1.GetMsAgentCountsResponse], error) {
+	out, err := c.s.MsAgent.Counts(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.GetMsAgentCountsResponse{Counts: msAgentCountsToPB(out)}), nil
+}
+
+// GetMsAgentStudent: One MS Agent student
+func (c msAgentServer) GetMsAgentStudent(ctx context.Context, req *connect.Request[lmsv1.GetMsAgentStudentRequest]) (*connect.Response[lmsv1.GetMsAgentStudentResponse], error) {
+	m := req.Msg
+	out, err := c.s.MsAgent.Get(ctx, idOf(m))
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.GetMsAgentStudentResponse{Student: msAgentStudentToPB(out)}), nil
+}
+
+// ApproveMsAgentStudent: Approve: create the student and enroll the courses
+func (c msAgentServer) ApproveMsAgentStudent(ctx context.Context, req *connect.Request[lmsv1.ApproveMsAgentStudentRequest]) (*connect.Response[lmsv1.ApproveMsAgentStudentResponse], error) {
+	m := req.Msg
+	out, err := c.s.MsAgent.Approve(ctx, actor(ctx), idOf(m), msAgentApproveInputFromPB(m.GetInput()))
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.ApproveMsAgentStudentResponse{Student: msAgentStudentToPB(out)}), nil
+}
+
+// RejectMsAgentStudent: Reject a pending student
+func (c msAgentServer) RejectMsAgentStudent(ctx context.Context, req *connect.Request[lmsv1.RejectMsAgentStudentRequest]) (*connect.Response[lmsv1.RejectMsAgentStudentResponse], error) {
+	m := req.Msg
+	out, err := c.s.MsAgent.Reject(ctx, actor(ctx), idOf(m), m.GetNote())
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.RejectMsAgentStudentResponse{Student: msAgentStudentToPB(out)}), nil
+}
+
+// SetMsAgentLock: Lock or unlock an approved student by hand
+func (c msAgentServer) SetMsAgentLock(ctx context.Context, req *connect.Request[lmsv1.SetMsAgentLockRequest]) (*connect.Response[lmsv1.SetMsAgentLockResponse], error) {
+	m := req.Msg
+	out, err := c.s.MsAgent.SetLock(ctx, actor(ctx), idOf(m), m.GetLocked())
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&lmsv1.SetMsAgentLockResponse{Student: msAgentStudentToPB(out)}), nil
 }
 
 // staffServer implements lms.v1.StaffService.

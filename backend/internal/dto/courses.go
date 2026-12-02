@@ -26,6 +26,7 @@ type Course struct {
 	CertificateEnabled    bool       `json:"certificate_enabled"`
 	CertificateTemplateID *uuid.UUID `json:"certificate_template_id"`
 	CertificateText       string     `json:"certificate_text" doc:"Course sentence printed on the certificate ({course_text})"`
+	MsAgentListed         bool       `json:"ms_agent_listed" doc:"Sold in the MS Agent CRM (synced there with its fee)"`
 	VideoCount            int32      `json:"video_count"`
 	StudentCount          int32      `json:"student_count"`
 	Mentors               []Person   `json:"mentors"`

@@ -28,7 +28,8 @@ func toCourse(c repository.Course, videos, students int32, mentors []dto.Person)
 	return dto.Course{ID: c.ID, Slug: c.Slug, Title: c.Title, Subtitle: c.Subtitle, Description: c.Description, ThumbnailURL: c.ThumbnailUrl,
 		Level: c.Level, Language: c.Language, Category: c.Category, Status: c.Status, IsPublic: c.IsPublic, PriceLabel: c.PriceLabel,
 		WhatYouLearn: c.WhatYouLearn, VideoCount: videos, StudentCount: students, Mentors: mentors, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
-		CertificateEnabled: c.CertificateEnabled, CertificateTemplateID: c.CertificateTemplateID, CertificateText: c.CertificateText}
+		CertificateEnabled: c.CertificateEnabled, CertificateTemplateID: c.CertificateTemplateID, CertificateText: c.CertificateText,
+		FeePaise: c.FeePaise, GSTBP: c.GstBp, MsAgentListed: c.MsAgentListed}
 }
 
 func toTask(t repository.Task) dto.Task {

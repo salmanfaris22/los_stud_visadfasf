@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lms/v1/courses.proto.
  */
 export const file_lms_v1_courses: GenFile = /*@__PURE__*/
-  fileDesc("ChRsbXMvdjEvY291cnNlcy5wcm90bxIGbG1zLnYxIhoKGExpc3RDb3Vyc2VPcHRpb25zUmVxdWVzdCJAChlMaXN0Q291cnNlT3B0aW9uc1Jlc3BvbnNlEiMKBWl0ZW1zGAEgAygLMhQubG1zLnYxLkNvdXJzZU9wdGlvbiKWAQoSTGlzdENvdXJzZXNSZXF1ZXN0EhUKBHBhZ2UYASABKAVCB7pIBBoCKAASHAoIcGVyX3BhZ2UYAiABKAVCCrpIBxoFGMgBKAASFQoBcRgDIAEoCUIKukgH2AEBcgIYZBI0CgZzdGF0dXMYBCABKAlCJLpIIdgBAXIcUgVkcmFmdFIJcHVibGlzaGVkUghhcmNoaXZlZCJjChNMaXN0Q291cnNlc1Jlc3BvbnNlEh0KBWl0ZW1zGAEgAygLMg4ubG1zLnYxLkNvdXJzZRINCgV0b3RhbBgCIAEoBRIMCgRwYWdlGAMgASgFEhAKCHBlcl9wYWdlGAQgASgFIkEKE0NyZWF0ZUNvdXJzZVJlcXVlc3QSKgoFaW5wdXQYASABKAsyEy5sbXMudjEuQ291cnNlSW5wdXRCBrpIA8gBASI2ChRDcmVhdGVDb3Vyc2VSZXNwb25zZRIeCgZjb3Vyc2UYASABKAsyDi5sbXMudjEuQ291cnNlIigKEEdldENvdXJzZVJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBIjMKEUdldENvdXJzZVJlc3BvbnNlEh4KBmNvdXJzZRgBIAEoCzIOLmxtcy52MS5Db3Vyc2UiVwoTVXBkYXRlQ291cnNlUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESKgoFaW5wdXQYAiABKAsyEy5sbXMudjEuQ291cnNlSW5wdXRCBrpIA8gBASI2ChRVcGRhdGVDb3Vyc2VSZXNwb25zZRIeCgZjb3Vyc2UYASABKAsyDi5sbXMudjEuQ291cnNlIisKE0RlbGV0ZUNvdXJzZVJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBIhYKFERlbGV0ZUNvdXJzZVJlc3BvbnNlIkYKFVBhcnNlVmlkZW9MaW5rUmVxdWVzdBItCgVpbnB1dBgBIAEoCzIWLmxtcy52MS5WaWRlb0xpbmtJbnB1dEIGukgDyAEBIjkKFlBhcnNlVmlkZW9MaW5rUmVzcG9uc2USHwoEbGluaxgBIAEoCzIRLmxtcy52MS5WaWRlb0xpbmsiMwoUR2V0Q3VycmljdWx1bVJlcXVlc3QSGwoJY291cnNlX2lkGAEgASgJQgi6SAVyA7ABASI1ChVHZXRDdXJyaWN1bHVtUmVzcG9uc2USHAoFaXRlbXMYASADKAsyDS5sbXMudjEuVmlkZW8iXAoSQ3JlYXRlVmlkZW9SZXF1ZXN0EhsKCWNvdXJzZV9pZBgBIAEoCUIIukgFcgOwAQESKQoFaW5wdXQYAiABKAsyEi5sbXMudjEuVmlkZW9JbnB1dEIGukgDyAEBIjMKE0NyZWF0ZVZpZGVvUmVzcG9uc2USHAoFdmlkZW8YASABKAsyDS5sbXMudjEuVmlkZW8iVAoUUmVvcmRlclZpZGVvc1JlcXVlc3QSGwoJY291cnNlX2lkGAEgASgJQgi6SAVyA7ABARIfCgNpZHMYAiADKAlCErpID5IBDAgBENAPIgVyA7ABASIXChVSZW9yZGVyVmlkZW9zUmVzcG9uc2UiVQoSVXBkYXRlVmlkZW9SZXF1ZXN0EhQKAmlkGAEgASgJQgi6SAVyA7ABARIpCgVpbnB1dBgCIAEoCzISLmxtcy52MS5WaWRlb0lucHV0Qga6SAPIAQEiMwoTVXBkYXRlVmlkZW9SZXNwb25zZRIcCgV2aWRlbxgBIAEoCzINLmxtcy52MS5WaWRlbyJnChtVcGRhdGVWaWRlb1Jlc291cmNlc1JlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEjIKBWlucHV0GAIgASgLMhsubG1zLnYxLlZpZGVvUmVzb3VyY2VzSW5wdXRCBrpIA8gBASI8ChxVcGRhdGVWaWRlb1Jlc291cmNlc1Jlc3BvbnNlEhwKBXZpZGVvGAEgASgLMg0ubG1zLnYxLlZpZGVvIioKEkRlbGV0ZVZpZGVvUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQEiFQoTRGVsZXRlVmlkZW9SZXNwb25zZSJZChFDcmVhdGVUYXNrUmVxdWVzdBIaCgh2aWRlb19pZBgBIAEoCUIIukgFcgOwAQESKAoFaW5wdXQYAiABKAsyES5sbXMudjEuVGFza0lucHV0Qga6SAPIAQEiMAoSQ3JlYXRlVGFza1Jlc3BvbnNlEhoKBHRhc2sYASABKAsyDC5sbXMudjEuVGFzayJSChNSZW9yZGVyVGFza3NSZXF1ZXN0EhoKCHZpZGVvX2lkGAEgASgJQgi6SAVyA7ABARIfCgNpZHMYAiADKAlCErpID5IBDAgBENAPIgVyA7ABASIWChRSZW9yZGVyVGFza3NSZXNwb25zZSJTChFVcGRhdGVUYXNrUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESKAoFaW5wdXQYAiABKAsyES5sbXMudjEuVGFza0lucHV0Qga6SAPIAQEiMAoSVXBkYXRlVGFza1Jlc3BvbnNlEhoKBHRhc2sYASABKAsyDC5sbXMudjEuVGFzayIpChFEZWxldGVUYXNrUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQEiFAoSRGVsZXRlVGFza1Jlc3BvbnNlMpcNCg1Db3Vyc2VTZXJ2aWNlEmMKEUxpc3RDb3Vyc2VPcHRpb25zEiAubG1zLnYxLkxpc3RDb3Vyc2VPcHRpb25zUmVxdWVzdBohLmxtcy52MS5MaXN0Q291cnNlT3B0aW9uc1Jlc3BvbnNlIgmQAgGquxgCIAESYAoLTGlzdENvdXJzZXMSGi5sbXMudjEuTGlzdENvdXJzZXNSZXF1ZXN0GhsubG1zLnYxLkxpc3RDb3Vyc2VzUmVzcG9uc2UiGJACAaq7GBEqDwoHY291cnNlcxIEdmlldxJiCgxDcmVhdGVDb3Vyc2USGy5sbXMudjEuQ3JlYXRlQ291cnNlUmVxdWVzdBocLmxtcy52MS5DcmVhdGVDb3Vyc2VSZXNwb25zZSIXqrsYEyoRCgdjb3Vyc2VzEgZjcmVhdGUSWgoJR2V0Q291cnNlEhgubG1zLnYxLkdldENvdXJzZVJlcXVlc3QaGS5sbXMudjEuR2V0Q291cnNlUmVzcG9uc2UiGJACAaq7GBEqDwoHY291cnNlcxIEdmlldxJgCgxVcGRhdGVDb3Vyc2USGy5sbXMudjEuVXBkYXRlQ291cnNlUmVxdWVzdBocLmxtcy52MS5VcGRhdGVDb3Vyc2VSZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0EmIKDERlbGV0ZUNvdXJzZRIbLmxtcy52MS5EZWxldGVDb3Vyc2VSZXF1ZXN0GhwubG1zLnYxLkRlbGV0ZUNvdXJzZVJlc3BvbnNlIhequxgTKhEKB2NvdXJzZXMSBmRlbGV0ZRJXCg5QYXJzZVZpZGVvTGluaxIdLmxtcy52MS5QYXJzZVZpZGVvTGlua1JlcXVlc3QaHi5sbXMudjEuUGFyc2VWaWRlb0xpbmtSZXNwb25zZSIGqrsYAiABEmYKDUdldEN1cnJpY3VsdW0SHC5sbXMudjEuR2V0Q3VycmljdWx1bVJlcXVlc3QaHS5sbXMudjEuR2V0Q3VycmljdWx1bVJlc3BvbnNlIhiQAgGquxgRKg8KB2NvdXJzZXMSBHZpZXcSXwoLQ3JlYXRlVmlkZW8SGi5sbXMudjEuQ3JlYXRlVmlkZW9SZXF1ZXN0GhsubG1zLnYxLkNyZWF0ZVZpZGVvUmVzcG9uc2UiF6q7GBMqEQoHY291cnNlcxIGY3JlYXRlEmMKDVJlb3JkZXJWaWRlb3MSHC5sbXMudjEuUmVvcmRlclZpZGVvc1JlcXVlc3QaHS5sbXMudjEuUmVvcmRlclZpZGVvc1Jlc3BvbnNlIhWquxgRKg8KB2NvdXJzZXMSBGVkaXQSXQoLVXBkYXRlVmlkZW8SGi5sbXMudjEuVXBkYXRlVmlkZW9SZXF1ZXN0GhsubG1zLnYxLlVwZGF0ZVZpZGVvUmVzcG9uc2UiFaq7GBEqDwoHY291cnNlcxIEZWRpdBJ4ChRVcGRhdGVWaWRlb1Jlc291cmNlcxIjLmxtcy52MS5VcGRhdGVWaWRlb1Jlc291cmNlc1JlcXVlc3QaJC5sbXMudjEuVXBkYXRlVmlkZW9SZXNvdXJjZXNSZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0El8KC0RlbGV0ZVZpZGVvEhoubG1zLnYxLkRlbGV0ZVZpZGVvUmVxdWVzdBobLmxtcy52MS5EZWxldGVWaWRlb1Jlc3BvbnNlIhequxgTKhEKB2NvdXJzZXMSBmRlbGV0ZRJcCgpDcmVhdGVUYXNrEhkubG1zLnYxLkNyZWF0ZVRhc2tSZXF1ZXN0GhoubG1zLnYxLkNyZWF0ZVRhc2tSZXNwb25zZSIXqrsYEyoRCgdjb3Vyc2VzEgZjcmVhdGUSYAoMUmVvcmRlclRhc2tzEhsubG1zLnYxLlJlb3JkZXJUYXNrc1JlcXVlc3QaHC5sbXMudjEuUmVvcmRlclRhc2tzUmVzcG9uc2UiFaq7GBEqDwoHY291cnNlcxIEZWRpdBJaCgpVcGRhdGVUYXNrEhkubG1zLnYxLlVwZGF0ZVRhc2tSZXF1ZXN0GhoubG1zLnYxLlVwZGF0ZVRhc2tSZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0ElwKCkRlbGV0ZVRhc2sSGS5sbXMudjEuRGVsZXRlVGFza1JlcXVlc3QaGi5sbXMudjEuRGVsZXRlVGFza1Jlc3BvbnNlIhequxgTKhEKB2NvdXJzZXMSBmRlbGV0ZUJ8Cgpjb20ubG1zLnYxQgxDb3Vyc2VzUHJvdG9QAVonZ2l0aHViLmNvbS9sbXMvYmFja2VuZC9nZW4vbG1zL3YxO2xtc3YxogIDTFhYqgIGTG1zLlYxygIGTG1zXFYx4gISTG1zXFYxXEdQQk1ldGFkYXRh6gIHTG1zOjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_lms_v1_options, file_lms_v1_types]);
+  fileDesc("ChRsbXMvdjEvY291cnNlcy5wcm90bxIGbG1zLnYxIhoKGExpc3RDb3Vyc2VPcHRpb25zUmVxdWVzdCJAChlMaXN0Q291cnNlT3B0aW9uc1Jlc3BvbnNlEiMKBWl0ZW1zGAEgAygLMhQubG1zLnYxLkNvdXJzZU9wdGlvbiKWAQoSTGlzdENvdXJzZXNSZXF1ZXN0EhUKBHBhZ2UYASABKAVCB7pIBBoCKAASHAoIcGVyX3BhZ2UYAiABKAVCCrpIBxoFGMgBKAASFQoBcRgDIAEoCUIKukgH2AEBcgIYZBI0CgZzdGF0dXMYBCABKAlCJLpIIdgBAXIcUgVkcmFmdFIJcHVibGlzaGVkUghhcmNoaXZlZCJjChNMaXN0Q291cnNlc1Jlc3BvbnNlEh0KBWl0ZW1zGAEgAygLMg4ubG1zLnYxLkNvdXJzZRINCgV0b3RhbBgCIAEoBRIMCgRwYWdlGAMgASgFEhAKCHBlcl9wYWdlGAQgASgFIkEKE0NyZWF0ZUNvdXJzZVJlcXVlc3QSKgoFaW5wdXQYASABKAsyEy5sbXMudjEuQ291cnNlSW5wdXRCBrpIA8gBASI2ChRDcmVhdGVDb3Vyc2VSZXNwb25zZRIeCgZjb3Vyc2UYASABKAsyDi5sbXMudjEuQ291cnNlIigKEEdldENvdXJzZVJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBIjMKEUdldENvdXJzZVJlc3BvbnNlEh4KBmNvdXJzZRgBIAEoCzIOLmxtcy52MS5Db3Vyc2UiPwoXU2V0Q291cnNlTXNBZ2VudFJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEg4KBmxpc3RlZBgCIAEoCCIaChhTZXRDb3Vyc2VNc0FnZW50UmVzcG9uc2UiVwoTVXBkYXRlQ291cnNlUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESKgoFaW5wdXQYAiABKAsyEy5sbXMudjEuQ291cnNlSW5wdXRCBrpIA8gBASI2ChRVcGRhdGVDb3Vyc2VSZXNwb25zZRIeCgZjb3Vyc2UYASABKAsyDi5sbXMudjEuQ291cnNlIisKE0RlbGV0ZUNvdXJzZVJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBIhYKFERlbGV0ZUNvdXJzZVJlc3BvbnNlIkYKFVBhcnNlVmlkZW9MaW5rUmVxdWVzdBItCgVpbnB1dBgBIAEoCzIWLmxtcy52MS5WaWRlb0xpbmtJbnB1dEIGukgDyAEBIjkKFlBhcnNlVmlkZW9MaW5rUmVzcG9uc2USHwoEbGluaxgBIAEoCzIRLmxtcy52MS5WaWRlb0xpbmsiMwoUR2V0Q3VycmljdWx1bVJlcXVlc3QSGwoJY291cnNlX2lkGAEgASgJQgi6SAVyA7ABASI1ChVHZXRDdXJyaWN1bHVtUmVzcG9uc2USHAoFaXRlbXMYASADKAsyDS5sbXMudjEuVmlkZW8iXAoSQ3JlYXRlVmlkZW9SZXF1ZXN0EhsKCWNvdXJzZV9pZBgBIAEoCUIIukgFcgOwAQESKQoFaW5wdXQYAiABKAsyEi5sbXMudjEuVmlkZW9JbnB1dEIGukgDyAEBIjMKE0NyZWF0ZVZpZGVvUmVzcG9uc2USHAoFdmlkZW8YASABKAsyDS5sbXMudjEuVmlkZW8iVAoUUmVvcmRlclZpZGVvc1JlcXVlc3QSGwoJY291cnNlX2lkGAEgASgJQgi6SAVyA7ABARIfCgNpZHMYAiADKAlCErpID5IBDAgBENAPIgVyA7ABASIXChVSZW9yZGVyVmlkZW9zUmVzcG9uc2UiVQoSVXBkYXRlVmlkZW9SZXF1ZXN0EhQKAmlkGAEgASgJQgi6SAVyA7ABARIpCgVpbnB1dBgCIAEoCzISLmxtcy52MS5WaWRlb0lucHV0Qga6SAPIAQEiMwoTVXBkYXRlVmlkZW9SZXNwb25zZRIcCgV2aWRlbxgBIAEoCzINLmxtcy52MS5WaWRlbyJnChtVcGRhdGVWaWRlb1Jlc291cmNlc1JlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEjIKBWlucHV0GAIgASgLMhsubG1zLnYxLlZpZGVvUmVzb3VyY2VzSW5wdXRCBrpIA8gBASI8ChxVcGRhdGVWaWRlb1Jlc291cmNlc1Jlc3BvbnNlEhwKBXZpZGVvGAEgASgLMg0ubG1zLnYxLlZpZGVvIioKEkRlbGV0ZVZpZGVvUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQEiFQoTRGVsZXRlVmlkZW9SZXNwb25zZSJZChFDcmVhdGVUYXNrUmVxdWVzdBIaCgh2aWRlb19pZBgBIAEoCUIIukgFcgOwAQESKAoFaW5wdXQYAiABKAsyES5sbXMudjEuVGFza0lucHV0Qga6SAPIAQEiMAoSQ3JlYXRlVGFza1Jlc3BvbnNlEhoKBHRhc2sYASABKAsyDC5sbXMudjEuVGFzayJSChNSZW9yZGVyVGFza3NSZXF1ZXN0EhoKCHZpZGVvX2lkGAEgASgJQgi6SAVyA7ABARIfCgNpZHMYAiADKAlCErpID5IBDAgBENAPIgVyA7ABASIWChRSZW9yZGVyVGFza3NSZXNwb25zZSJTChFVcGRhdGVUYXNrUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESKAoFaW5wdXQYAiABKAsyES5sbXMudjEuVGFza0lucHV0Qga6SAPIAQEiMAoSVXBkYXRlVGFza1Jlc3BvbnNlEhoKBHRhc2sYASABKAsyDC5sbXMudjEuVGFzayIpChFEZWxldGVUYXNrUmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQEiFAoSRGVsZXRlVGFza1Jlc3BvbnNlMoUOCg1Db3Vyc2VTZXJ2aWNlEmMKEUxpc3RDb3Vyc2VPcHRpb25zEiAubG1zLnYxLkxpc3RDb3Vyc2VPcHRpb25zUmVxdWVzdBohLmxtcy52MS5MaXN0Q291cnNlT3B0aW9uc1Jlc3BvbnNlIgmQAgGquxgCIAESYAoLTGlzdENvdXJzZXMSGi5sbXMudjEuTGlzdENvdXJzZXNSZXF1ZXN0GhsubG1zLnYxLkxpc3RDb3Vyc2VzUmVzcG9uc2UiGJACAaq7GBEqDwoHY291cnNlcxIEdmlldxJiCgxDcmVhdGVDb3Vyc2USGy5sbXMudjEuQ3JlYXRlQ291cnNlUmVxdWVzdBocLmxtcy52MS5DcmVhdGVDb3Vyc2VSZXNwb25zZSIXqrsYEyoRCgdjb3Vyc2VzEgZjcmVhdGUSWgoJR2V0Q291cnNlEhgubG1zLnYxLkdldENvdXJzZVJlcXVlc3QaGS5sbXMudjEuR2V0Q291cnNlUmVzcG9uc2UiGJACAaq7GBEqDwoHY291cnNlcxIEdmlldxJsChBTZXRDb3Vyc2VNc0FnZW50Eh8ubG1zLnYxLlNldENvdXJzZU1zQWdlbnRSZXF1ZXN0GiAubG1zLnYxLlNldENvdXJzZU1zQWdlbnRSZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0EmAKDFVwZGF0ZUNvdXJzZRIbLmxtcy52MS5VcGRhdGVDb3Vyc2VSZXF1ZXN0GhwubG1zLnYxLlVwZGF0ZUNvdXJzZVJlc3BvbnNlIhWquxgRKg8KB2NvdXJzZXMSBGVkaXQSYgoMRGVsZXRlQ291cnNlEhsubG1zLnYxLkRlbGV0ZUNvdXJzZVJlcXVlc3QaHC5sbXMudjEuRGVsZXRlQ291cnNlUmVzcG9uc2UiF6q7GBMqEQoHY291cnNlcxIGZGVsZXRlElcKDlBhcnNlVmlkZW9MaW5rEh0ubG1zLnYxLlBhcnNlVmlkZW9MaW5rUmVxdWVzdBoeLmxtcy52MS5QYXJzZVZpZGVvTGlua1Jlc3BvbnNlIgaquxgCIAESZgoNR2V0Q3VycmljdWx1bRIcLmxtcy52MS5HZXRDdXJyaWN1bHVtUmVxdWVzdBodLmxtcy52MS5HZXRDdXJyaWN1bHVtUmVzcG9uc2UiGJACAaq7GBEqDwoHY291cnNlcxIEdmlldxJfCgtDcmVhdGVWaWRlbxIaLmxtcy52MS5DcmVhdGVWaWRlb1JlcXVlc3QaGy5sbXMudjEuQ3JlYXRlVmlkZW9SZXNwb25zZSIXqrsYEyoRCgdjb3Vyc2VzEgZjcmVhdGUSYwoNUmVvcmRlclZpZGVvcxIcLmxtcy52MS5SZW9yZGVyVmlkZW9zUmVxdWVzdBodLmxtcy52MS5SZW9yZGVyVmlkZW9zUmVzcG9uc2UiFaq7GBEqDwoHY291cnNlcxIEZWRpdBJdCgtVcGRhdGVWaWRlbxIaLmxtcy52MS5VcGRhdGVWaWRlb1JlcXVlc3QaGy5sbXMudjEuVXBkYXRlVmlkZW9SZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0EngKFFVwZGF0ZVZpZGVvUmVzb3VyY2VzEiMubG1zLnYxLlVwZGF0ZVZpZGVvUmVzb3VyY2VzUmVxdWVzdBokLmxtcy52MS5VcGRhdGVWaWRlb1Jlc291cmNlc1Jlc3BvbnNlIhWquxgRKg8KB2NvdXJzZXMSBGVkaXQSXwoLRGVsZXRlVmlkZW8SGi5sbXMudjEuRGVsZXRlVmlkZW9SZXF1ZXN0GhsubG1zLnYxLkRlbGV0ZVZpZGVvUmVzcG9uc2UiF6q7GBMqEQoHY291cnNlcxIGZGVsZXRlElwKCkNyZWF0ZVRhc2sSGS5sbXMudjEuQ3JlYXRlVGFza1JlcXVlc3QaGi5sbXMudjEuQ3JlYXRlVGFza1Jlc3BvbnNlIhequxgTKhEKB2NvdXJzZXMSBmNyZWF0ZRJgCgxSZW9yZGVyVGFza3MSGy5sbXMudjEuUmVvcmRlclRhc2tzUmVxdWVzdBocLmxtcy52MS5SZW9yZGVyVGFza3NSZXNwb25zZSIVqrsYESoPCgdjb3Vyc2VzEgRlZGl0EloKClVwZGF0ZVRhc2sSGS5sbXMudjEuVXBkYXRlVGFza1JlcXVlc3QaGi5sbXMudjEuVXBkYXRlVGFza1Jlc3BvbnNlIhWquxgRKg8KB2NvdXJzZXMSBGVkaXQSXAoKRGVsZXRlVGFzaxIZLmxtcy52MS5EZWxldGVUYXNrUmVxdWVzdBoaLmxtcy52MS5EZWxldGVUYXNrUmVzcG9uc2UiF6q7GBMqEQoHY291cnNlcxIGZGVsZXRlQnwKCmNvbS5sbXMudjFCDENvdXJzZXNQcm90b1ABWidnaXRodWIuY29tL2xtcy9iYWNrZW5kL2dlbi9sbXMvdjE7bG1zdjGiAgNMWFiqAgZMbXMuVjHKAgZMbXNcVjHiAhJMbXNcVjFcR1BCTWV0YWRhdGHqAgdMbXM6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_lms_v1_options, file_lms_v1_types]);
 
 /**
  * @generated from message lms.v1.ListCourseOptionsRequest
@@ -181,6 +181,41 @@ export const GetCourseResponseSchema: GenMessage<GetCourseResponse> = /*@__PURE_
   messageDesc(file_lms_v1_courses, 7);
 
 /**
+ * @generated from message lms.v1.SetCourseMsAgentRequest
+ */
+export type SetCourseMsAgentRequest = Message<"lms.v1.SetCourseMsAgentRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: bool listed = 2;
+   */
+  listed: boolean;
+};
+
+/**
+ * Describes the message lms.v1.SetCourseMsAgentRequest.
+ * Use `create(SetCourseMsAgentRequestSchema)` to create a new message.
+ */
+export const SetCourseMsAgentRequestSchema: GenMessage<SetCourseMsAgentRequest> = /*@__PURE__*/
+  messageDesc(file_lms_v1_courses, 8);
+
+/**
+ * @generated from message lms.v1.SetCourseMsAgentResponse
+ */
+export type SetCourseMsAgentResponse = Message<"lms.v1.SetCourseMsAgentResponse"> & {
+};
+
+/**
+ * Describes the message lms.v1.SetCourseMsAgentResponse.
+ * Use `create(SetCourseMsAgentResponseSchema)` to create a new message.
+ */
+export const SetCourseMsAgentResponseSchema: GenMessage<SetCourseMsAgentResponse> = /*@__PURE__*/
+  messageDesc(file_lms_v1_courses, 9);
+
+/**
  * @generated from message lms.v1.UpdateCourseRequest
  */
 export type UpdateCourseRequest = Message<"lms.v1.UpdateCourseRequest"> & {
@@ -200,7 +235,7 @@ export type UpdateCourseRequest = Message<"lms.v1.UpdateCourseRequest"> & {
  * Use `create(UpdateCourseRequestSchema)` to create a new message.
  */
 export const UpdateCourseRequestSchema: GenMessage<UpdateCourseRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 8);
+  messageDesc(file_lms_v1_courses, 10);
 
 /**
  * @generated from message lms.v1.UpdateCourseResponse
@@ -217,7 +252,7 @@ export type UpdateCourseResponse = Message<"lms.v1.UpdateCourseResponse"> & {
  * Use `create(UpdateCourseResponseSchema)` to create a new message.
  */
 export const UpdateCourseResponseSchema: GenMessage<UpdateCourseResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 9);
+  messageDesc(file_lms_v1_courses, 11);
 
 /**
  * @generated from message lms.v1.DeleteCourseRequest
@@ -234,7 +269,7 @@ export type DeleteCourseRequest = Message<"lms.v1.DeleteCourseRequest"> & {
  * Use `create(DeleteCourseRequestSchema)` to create a new message.
  */
 export const DeleteCourseRequestSchema: GenMessage<DeleteCourseRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 10);
+  messageDesc(file_lms_v1_courses, 12);
 
 /**
  * @generated from message lms.v1.DeleteCourseResponse
@@ -247,7 +282,7 @@ export type DeleteCourseResponse = Message<"lms.v1.DeleteCourseResponse"> & {
  * Use `create(DeleteCourseResponseSchema)` to create a new message.
  */
 export const DeleteCourseResponseSchema: GenMessage<DeleteCourseResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 11);
+  messageDesc(file_lms_v1_courses, 13);
 
 /**
  * @generated from message lms.v1.ParseVideoLinkRequest
@@ -264,7 +299,7 @@ export type ParseVideoLinkRequest = Message<"lms.v1.ParseVideoLinkRequest"> & {
  * Use `create(ParseVideoLinkRequestSchema)` to create a new message.
  */
 export const ParseVideoLinkRequestSchema: GenMessage<ParseVideoLinkRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 12);
+  messageDesc(file_lms_v1_courses, 14);
 
 /**
  * @generated from message lms.v1.ParseVideoLinkResponse
@@ -281,7 +316,7 @@ export type ParseVideoLinkResponse = Message<"lms.v1.ParseVideoLinkResponse"> & 
  * Use `create(ParseVideoLinkResponseSchema)` to create a new message.
  */
 export const ParseVideoLinkResponseSchema: GenMessage<ParseVideoLinkResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 13);
+  messageDesc(file_lms_v1_courses, 15);
 
 /**
  * @generated from message lms.v1.GetCurriculumRequest
@@ -298,7 +333,7 @@ export type GetCurriculumRequest = Message<"lms.v1.GetCurriculumRequest"> & {
  * Use `create(GetCurriculumRequestSchema)` to create a new message.
  */
 export const GetCurriculumRequestSchema: GenMessage<GetCurriculumRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 14);
+  messageDesc(file_lms_v1_courses, 16);
 
 /**
  * @generated from message lms.v1.GetCurriculumResponse
@@ -315,7 +350,7 @@ export type GetCurriculumResponse = Message<"lms.v1.GetCurriculumResponse"> & {
  * Use `create(GetCurriculumResponseSchema)` to create a new message.
  */
 export const GetCurriculumResponseSchema: GenMessage<GetCurriculumResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 15);
+  messageDesc(file_lms_v1_courses, 17);
 
 /**
  * @generated from message lms.v1.CreateVideoRequest
@@ -337,7 +372,7 @@ export type CreateVideoRequest = Message<"lms.v1.CreateVideoRequest"> & {
  * Use `create(CreateVideoRequestSchema)` to create a new message.
  */
 export const CreateVideoRequestSchema: GenMessage<CreateVideoRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 16);
+  messageDesc(file_lms_v1_courses, 18);
 
 /**
  * @generated from message lms.v1.CreateVideoResponse
@@ -354,7 +389,7 @@ export type CreateVideoResponse = Message<"lms.v1.CreateVideoResponse"> & {
  * Use `create(CreateVideoResponseSchema)` to create a new message.
  */
 export const CreateVideoResponseSchema: GenMessage<CreateVideoResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 17);
+  messageDesc(file_lms_v1_courses, 19);
 
 /**
  * @generated from message lms.v1.ReorderVideosRequest
@@ -376,7 +411,7 @@ export type ReorderVideosRequest = Message<"lms.v1.ReorderVideosRequest"> & {
  * Use `create(ReorderVideosRequestSchema)` to create a new message.
  */
 export const ReorderVideosRequestSchema: GenMessage<ReorderVideosRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 18);
+  messageDesc(file_lms_v1_courses, 20);
 
 /**
  * @generated from message lms.v1.ReorderVideosResponse
@@ -389,7 +424,7 @@ export type ReorderVideosResponse = Message<"lms.v1.ReorderVideosResponse"> & {
  * Use `create(ReorderVideosResponseSchema)` to create a new message.
  */
 export const ReorderVideosResponseSchema: GenMessage<ReorderVideosResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 19);
+  messageDesc(file_lms_v1_courses, 21);
 
 /**
  * @generated from message lms.v1.UpdateVideoRequest
@@ -411,7 +446,7 @@ export type UpdateVideoRequest = Message<"lms.v1.UpdateVideoRequest"> & {
  * Use `create(UpdateVideoRequestSchema)` to create a new message.
  */
 export const UpdateVideoRequestSchema: GenMessage<UpdateVideoRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 20);
+  messageDesc(file_lms_v1_courses, 22);
 
 /**
  * @generated from message lms.v1.UpdateVideoResponse
@@ -428,7 +463,7 @@ export type UpdateVideoResponse = Message<"lms.v1.UpdateVideoResponse"> & {
  * Use `create(UpdateVideoResponseSchema)` to create a new message.
  */
 export const UpdateVideoResponseSchema: GenMessage<UpdateVideoResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 21);
+  messageDesc(file_lms_v1_courses, 23);
 
 /**
  * @generated from message lms.v1.UpdateVideoResourcesRequest
@@ -450,7 +485,7 @@ export type UpdateVideoResourcesRequest = Message<"lms.v1.UpdateVideoResourcesRe
  * Use `create(UpdateVideoResourcesRequestSchema)` to create a new message.
  */
 export const UpdateVideoResourcesRequestSchema: GenMessage<UpdateVideoResourcesRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 22);
+  messageDesc(file_lms_v1_courses, 24);
 
 /**
  * @generated from message lms.v1.UpdateVideoResourcesResponse
@@ -467,7 +502,7 @@ export type UpdateVideoResourcesResponse = Message<"lms.v1.UpdateVideoResourcesR
  * Use `create(UpdateVideoResourcesResponseSchema)` to create a new message.
  */
 export const UpdateVideoResourcesResponseSchema: GenMessage<UpdateVideoResourcesResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 23);
+  messageDesc(file_lms_v1_courses, 25);
 
 /**
  * @generated from message lms.v1.DeleteVideoRequest
@@ -484,7 +519,7 @@ export type DeleteVideoRequest = Message<"lms.v1.DeleteVideoRequest"> & {
  * Use `create(DeleteVideoRequestSchema)` to create a new message.
  */
 export const DeleteVideoRequestSchema: GenMessage<DeleteVideoRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 24);
+  messageDesc(file_lms_v1_courses, 26);
 
 /**
  * @generated from message lms.v1.DeleteVideoResponse
@@ -497,7 +532,7 @@ export type DeleteVideoResponse = Message<"lms.v1.DeleteVideoResponse"> & {
  * Use `create(DeleteVideoResponseSchema)` to create a new message.
  */
 export const DeleteVideoResponseSchema: GenMessage<DeleteVideoResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 25);
+  messageDesc(file_lms_v1_courses, 27);
 
 /**
  * @generated from message lms.v1.CreateTaskRequest
@@ -519,7 +554,7 @@ export type CreateTaskRequest = Message<"lms.v1.CreateTaskRequest"> & {
  * Use `create(CreateTaskRequestSchema)` to create a new message.
  */
 export const CreateTaskRequestSchema: GenMessage<CreateTaskRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 26);
+  messageDesc(file_lms_v1_courses, 28);
 
 /**
  * @generated from message lms.v1.CreateTaskResponse
@@ -536,7 +571,7 @@ export type CreateTaskResponse = Message<"lms.v1.CreateTaskResponse"> & {
  * Use `create(CreateTaskResponseSchema)` to create a new message.
  */
 export const CreateTaskResponseSchema: GenMessage<CreateTaskResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 27);
+  messageDesc(file_lms_v1_courses, 29);
 
 /**
  * @generated from message lms.v1.ReorderTasksRequest
@@ -558,7 +593,7 @@ export type ReorderTasksRequest = Message<"lms.v1.ReorderTasksRequest"> & {
  * Use `create(ReorderTasksRequestSchema)` to create a new message.
  */
 export const ReorderTasksRequestSchema: GenMessage<ReorderTasksRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 28);
+  messageDesc(file_lms_v1_courses, 30);
 
 /**
  * @generated from message lms.v1.ReorderTasksResponse
@@ -571,7 +606,7 @@ export type ReorderTasksResponse = Message<"lms.v1.ReorderTasksResponse"> & {
  * Use `create(ReorderTasksResponseSchema)` to create a new message.
  */
 export const ReorderTasksResponseSchema: GenMessage<ReorderTasksResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 29);
+  messageDesc(file_lms_v1_courses, 31);
 
 /**
  * @generated from message lms.v1.UpdateTaskRequest
@@ -593,7 +628,7 @@ export type UpdateTaskRequest = Message<"lms.v1.UpdateTaskRequest"> & {
  * Use `create(UpdateTaskRequestSchema)` to create a new message.
  */
 export const UpdateTaskRequestSchema: GenMessage<UpdateTaskRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 30);
+  messageDesc(file_lms_v1_courses, 32);
 
 /**
  * @generated from message lms.v1.UpdateTaskResponse
@@ -610,7 +645,7 @@ export type UpdateTaskResponse = Message<"lms.v1.UpdateTaskResponse"> & {
  * Use `create(UpdateTaskResponseSchema)` to create a new message.
  */
 export const UpdateTaskResponseSchema: GenMessage<UpdateTaskResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 31);
+  messageDesc(file_lms_v1_courses, 33);
 
 /**
  * @generated from message lms.v1.DeleteTaskRequest
@@ -627,7 +662,7 @@ export type DeleteTaskRequest = Message<"lms.v1.DeleteTaskRequest"> & {
  * Use `create(DeleteTaskRequestSchema)` to create a new message.
  */
 export const DeleteTaskRequestSchema: GenMessage<DeleteTaskRequest> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 32);
+  messageDesc(file_lms_v1_courses, 34);
 
 /**
  * @generated from message lms.v1.DeleteTaskResponse
@@ -640,7 +675,7 @@ export type DeleteTaskResponse = Message<"lms.v1.DeleteTaskResponse"> & {
  * Use `create(DeleteTaskResponseSchema)` to create a new message.
  */
 export const DeleteTaskResponseSchema: GenMessage<DeleteTaskResponse> = /*@__PURE__*/
-  messageDesc(file_lms_v1_courses, 33);
+  messageDesc(file_lms_v1_courses, 35);
 
 /**
  * Courses and their curriculum: videos and the tasks under them.
@@ -687,6 +722,16 @@ export const CourseService: GenService<{
     methodKind: "unary";
     input: typeof GetCourseRequestSchema;
     output: typeof GetCourseResponseSchema;
+  },
+  /**
+   * Show or hide a course in the MS Agent CRM
+   *
+   * @generated from rpc lms.v1.CourseService.SetCourseMsAgent
+   */
+  setCourseMsAgent: {
+    methodKind: "unary";
+    input: typeof SetCourseMsAgentRequestSchema;
+    output: typeof SetCourseMsAgentResponseSchema;
   },
   /**
    * Update a course

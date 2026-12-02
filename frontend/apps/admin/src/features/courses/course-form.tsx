@@ -46,6 +46,7 @@ export function CourseForm({ value, onChange, compact, onThumbnailChange }: {
               <Field label="URL slug" hint="Used in the public course link"><Input value={value.slug} pattern="[a-z0-9-]*" onChange={(e) => set("slug", e.target.value.toLowerCase())} placeholder="auto from title" /></Field>
               <Field label="Category"><Input value={value.category} onChange={(e) => set("category", e.target.value)} placeholder="Backend, Design…" /></Field>
               <Field label="Price label" hint="Shown on the website only"><Input value={value.priceLabel} onChange={(e) => set("priceLabel", e.target.value)} placeholder="₹4,999 or Free" /></Field>
+              <Field label="Fee (₹)" hint="Course price for sales orders in MS Agent"><Input type="number" min={0} step="1" value={Number(value.feePaise ?? 0n) / 100 || ""} onChange={(e) => set("feePaise", BigInt(Math.round((Number(e.target.value) || 0) * 100)))} placeholder="0" /></Field>
             </div>
           </div>
           <Field label="Description" hint="Markdown supported"><Textarea rows={6} value={value.description} onChange={(e) => set("description", e.target.value)} /></Field>

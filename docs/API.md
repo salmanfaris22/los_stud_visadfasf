@@ -1,6 +1,6 @@
 # API reference
 
-The LMS API is gRPC only: **20 services, 197 RPCs**, served by one Go server on `:8080` that speaks gRPC, gRPC-Web and the Connect protocol (JSON or binary).
+The LMS API is gRPC only: **21 services, 204 RPCs**, served by one Go server on `:8080` that speaks gRPC, gRPC-Web and the Connect protocol (JSON or binary).
 The contract is `proto/lms/v1/*.proto` (generated from `backend/internal/dto` and `backend/tools/rpcgen/spec.txt` with `make gen`).
 
 | How to call | Detail |
@@ -137,6 +137,7 @@ Courses and their curriculum: videos and the tasks under them.
 | `ListCourses` | read | `courses:view` | List courses |
 | `CreateCourse` | write | `courses:create` | Create a course |
 | `GetCourse` | read | `courses:view` | Get a course |
+| `SetCourseMsAgent` | write | `courses:edit` | Show or hide a course in the MS Agent CRM |
 | `UpdateCourse` | write | `courses:edit` | Update a course |
 | `DeleteCourse` | write | `courses:delete` | Delete a course |
 | `ParseVideoLink` | write | staff | Validate a video link and preview the embed |
@@ -196,6 +197,19 @@ Live classes on Google Meet: schedule, attendance, recordings, calendar files.
 | `ListMyLive` | read | student | My upcoming or past live sessions |
 | `JoinLive` | write | student | Join (records attendance) and get the Meet link |
 | `GetMyLiveIcs` | read | student | Add a session to my calendar (.ics) |
+
+## MsAgentService
+
+Students pushed from the MS Agent CRM: approve, reject, lock.
+
+| RPC | Kind | Access | What it does |
+|---|---|---|---|
+| `ListMsAgentStudents` | read | `students:view` | List MS Agent students |
+| `GetMsAgentCounts` | read | `students:view` | Pending / approved / locked counts |
+| `GetMsAgentStudent` | read | `students:view` | One MS Agent student |
+| `ApproveMsAgentStudent` | write | `students:create` | Approve: create the student and enroll the courses |
+| `RejectMsAgentStudent` | write | `students:edit` | Reject a pending student |
+| `SetMsAgentLock` | write | `students:edit` | Lock or unlock an approved student by hand |
 
 ## NotificationService
 

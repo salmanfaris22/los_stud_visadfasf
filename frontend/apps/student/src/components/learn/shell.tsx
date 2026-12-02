@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { NotificationBell } from "@lms/shared";
 import {
-  Avatar, BrandMark, Button, Dialog, DialogContent, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  Avatar, BrandMark, LogoIcon, Button, Dialog, DialogContent, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger, Skeleton, cn,
 } from "@lms/ui";
 import { AuthService, useRpcMutation } from "@lms/api-client";
@@ -137,6 +137,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background px-3 sm:px-5">
         <Button variant="ghost" size="icon" className="hidden md:inline-flex" onClick={() => setMini(!mini)} aria-label="Collapse menu"><PanelLeft /></Button>
         <Link href="/learn" className="mr-2 flex items-center gap-2.5 font-display text-[17px] font-extrabold">
+          <LogoIcon />
           <BrandMark />
           <span className="hidden sm:inline">Ai school</span>
         </Link>

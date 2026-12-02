@@ -44,6 +44,7 @@ type Services struct {
 	Staff         *StaffService
 	Roles         *RoleService
 	Students      *StudentService
+	MsAgent       *MsAgentService
 	Courses       *CourseService
 	Versions      *CourseVersionService
 	Batches       *BatchService
@@ -82,6 +83,7 @@ func New(d *Deps) *Services {
 	s.Staff = &StaffService{base: b}
 	s.Roles = &RoleService{base: b}
 	s.Students = &StudentService{base: b}
+	s.MsAgent = &MsAgentService{base: b, students: s.Students}
 	s.Courses = &CourseService{base: b}
 	s.Versions = &CourseVersionService{base: b, courses: s.Courses}
 	s.Batches = &BatchService{base: b}

@@ -2,7 +2,7 @@
 import * as React from "react";
 import { motion } from "motion/react";
 import { BookOpenCheck, CalendarCheck2, ShieldCheck } from "lucide-react";
-import { BrandMark, TransitArt } from "@lms/ui";
+import { BrandMark, LogoIcon, TransitArt } from "@lms/ui";
 
 const points = [
   { icon: BookOpenCheck, text: "Courses, videos and tasks in one place" },
@@ -15,7 +15,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
       <div className="flex flex-col p-6 sm:p-10">
-        <div className="flex items-center gap-2.5 font-display text-lg font-extrabold"><BrandMark /> Ai school Admin</div>
+        <div className="flex items-center gap-2.5 font-display text-lg font-extrabold"><LogoIcon /><BrandMark /> Ai school Admin</div>
         <div className="flex flex-1 items-center justify-center py-10">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="w-full max-w-sm">
             {children}

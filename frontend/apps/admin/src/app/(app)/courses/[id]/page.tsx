@@ -2,7 +2,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, ExternalLink, ListVideo, Settings2, Trash2, Users, UsersRound } from "lucide-react";
+import { ArrowLeft, ExternalLink, Send, ListVideo, Settings2, Trash2, Users, UsersRound } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { CourseVersionService, useRpcQuery, BatchService, CourseService, StudentService, useRpcMutation } from "@lms/api-client";
 import { Avatar, Badge, Button, Card, CardContent, EmptyState, PageHeader, Skeleton, StatusBadge, TBody, TD, TH, THead, TR, Table, Tabs, TabsContent, TabsList, TabsTrigger, useConfirm } from "@lms/ui";
@@ -67,6 +67,7 @@ export default function CoursePage() {
     setDraft(next);
     saveThumbnail.mutate({ id, input: next });
   };
+  const msAgent = useRpcMutation(CourseService.method.setCourseMsAgent, feedback(qc, null, [CourseService]));
   const del = useRpcMutation(CourseService.method.deleteCourse, feedback(qc, "Course deleted", [CourseService], () => router.replace("/courses")));
 
   if (q.isLoading) return <Skeleton className="h-96" />;
@@ -82,6 +83,10 @@ export default function CoursePage() {
         actions={
           <>
             {c.status === "published" && c.isPublic && <Button variant="outline" asChild><a href={`${SITE}/courses/${c.slug}`} target="_blank" rel="noreferrer"><ExternalLink /> View on site</a></Button>}
+            <Can module="courses" action="edit">
+              <Button variant={c.msAgentListed ? "default" : "outline"} disabled={msAgent.isPending} onClick={() => msAgent.mutate({ id, listed: !c.msAgentListed })}
+                title="Listed courses (name + fee) show in the MS Agent CRM for sales orders"><Send /> {c.msAgentListed ? "In MS Agent" : "Show in MS Agent"}</Button>
+            </Can>
             <Can module="courses" action="delete"><Button variant="outline" className="text-destructive" onClick={async () => { if (await confirm({ title: `Delete “${c.title}”?`, description: "Videos, tasks, submissions, batches and enrollments of this course are deleted.", destructive: true, confirmText: "Delete course" })) del.mutate({ id }); }}><Trash2 /> Delete</Button></Can>
             <VersionActions courseId={id} />
           </>

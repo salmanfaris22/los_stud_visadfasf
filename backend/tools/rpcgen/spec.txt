@@ -31,6 +31,7 @@ ListCourseOptions staff get | - | items:CourseOption | Courses.Options(ctx, acto
 ListCourses perm:courses.view get | page q:str[max=100] status:str[in=draft/published/archived] | list:Course | Courses.List(ctx, actor(ctx), dto.CourseFilter{PageQuery: page(m), Q: m.GetQ(), Status: m.GetStatus()}) | List courses
 CreateCourse perm:courses.create | input:CourseInput | item:course:Course | Courses.Create(ctx, actor(ctx), courseInputFromPB(m.GetInput())) | Create a course
 GetCourse perm:courses.view get | id | item:course:Course | Courses.Get(ctx, actor(ctx), idOf(m)) | Get a course
+SetCourseMsAgent perm:courses.edit | id listed:bool | - | MsAgent.SetCourseListed(ctx, actor(ctx), idOf(m), m.GetListed()) | Show or hide a course in the MS Agent CRM
 UpdateCourse perm:courses.edit | id input:CourseInput | item:course:Course | Courses.Update(ctx, actor(ctx), idOf(m), courseInputFromPB(m.GetInput())) | Update a course
 DeleteCourse perm:courses.delete | id | - | Courses.Delete(ctx, actor(ctx), idOf(m)) | Delete a course
 ParseVideoLink staff | input:VideoLinkInput | item:link:VideoLink | Courses.ParseLink(videoLinkInputFromPB(m.GetInput())) | Validate a video link and preview the embed
@@ -91,6 +92,14 @@ DeleteStudent perm:students.delete | id | - | Students.Delete(ctx, actor(ctx), i
 EnrollStudent perm:students.edit | student_id:uuid input:EnrollInput | item:student:StudentDetail | Students.Enroll(ctx, actor(ctx), uuidFromPB(m.GetStudentId()), enrollInputFromPB(m.GetInput())) | Assign a course to a student
 UpdateEnrollment perm:students.edit | id input:EnrollmentUpdate | - | Students.UpdateEnrollment(ctx, actor(ctx), idOf(m), enrollmentUpdateFromPB(m.GetInput())) | Change batch or status of an enrollment
 DeleteEnrollment perm:students.edit | id | - | Students.DeleteEnrollment(ctx, actor(ctx), idOf(m)) | Remove a course from a student
+
+service MsAgentService ms_agent "Students pushed from the MS Agent CRM: approve, reject, lock."
+ListMsAgentStudents perm:students.view get | page q:str[max=100] status:str[in=pending/approved/rejected] | list:MsAgentStudent | MsAgent.List(ctx, dto.MsAgentFilter{PageQuery: page(m), Q: m.GetQ(), Status: m.GetStatus()}) | List MS Agent students
+GetMsAgentCounts perm:students.view get | - | item:counts:MsAgentCounts | MsAgent.Counts(ctx) | Pending / approved / locked counts
+GetMsAgentStudent perm:students.view get | id | item:student:MsAgentStudent | MsAgent.Get(ctx, idOf(m)) | One MS Agent student
+ApproveMsAgentStudent perm:students.create | id input:MsAgentApproveInput | item:student:MsAgentStudent | MsAgent.Approve(ctx, actor(ctx), idOf(m), msAgentApproveInputFromPB(m.GetInput())) | Approve: create the student and enroll the courses
+RejectMsAgentStudent perm:students.edit | id note:str[max=500] | item:student:MsAgentStudent | MsAgent.Reject(ctx, actor(ctx), idOf(m), m.GetNote()) | Reject a pending student
+SetMsAgentLock perm:students.edit | id locked:bool | item:student:MsAgentStudent | MsAgent.SetLock(ctx, actor(ctx), idOf(m), m.GetLocked()) | Lock or unlock an approved student by hand
 
 service StaffService staff "Staff users, roles and the permission matrix."
 GetPermissionCatalog staff get | - | item:catalog:PermissionCatalog | noErr(c.s.Roles.Catalog()) | Modules and actions for the permission matrix

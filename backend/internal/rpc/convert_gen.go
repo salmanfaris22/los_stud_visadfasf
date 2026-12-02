@@ -1941,6 +1941,7 @@ func courseToPB(v dto.Course) *lmsv1.Course {
 		m.CertificateTemplateId = &x
 	}
 	m.CertificateText = v.CertificateText
+	m.MsAgentListed = v.MsAgentListed
 	m.VideoCount = v.VideoCount
 	m.StudentCount = v.StudentCount
 	for _, x := range v.Mentors {
@@ -1979,6 +1980,7 @@ func courseFromPB(m *lmsv1.Course) dto.Course {
 	v.CertificateEnabled = m.GetCertificateEnabled()
 	v.CertificateTemplateID = optUUIDFromPB(m.CertificateTemplateId)
 	v.CertificateText = m.GetCertificateText()
+	v.MsAgentListed = m.GetMsAgentListed()
 	v.VideoCount = m.GetVideoCount()
 	v.StudentCount = m.GetStudentCount()
 	for _, x := range m.GetMentors() {
@@ -2099,6 +2101,23 @@ func courseStatFromPB(m *lmsv1.CourseStat) dto.CourseStat {
 	v.Students = m.GetStudents()
 	v.AvgProgress = int(m.GetAvgProgress())
 	v.Completed = m.GetCompleted()
+	return v
+}
+
+func courseTitleToPB(v dto.CourseTitle) *lmsv1.CourseTitle {
+	m := &lmsv1.CourseTitle{}
+	m.Id = uuidToPB(v.ID)
+	m.Title = v.Title
+	return m
+}
+
+func courseTitleFromPB(m *lmsv1.CourseTitle) dto.CourseTitle {
+	var v dto.CourseTitle
+	if m == nil {
+		return v
+	}
+	v.ID = uuidFromPB(m.GetId())
+	v.Title = m.GetTitle()
 	return v
 }
 
@@ -3787,6 +3806,144 @@ func monthInputFromPB(m *lmsv1.MonthInput) dto.MonthInput {
 		return v
 	}
 	v.Month = m.GetMonth()
+	return v
+}
+
+func msAgentApproveInputToPB(v dto.MsAgentApproveInput) *lmsv1.MsAgentApproveInput {
+	m := &lmsv1.MsAgentApproveInput{}
+	m.Name = v.Name
+	m.Email = v.Email
+	m.Phone = v.Phone
+	m.Password = v.Password
+	for _, x := range v.CourseIDs {
+		m.CourseIds = append(m.CourseIds, uuidToPB(x))
+	}
+	return m
+}
+
+func msAgentApproveInputFromPB(m *lmsv1.MsAgentApproveInput) dto.MsAgentApproveInput {
+	var v dto.MsAgentApproveInput
+	if m == nil {
+		return v
+	}
+	v.Name = m.GetName()
+	v.Email = m.GetEmail()
+	v.Phone = m.GetPhone()
+	v.Password = m.GetPassword()
+	for _, x := range m.GetCourseIds() {
+		v.CourseIDs = append(v.CourseIDs, uuidFromPB(x))
+	}
+	if v.CourseIDs == nil {
+		v.CourseIDs = []uuid.UUID{}
+	}
+	return v
+}
+
+func msAgentCountsToPB(v dto.MsAgentCounts) *lmsv1.MsAgentCounts {
+	m := &lmsv1.MsAgentCounts{}
+	m.Pending = v.Pending
+	m.Approved = v.Approved
+	m.Locked = v.Locked
+	return m
+}
+
+func msAgentCountsFromPB(m *lmsv1.MsAgentCounts) dto.MsAgentCounts {
+	var v dto.MsAgentCounts
+	if m == nil {
+		return v
+	}
+	v.Pending = m.GetPending()
+	v.Approved = m.GetApproved()
+	v.Locked = m.GetLocked()
+	return v
+}
+
+func msAgentStudentToPB(v dto.MsAgentStudent) *lmsv1.MsAgentStudent {
+	m := &lmsv1.MsAgentStudent{}
+	m.Id = uuidToPB(v.ID)
+	m.CrmLeadId = int32(v.CrmLeadID)
+	m.CrmOrderId = int32(v.CrmOrderID)
+	m.OrderCode = v.OrderCode
+	m.Name = v.Name
+	m.Email = v.Email
+	m.Phone = v.Phone
+	m.Age = v.Age
+	m.Gender = v.Gender
+	m.Country = v.Country
+	m.StaffName = v.StaffName
+	for _, x := range v.Courses {
+		m.Courses = append(m.Courses, courseTitleToPB(x))
+	}
+	m.TotalPaise = v.TotalPaise
+	m.PaidPaise = v.PaidPaise
+	m.PendingPaise = v.PendingPaise
+	m.DuePaise = v.DuePaise
+	m.DueOn = v.DueOn
+	m.Status = v.Status
+	if v.StudentID != nil {
+		x := v.StudentID.String()
+		m.StudentId = &x
+	}
+	m.StudentCode = v.StudentCode
+	m.TempPassword = v.TempPassword
+	m.Locked = v.Locked
+	if v.LockedAt != nil {
+		m.LockedAt = tsToPB(*v.LockedAt)
+	}
+	m.Note = v.Note
+	m.PushCount = v.PushCount
+	m.LastPushAt = tsToPB(v.LastPushAt)
+	if v.ReviewedAt != nil {
+		m.ReviewedAt = tsToPB(*v.ReviewedAt)
+	}
+	m.CreatedAt = tsToPB(v.CreatedAt)
+	return m
+}
+
+func msAgentStudentFromPB(m *lmsv1.MsAgentStudent) dto.MsAgentStudent {
+	var v dto.MsAgentStudent
+	if m == nil {
+		return v
+	}
+	v.ID = uuidFromPB(m.GetId())
+	v.CrmLeadID = int64(m.GetCrmLeadId())
+	v.CrmOrderID = int64(m.GetCrmOrderId())
+	v.OrderCode = m.GetOrderCode()
+	v.Name = m.GetName()
+	v.Email = m.GetEmail()
+	v.Phone = m.GetPhone()
+	v.Age = m.GetAge()
+	v.Gender = m.GetGender()
+	v.Country = m.GetCountry()
+	v.StaffName = m.GetStaffName()
+	for _, x := range m.GetCourses() {
+		v.Courses = append(v.Courses, courseTitleFromPB(x))
+	}
+	if v.Courses == nil {
+		v.Courses = []dto.CourseTitle{}
+	}
+	v.TotalPaise = m.GetTotalPaise()
+	v.PaidPaise = m.GetPaidPaise()
+	v.PendingPaise = m.GetPendingPaise()
+	v.DuePaise = m.GetDuePaise()
+	v.DueOn = m.GetDueOn()
+	v.Status = m.GetStatus()
+	v.StudentID = optUUIDFromPB(m.StudentId)
+	v.StudentCode = m.GetStudentCode()
+	v.TempPassword = m.GetTempPassword()
+	v.Locked = m.GetLocked()
+	if m.LockedAt != nil {
+		x := m.LockedAt.AsTime()
+		v.LockedAt = &x
+	}
+	v.Note = m.GetNote()
+	v.PushCount = m.GetPushCount()
+	v.LastPushAt = tsFromPB(m.GetLastPushAt())
+	if m.ReviewedAt != nil {
+		x := m.ReviewedAt.AsTime()
+		v.ReviewedAt = &x
+	}
+	v.CreatedAt = tsFromPB(m.GetCreatedAt())
 	return v
 }
 

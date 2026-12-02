@@ -5525,14 +5525,16 @@ type Course struct {
 	CertificateEnabled    bool    `protobuf:"varint,16,opt,name=certificate_enabled,json=certificateEnabled,proto3" json:"certificate_enabled,omitempty"`
 	CertificateTemplateId *string `protobuf:"bytes,17,opt,name=certificate_template_id,json=certificateTemplateId,proto3,oneof" json:"certificate_template_id,omitempty"`
 	// Course sentence printed on the certificate ({course_text})
-	CertificateText string                 `protobuf:"bytes,18,opt,name=certificate_text,json=certificateText,proto3" json:"certificate_text,omitempty"`
-	VideoCount      int32                  `protobuf:"varint,19,opt,name=video_count,json=videoCount,proto3" json:"video_count,omitempty"`
-	StudentCount    int32                  `protobuf:"varint,20,opt,name=student_count,json=studentCount,proto3" json:"student_count,omitempty"`
-	Mentors         []*Person              `protobuf:"bytes,21,rep,name=mentors,proto3" json:"mentors,omitempty"`
-	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,22,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	CertificateText string `protobuf:"bytes,18,opt,name=certificate_text,json=certificateText,proto3" json:"certificate_text,omitempty"`
+	// Sold in the MS Agent CRM (synced there with its fee)
+	MsAgentListed bool                   `protobuf:"varint,19,opt,name=ms_agent_listed,json=msAgentListed,proto3" json:"ms_agent_listed,omitempty"`
+	VideoCount    int32                  `protobuf:"varint,20,opt,name=video_count,json=videoCount,proto3" json:"video_count,omitempty"`
+	StudentCount  int32                  `protobuf:"varint,21,opt,name=student_count,json=studentCount,proto3" json:"student_count,omitempty"`
+	Mentors       []*Person              `protobuf:"bytes,22,rep,name=mentors,proto3" json:"mentors,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,24,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Course) Reset() {
@@ -5689,6 +5691,13 @@ func (x *Course) GetCertificateText() string {
 		return x.CertificateText
 	}
 	return ""
+}
+
+func (x *Course) GetMsAgentListed() bool {
+	if x != nil {
+		return x.MsAgentListed
+	}
+	return false
 }
 
 func (x *Course) GetVideoCount() int32 {
@@ -6064,6 +6073,58 @@ func (x *CourseStat) GetCompleted() int32 {
 	return 0
 }
 
+type CourseTitle struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CourseTitle) Reset() {
+	*x = CourseTitle{}
+	mi := &file_lms_v1_types_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CourseTitle) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CourseTitle) ProtoMessage() {}
+
+func (x *CourseTitle) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CourseTitle.ProtoReflect.Descriptor instead.
+func (*CourseTitle) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *CourseTitle) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CourseTitle) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
 // DBPool is the API's own connection pool.
 type DbPool struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -6081,7 +6142,7 @@ type DbPool struct {
 
 func (x *DbPool) Reset() {
 	*x = DbPool{}
-	mi := &file_lms_v1_types_proto_msgTypes[64]
+	mi := &file_lms_v1_types_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6093,7 +6154,7 @@ func (x *DbPool) String() string {
 func (*DbPool) ProtoMessage() {}
 
 func (x *DbPool) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[64]
+	mi := &file_lms_v1_types_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6106,7 +6167,7 @@ func (x *DbPool) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbPool.ProtoReflect.Descriptor instead.
 func (*DbPool) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{64}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *DbPool) GetMax() int32 {
@@ -6174,7 +6235,7 @@ type DbQuery struct {
 
 func (x *DbQuery) Reset() {
 	*x = DbQuery{}
-	mi := &file_lms_v1_types_proto_msgTypes[65]
+	mi := &file_lms_v1_types_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6186,7 +6247,7 @@ func (x *DbQuery) String() string {
 func (*DbQuery) ProtoMessage() {}
 
 func (x *DbQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[65]
+	mi := &file_lms_v1_types_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6199,7 +6260,7 @@ func (x *DbQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbQuery.ProtoReflect.Descriptor instead.
 func (*DbQuery) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{65}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *DbQuery) GetPid() int32 {
@@ -6267,7 +6328,7 @@ type DbTable struct {
 
 func (x *DbTable) Reset() {
 	*x = DbTable{}
-	mi := &file_lms_v1_types_proto_msgTypes[66]
+	mi := &file_lms_v1_types_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6279,7 +6340,7 @@ func (x *DbTable) String() string {
 func (*DbTable) ProtoMessage() {}
 
 func (x *DbTable) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[66]
+	mi := &file_lms_v1_types_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6292,7 +6353,7 @@ func (x *DbTable) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbTable.ProtoReflect.Descriptor instead.
 func (*DbTable) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{66}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DbTable) GetName() string {
@@ -6359,7 +6420,7 @@ type DbUser struct {
 
 func (x *DbUser) Reset() {
 	*x = DbUser{}
-	mi := &file_lms_v1_types_proto_msgTypes[67]
+	mi := &file_lms_v1_types_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6371,7 +6432,7 @@ func (x *DbUser) String() string {
 func (*DbUser) ProtoMessage() {}
 
 func (x *DbUser) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[67]
+	mi := &file_lms_v1_types_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6384,7 +6445,7 @@ func (x *DbUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbUser.ProtoReflect.Descriptor instead.
 func (*DbUser) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{67}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *DbUser) GetName() string {
@@ -6442,7 +6503,7 @@ type Dashboard struct {
 
 func (x *Dashboard) Reset() {
 	*x = Dashboard{}
-	mi := &file_lms_v1_types_proto_msgTypes[68]
+	mi := &file_lms_v1_types_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6454,7 +6515,7 @@ func (x *Dashboard) String() string {
 func (*Dashboard) ProtoMessage() {}
 
 func (x *Dashboard) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[68]
+	mi := &file_lms_v1_types_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6467,7 +6528,7 @@ func (x *Dashboard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dashboard.ProtoReflect.Descriptor instead.
 func (*Dashboard) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{68}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *Dashboard) GetStats() *DashboardStats {
@@ -6520,7 +6581,7 @@ type DashboardStats struct {
 
 func (x *DashboardStats) Reset() {
 	*x = DashboardStats{}
-	mi := &file_lms_v1_types_proto_msgTypes[69]
+	mi := &file_lms_v1_types_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6532,7 +6593,7 @@ func (x *DashboardStats) String() string {
 func (*DashboardStats) ProtoMessage() {}
 
 func (x *DashboardStats) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[69]
+	mi := &file_lms_v1_types_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6545,7 +6606,7 @@ func (x *DashboardStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardStats.ProtoReflect.Descriptor instead.
 func (*DashboardStats) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{69}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DashboardStats) GetCourses() int32 {
@@ -6603,7 +6664,7 @@ type DatabaseBrief struct {
 
 func (x *DatabaseBrief) Reset() {
 	*x = DatabaseBrief{}
-	mi := &file_lms_v1_types_proto_msgTypes[70]
+	mi := &file_lms_v1_types_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6615,7 +6676,7 @@ func (x *DatabaseBrief) String() string {
 func (*DatabaseBrief) ProtoMessage() {}
 
 func (x *DatabaseBrief) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[70]
+	mi := &file_lms_v1_types_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6628,7 +6689,7 @@ func (x *DatabaseBrief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DatabaseBrief.ProtoReflect.Descriptor instead.
 func (*DatabaseBrief) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{70}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DatabaseBrief) GetUp() bool {
@@ -6684,7 +6745,7 @@ type DatabaseStats struct {
 
 func (x *DatabaseStats) Reset() {
 	*x = DatabaseStats{}
-	mi := &file_lms_v1_types_proto_msgTypes[71]
+	mi := &file_lms_v1_types_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6696,7 +6757,7 @@ func (x *DatabaseStats) String() string {
 func (*DatabaseStats) ProtoMessage() {}
 
 func (x *DatabaseStats) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[71]
+	mi := &file_lms_v1_types_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6709,7 +6770,7 @@ func (x *DatabaseStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DatabaseStats.ProtoReflect.Descriptor instead.
 func (*DatabaseStats) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{71}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DatabaseStats) GetUp() bool {
@@ -6835,7 +6896,7 @@ type DayPoint struct {
 
 func (x *DayPoint) Reset() {
 	*x = DayPoint{}
-	mi := &file_lms_v1_types_proto_msgTypes[72]
+	mi := &file_lms_v1_types_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6847,7 +6908,7 @@ func (x *DayPoint) String() string {
 func (*DayPoint) ProtoMessage() {}
 
 func (x *DayPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[72]
+	mi := &file_lms_v1_types_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6860,7 +6921,7 @@ func (x *DayPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DayPoint.ProtoReflect.Descriptor instead.
 func (*DayPoint) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{72}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DayPoint) GetDay() string {
@@ -6904,7 +6965,7 @@ type DueRow struct {
 
 func (x *DueRow) Reset() {
 	*x = DueRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[73]
+	mi := &file_lms_v1_types_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6916,7 +6977,7 @@ func (x *DueRow) String() string {
 func (*DueRow) ProtoMessage() {}
 
 func (x *DueRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[73]
+	mi := &file_lms_v1_types_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6929,7 +6990,7 @@ func (x *DueRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DueRow.ProtoReflect.Descriptor instead.
 func (*DueRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{73}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *DueRow) GetAdmissionId() string {
@@ -7028,7 +7089,7 @@ type DuesReport struct {
 
 func (x *DuesReport) Reset() {
 	*x = DuesReport{}
-	mi := &file_lms_v1_types_proto_msgTypes[74]
+	mi := &file_lms_v1_types_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7040,7 +7101,7 @@ func (x *DuesReport) String() string {
 func (*DuesReport) ProtoMessage() {}
 
 func (x *DuesReport) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[74]
+	mi := &file_lms_v1_types_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7053,7 +7114,7 @@ func (x *DuesReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DuesReport.ProtoReflect.Descriptor instead.
 func (*DuesReport) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{74}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DuesReport) GetRows() []*DueRow {
@@ -7102,7 +7163,7 @@ type EndpointStat struct {
 
 func (x *EndpointStat) Reset() {
 	*x = EndpointStat{}
-	mi := &file_lms_v1_types_proto_msgTypes[75]
+	mi := &file_lms_v1_types_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7114,7 +7175,7 @@ func (x *EndpointStat) String() string {
 func (*EndpointStat) ProtoMessage() {}
 
 func (x *EndpointStat) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[75]
+	mi := &file_lms_v1_types_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7127,7 +7188,7 @@ func (x *EndpointStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EndpointStat.ProtoReflect.Descriptor instead.
 func (*EndpointStat) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{75}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *EndpointStat) GetProcedure() string {
@@ -7203,7 +7264,7 @@ type EnrollInput struct {
 
 func (x *EnrollInput) Reset() {
 	*x = EnrollInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[76]
+	mi := &file_lms_v1_types_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7215,7 +7276,7 @@ func (x *EnrollInput) String() string {
 func (*EnrollInput) ProtoMessage() {}
 
 func (x *EnrollInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[76]
+	mi := &file_lms_v1_types_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7228,7 +7289,7 @@ func (x *EnrollInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollInput.ProtoReflect.Descriptor instead.
 func (*EnrollInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{76}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *EnrollInput) GetCourseId() string {
@@ -7266,7 +7327,7 @@ type Enrollment struct {
 
 func (x *Enrollment) Reset() {
 	*x = Enrollment{}
-	mi := &file_lms_v1_types_proto_msgTypes[77]
+	mi := &file_lms_v1_types_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7278,7 +7339,7 @@ func (x *Enrollment) String() string {
 func (*Enrollment) ProtoMessage() {}
 
 func (x *Enrollment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[77]
+	mi := &file_lms_v1_types_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7291,7 +7352,7 @@ func (x *Enrollment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Enrollment.ProtoReflect.Descriptor instead.
 func (*Enrollment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{77}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *Enrollment) GetId() string {
@@ -7395,7 +7456,7 @@ type EnrollmentUpdate struct {
 
 func (x *EnrollmentUpdate) Reset() {
 	*x = EnrollmentUpdate{}
-	mi := &file_lms_v1_types_proto_msgTypes[78]
+	mi := &file_lms_v1_types_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7407,7 +7468,7 @@ func (x *EnrollmentUpdate) String() string {
 func (*EnrollmentUpdate) ProtoMessage() {}
 
 func (x *EnrollmentUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[78]
+	mi := &file_lms_v1_types_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7420,7 +7481,7 @@ func (x *EnrollmentUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollmentUpdate.ProtoReflect.Descriptor instead.
 func (*EnrollmentUpdate) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{78}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *EnrollmentUpdate) GetBatchId() string {
@@ -7449,7 +7510,7 @@ type FeeLineInput struct {
 
 func (x *FeeLineInput) Reset() {
 	*x = FeeLineInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[79]
+	mi := &file_lms_v1_types_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7461,7 +7522,7 @@ func (x *FeeLineInput) String() string {
 func (*FeeLineInput) ProtoMessage() {}
 
 func (x *FeeLineInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[79]
+	mi := &file_lms_v1_types_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7474,7 +7535,7 @@ func (x *FeeLineInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeeLineInput.ProtoReflect.Descriptor instead.
 func (*FeeLineInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{79}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *FeeLineInput) GetCourseId() string {
@@ -7514,7 +7575,7 @@ type FeeQuote struct {
 
 func (x *FeeQuote) Reset() {
 	*x = FeeQuote{}
-	mi := &file_lms_v1_types_proto_msgTypes[80]
+	mi := &file_lms_v1_types_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7526,7 +7587,7 @@ func (x *FeeQuote) String() string {
 func (*FeeQuote) ProtoMessage() {}
 
 func (x *FeeQuote) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[80]
+	mi := &file_lms_v1_types_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7539,7 +7600,7 @@ func (x *FeeQuote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeeQuote.ProtoReflect.Descriptor instead.
 func (*FeeQuote) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{80}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *FeeQuote) GetGrossPaise() int64 {
@@ -7602,7 +7663,7 @@ type FeeQuoteInput struct {
 
 func (x *FeeQuoteInput) Reset() {
 	*x = FeeQuoteInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[81]
+	mi := &file_lms_v1_types_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7614,7 +7675,7 @@ func (x *FeeQuoteInput) String() string {
 func (*FeeQuoteInput) ProtoMessage() {}
 
 func (x *FeeQuoteInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[81]
+	mi := &file_lms_v1_types_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7627,7 +7688,7 @@ func (x *FeeQuoteInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeeQuoteInput.ProtoReflect.Descriptor instead.
 func (*FeeQuoteInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{81}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *FeeQuoteInput) GetCourses() []*FeeLineInput {
@@ -7670,7 +7731,7 @@ type FollowUp struct {
 
 func (x *FollowUp) Reset() {
 	*x = FollowUp{}
-	mi := &file_lms_v1_types_proto_msgTypes[82]
+	mi := &file_lms_v1_types_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7682,7 +7743,7 @@ func (x *FollowUp) String() string {
 func (*FollowUp) ProtoMessage() {}
 
 func (x *FollowUp) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[82]
+	mi := &file_lms_v1_types_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7695,7 +7756,7 @@ func (x *FollowUp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FollowUp.ProtoReflect.Descriptor instead.
 func (*FollowUp) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{82}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *FollowUp) GetId() string {
@@ -7785,7 +7846,7 @@ type FollowUpInput struct {
 
 func (x *FollowUpInput) Reset() {
 	*x = FollowUpInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[83]
+	mi := &file_lms_v1_types_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7797,7 +7858,7 @@ func (x *FollowUpInput) String() string {
 func (*FollowUpInput) ProtoMessage() {}
 
 func (x *FollowUpInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[83]
+	mi := &file_lms_v1_types_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7810,7 +7871,7 @@ func (x *FollowUpInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FollowUpInput.ProtoReflect.Descriptor instead.
 func (*FollowUpInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{83}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *FollowUpInput) GetDueAt() *timestamppb.Timestamp {
@@ -7842,7 +7903,7 @@ type FunnelReport struct {
 
 func (x *FunnelReport) Reset() {
 	*x = FunnelReport{}
-	mi := &file_lms_v1_types_proto_msgTypes[84]
+	mi := &file_lms_v1_types_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7854,7 +7915,7 @@ func (x *FunnelReport) String() string {
 func (*FunnelReport) ProtoMessage() {}
 
 func (x *FunnelReport) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[84]
+	mi := &file_lms_v1_types_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7867,7 +7928,7 @@ func (x *FunnelReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FunnelReport.ProtoReflect.Descriptor instead.
 func (*FunnelReport) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{84}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *FunnelReport) GetFrom() string {
@@ -7932,7 +7993,7 @@ type FunnelStage struct {
 
 func (x *FunnelStage) Reset() {
 	*x = FunnelStage{}
-	mi := &file_lms_v1_types_proto_msgTypes[85]
+	mi := &file_lms_v1_types_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7944,7 +8005,7 @@ func (x *FunnelStage) String() string {
 func (*FunnelStage) ProtoMessage() {}
 
 func (x *FunnelStage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[85]
+	mi := &file_lms_v1_types_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7957,7 +8018,7 @@ func (x *FunnelStage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FunnelStage.ProtoReflect.Descriptor instead.
 func (*FunnelStage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{85}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *FunnelStage) GetId() string {
@@ -8010,7 +8071,7 @@ type GstMonth struct {
 
 func (x *GstMonth) Reset() {
 	*x = GstMonth{}
-	mi := &file_lms_v1_types_proto_msgTypes[86]
+	mi := &file_lms_v1_types_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8022,7 +8083,7 @@ func (x *GstMonth) String() string {
 func (*GstMonth) ProtoMessage() {}
 
 func (x *GstMonth) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[86]
+	mi := &file_lms_v1_types_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8035,7 +8096,7 @@ func (x *GstMonth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GstMonth.ProtoReflect.Descriptor instead.
 func (*GstMonth) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{86}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GstMonth) GetMonth() string {
@@ -8100,7 +8161,7 @@ type GstReport struct {
 
 func (x *GstReport) Reset() {
 	*x = GstReport{}
-	mi := &file_lms_v1_types_proto_msgTypes[87]
+	mi := &file_lms_v1_types_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8112,7 +8173,7 @@ func (x *GstReport) String() string {
 func (*GstReport) ProtoMessage() {}
 
 func (x *GstReport) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[87]
+	mi := &file_lms_v1_types_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8125,7 +8186,7 @@ func (x *GstReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GstReport.ProtoReflect.Descriptor instead.
 func (*GstReport) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{87}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GstReport) GetFrom() string {
@@ -8175,7 +8236,7 @@ type GoogleSettings struct {
 
 func (x *GoogleSettings) Reset() {
 	*x = GoogleSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[88]
+	mi := &file_lms_v1_types_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8187,7 +8248,7 @@ func (x *GoogleSettings) String() string {
 func (*GoogleSettings) ProtoMessage() {}
 
 func (x *GoogleSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[88]
+	mi := &file_lms_v1_types_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8200,7 +8261,7 @@ func (x *GoogleSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GoogleSettings.ProtoReflect.Descriptor instead.
 func (*GoogleSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{88}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *GoogleSettings) GetCalendarSync() bool {
@@ -8230,7 +8291,7 @@ type GoogleStatus struct {
 
 func (x *GoogleStatus) Reset() {
 	*x = GoogleStatus{}
-	mi := &file_lms_v1_types_proto_msgTypes[89]
+	mi := &file_lms_v1_types_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8242,7 +8303,7 @@ func (x *GoogleStatus) String() string {
 func (*GoogleStatus) ProtoMessage() {}
 
 func (x *GoogleStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[89]
+	mi := &file_lms_v1_types_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8255,7 +8316,7 @@ func (x *GoogleStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GoogleStatus.ProtoReflect.Descriptor instead.
 func (*GoogleStatus) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{89}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *GoogleStatus) GetConfigured() bool {
@@ -8296,7 +8357,7 @@ type Ids struct {
 
 func (x *Ids) Reset() {
 	*x = Ids{}
-	mi := &file_lms_v1_types_proto_msgTypes[90]
+	mi := &file_lms_v1_types_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8308,7 +8369,7 @@ func (x *Ids) String() string {
 func (*Ids) ProtoMessage() {}
 
 func (x *Ids) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[90]
+	mi := &file_lms_v1_types_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8321,7 +8382,7 @@ func (x *Ids) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ids.ProtoReflect.Descriptor instead.
 func (*Ids) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{90}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *Ids) GetIds() []string {
@@ -8344,7 +8405,7 @@ type ImportInput struct {
 
 func (x *ImportInput) Reset() {
 	*x = ImportInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[91]
+	mi := &file_lms_v1_types_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8356,7 +8417,7 @@ func (x *ImportInput) String() string {
 func (*ImportInput) ProtoMessage() {}
 
 func (x *ImportInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[91]
+	mi := &file_lms_v1_types_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8369,7 +8430,7 @@ func (x *ImportInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportInput.ProtoReflect.Descriptor instead.
 func (*ImportInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{91}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ImportInput) GetCsv() string {
@@ -8411,7 +8472,7 @@ type ImportResult struct {
 
 func (x *ImportResult) Reset() {
 	*x = ImportResult{}
-	mi := &file_lms_v1_types_proto_msgTypes[92]
+	mi := &file_lms_v1_types_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8423,7 +8484,7 @@ func (x *ImportResult) String() string {
 func (*ImportResult) ProtoMessage() {}
 
 func (x *ImportResult) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[92]
+	mi := &file_lms_v1_types_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8436,7 +8497,7 @@ func (x *ImportResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportResult.ProtoReflect.Descriptor instead.
 func (*ImportResult) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{92}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ImportResult) GetCreated() int32 {
@@ -8474,7 +8535,7 @@ type Installment struct {
 
 func (x *Installment) Reset() {
 	*x = Installment{}
-	mi := &file_lms_v1_types_proto_msgTypes[93]
+	mi := &file_lms_v1_types_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8486,7 +8547,7 @@ func (x *Installment) String() string {
 func (*Installment) ProtoMessage() {}
 
 func (x *Installment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[93]
+	mi := &file_lms_v1_types_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8499,7 +8560,7 @@ func (x *Installment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Installment.ProtoReflect.Descriptor instead.
 func (*Installment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{93}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *Installment) GetId() string {
@@ -8554,7 +8615,7 @@ type InstallmentInput struct {
 
 func (x *InstallmentInput) Reset() {
 	*x = InstallmentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[94]
+	mi := &file_lms_v1_types_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8566,7 +8627,7 @@ func (x *InstallmentInput) String() string {
 func (*InstallmentInput) ProtoMessage() {}
 
 func (x *InstallmentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[94]
+	mi := &file_lms_v1_types_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8579,7 +8640,7 @@ func (x *InstallmentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentInput.ProtoReflect.Descriptor instead.
 func (*InstallmentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{94}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *InstallmentInput) GetDueDate() string {
@@ -8608,7 +8669,7 @@ type InstallmentPlan struct {
 
 func (x *InstallmentPlan) Reset() {
 	*x = InstallmentPlan{}
-	mi := &file_lms_v1_types_proto_msgTypes[95]
+	mi := &file_lms_v1_types_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8620,7 +8681,7 @@ func (x *InstallmentPlan) String() string {
 func (*InstallmentPlan) ProtoMessage() {}
 
 func (x *InstallmentPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[95]
+	mi := &file_lms_v1_types_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8633,7 +8694,7 @@ func (x *InstallmentPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentPlan.ProtoReflect.Descriptor instead.
 func (*InstallmentPlan) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{95}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *InstallmentPlan) GetCount() int32 {
@@ -8667,7 +8728,7 @@ type InstallmentsInput struct {
 
 func (x *InstallmentsInput) Reset() {
 	*x = InstallmentsInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[96]
+	mi := &file_lms_v1_types_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8679,7 +8740,7 @@ func (x *InstallmentsInput) String() string {
 func (*InstallmentsInput) ProtoMessage() {}
 
 func (x *InstallmentsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[96]
+	mi := &file_lms_v1_types_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8692,7 +8753,7 @@ func (x *InstallmentsInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallmentsInput.ProtoReflect.Descriptor instead.
 func (*InstallmentsInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{96}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *InstallmentsInput) GetInstallments() []*InstallmentInput {
@@ -8718,7 +8779,7 @@ type JoinResult struct {
 
 func (x *JoinResult) Reset() {
 	*x = JoinResult{}
-	mi := &file_lms_v1_types_proto_msgTypes[97]
+	mi := &file_lms_v1_types_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8730,7 +8791,7 @@ func (x *JoinResult) String() string {
 func (*JoinResult) ProtoMessage() {}
 
 func (x *JoinResult) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[97]
+	mi := &file_lms_v1_types_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8743,7 +8804,7 @@ func (x *JoinResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinResult.ProtoReflect.Descriptor instead.
 func (*JoinResult) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{97}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *JoinResult) GetMeetUrl() string {
@@ -8791,7 +8852,7 @@ type Lead struct {
 
 func (x *Lead) Reset() {
 	*x = Lead{}
-	mi := &file_lms_v1_types_proto_msgTypes[98]
+	mi := &file_lms_v1_types_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8803,7 +8864,7 @@ func (x *Lead) String() string {
 func (*Lead) ProtoMessage() {}
 
 func (x *Lead) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[98]
+	mi := &file_lms_v1_types_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8816,7 +8877,7 @@ func (x *Lead) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lead.ProtoReflect.Descriptor instead.
 func (*Lead) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{98}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *Lead) GetId() string {
@@ -9037,7 +9098,7 @@ type LeadActivity struct {
 
 func (x *LeadActivity) Reset() {
 	*x = LeadActivity{}
-	mi := &file_lms_v1_types_proto_msgTypes[99]
+	mi := &file_lms_v1_types_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9049,7 +9110,7 @@ func (x *LeadActivity) String() string {
 func (*LeadActivity) ProtoMessage() {}
 
 func (x *LeadActivity) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[99]
+	mi := &file_lms_v1_types_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9062,7 +9123,7 @@ func (x *LeadActivity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadActivity.ProtoReflect.Descriptor instead.
 func (*LeadActivity) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{99}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *LeadActivity) GetId() string {
@@ -9134,7 +9195,7 @@ type LeadCreate struct {
 
 func (x *LeadCreate) Reset() {
 	*x = LeadCreate{}
-	mi := &file_lms_v1_types_proto_msgTypes[100]
+	mi := &file_lms_v1_types_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9146,7 +9207,7 @@ func (x *LeadCreate) String() string {
 func (*LeadCreate) ProtoMessage() {}
 
 func (x *LeadCreate) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[100]
+	mi := &file_lms_v1_types_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9159,7 +9220,7 @@ func (x *LeadCreate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadCreate.ProtoReflect.Descriptor instead.
 func (*LeadCreate) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{100}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *LeadCreate) GetName() string {
@@ -9236,7 +9297,7 @@ type LeadCreated struct {
 
 func (x *LeadCreated) Reset() {
 	*x = LeadCreated{}
-	mi := &file_lms_v1_types_proto_msgTypes[101]
+	mi := &file_lms_v1_types_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9248,7 +9309,7 @@ func (x *LeadCreated) String() string {
 func (*LeadCreated) ProtoMessage() {}
 
 func (x *LeadCreated) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[101]
+	mi := &file_lms_v1_types_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9261,7 +9322,7 @@ func (x *LeadCreated) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadCreated.ProtoReflect.Descriptor instead.
 func (*LeadCreated) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{101}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *LeadCreated) GetLead() *Lead {
@@ -9290,7 +9351,7 @@ type LeadDetail struct {
 
 func (x *LeadDetail) Reset() {
 	*x = LeadDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[102]
+	mi := &file_lms_v1_types_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9302,7 +9363,7 @@ func (x *LeadDetail) String() string {
 func (*LeadDetail) ProtoMessage() {}
 
 func (x *LeadDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[102]
+	mi := &file_lms_v1_types_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9315,7 +9376,7 @@ func (x *LeadDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadDetail.ProtoReflect.Descriptor instead.
 func (*LeadDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{102}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *LeadDetail) GetLead() *Lead {
@@ -9358,7 +9419,7 @@ type LeadImportInput struct {
 
 func (x *LeadImportInput) Reset() {
 	*x = LeadImportInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[103]
+	mi := &file_lms_v1_types_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9370,7 +9431,7 @@ func (x *LeadImportInput) String() string {
 func (*LeadImportInput) ProtoMessage() {}
 
 func (x *LeadImportInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[103]
+	mi := &file_lms_v1_types_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9383,7 +9444,7 @@ func (x *LeadImportInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadImportInput.ProtoReflect.Descriptor instead.
 func (*LeadImportInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{103}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *LeadImportInput) GetCsv() string {
@@ -9415,7 +9476,7 @@ type LeadInput struct {
 
 func (x *LeadInput) Reset() {
 	*x = LeadInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[104]
+	mi := &file_lms_v1_types_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9427,7 +9488,7 @@ func (x *LeadInput) String() string {
 func (*LeadInput) ProtoMessage() {}
 
 func (x *LeadInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[104]
+	mi := &file_lms_v1_types_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9440,7 +9501,7 @@ func (x *LeadInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadInput.ProtoReflect.Descriptor instead.
 func (*LeadInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{104}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *LeadInput) GetName() string {
@@ -9499,7 +9560,7 @@ type LeadList struct {
 
 func (x *LeadList) Reset() {
 	*x = LeadList{}
-	mi := &file_lms_v1_types_proto_msgTypes[105]
+	mi := &file_lms_v1_types_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9511,7 +9572,7 @@ func (x *LeadList) String() string {
 func (*LeadList) ProtoMessage() {}
 
 func (x *LeadList) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[105]
+	mi := &file_lms_v1_types_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9524,7 +9585,7 @@ func (x *LeadList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadList.ProtoReflect.Descriptor instead.
 func (*LeadList) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{105}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *LeadList) GetItems() []*Lead {
@@ -9573,7 +9634,7 @@ type LeadStageInput struct {
 
 func (x *LeadStageInput) Reset() {
 	*x = LeadStageInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[106]
+	mi := &file_lms_v1_types_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9585,7 +9646,7 @@ func (x *LeadStageInput) String() string {
 func (*LeadStageInput) ProtoMessage() {}
 
 func (x *LeadStageInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[106]
+	mi := &file_lms_v1_types_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9598,7 +9659,7 @@ func (x *LeadStageInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadStageInput.ProtoReflect.Descriptor instead.
 func (*LeadStageInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{106}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *LeadStageInput) GetStageId() string {
@@ -9637,7 +9698,7 @@ type LeadUpdate struct {
 
 func (x *LeadUpdate) Reset() {
 	*x = LeadUpdate{}
-	mi := &file_lms_v1_types_proto_msgTypes[107]
+	mi := &file_lms_v1_types_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9649,7 +9710,7 @@ func (x *LeadUpdate) String() string {
 func (*LeadUpdate) ProtoMessage() {}
 
 func (x *LeadUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[107]
+	mi := &file_lms_v1_types_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9662,7 +9723,7 @@ func (x *LeadUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeadUpdate.ProtoReflect.Descriptor instead.
 func (*LeadUpdate) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{107}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *LeadUpdate) GetName() string {
@@ -9723,7 +9784,7 @@ type LiveAttendanceInput struct {
 
 func (x *LiveAttendanceInput) Reset() {
 	*x = LiveAttendanceInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[108]
+	mi := &file_lms_v1_types_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9735,7 +9796,7 @@ func (x *LiveAttendanceInput) String() string {
 func (*LiveAttendanceInput) ProtoMessage() {}
 
 func (x *LiveAttendanceInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[108]
+	mi := &file_lms_v1_types_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9748,7 +9809,7 @@ func (x *LiveAttendanceInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveAttendanceInput.ProtoReflect.Descriptor instead.
 func (*LiveAttendanceInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{108}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *LiveAttendanceInput) GetRecords() []*LiveAttendanceMark {
@@ -9768,7 +9829,7 @@ type LiveAttendanceMark struct {
 
 func (x *LiveAttendanceMark) Reset() {
 	*x = LiveAttendanceMark{}
-	mi := &file_lms_v1_types_proto_msgTypes[109]
+	mi := &file_lms_v1_types_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9780,7 +9841,7 @@ func (x *LiveAttendanceMark) String() string {
 func (*LiveAttendanceMark) ProtoMessage() {}
 
 func (x *LiveAttendanceMark) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[109]
+	mi := &file_lms_v1_types_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9793,7 +9854,7 @@ func (x *LiveAttendanceMark) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveAttendanceMark.ProtoReflect.Descriptor instead.
 func (*LiveAttendanceMark) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{109}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *LiveAttendanceMark) GetStudentId() string {
@@ -9820,7 +9881,7 @@ type LiveDetail struct {
 
 func (x *LiveDetail) Reset() {
 	*x = LiveDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[110]
+	mi := &file_lms_v1_types_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9832,7 +9893,7 @@ func (x *LiveDetail) String() string {
 func (*LiveDetail) ProtoMessage() {}
 
 func (x *LiveDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[110]
+	mi := &file_lms_v1_types_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9845,7 +9906,7 @@ func (x *LiveDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveDetail.ProtoReflect.Descriptor instead.
 func (*LiveDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{110}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *LiveDetail) GetSession() *LiveSession {
@@ -9880,7 +9941,7 @@ type LiveInput struct {
 
 func (x *LiveInput) Reset() {
 	*x = LiveInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[111]
+	mi := &file_lms_v1_types_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9892,7 +9953,7 @@ func (x *LiveInput) String() string {
 func (*LiveInput) ProtoMessage() {}
 
 func (x *LiveInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[111]
+	mi := &file_lms_v1_types_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9905,7 +9966,7 @@ func (x *LiveInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveInput.ProtoReflect.Descriptor instead.
 func (*LiveInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{111}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *LiveInput) GetTitle() string {
@@ -9981,7 +10042,7 @@ type LiveRosterRow struct {
 
 func (x *LiveRosterRow) Reset() {
 	*x = LiveRosterRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[112]
+	mi := &file_lms_v1_types_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9993,7 +10054,7 @@ func (x *LiveRosterRow) String() string {
 func (*LiveRosterRow) ProtoMessage() {}
 
 func (x *LiveRosterRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[112]
+	mi := &file_lms_v1_types_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10006,7 +10067,7 @@ func (x *LiveRosterRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveRosterRow.ProtoReflect.Descriptor instead.
 func (*LiveRosterRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{112}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *LiveRosterRow) GetStudentId() string {
@@ -10097,7 +10158,7 @@ type LiveSession struct {
 
 func (x *LiveSession) Reset() {
 	*x = LiveSession{}
-	mi := &file_lms_v1_types_proto_msgTypes[113]
+	mi := &file_lms_v1_types_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10109,7 +10170,7 @@ func (x *LiveSession) String() string {
 func (*LiveSession) ProtoMessage() {}
 
 func (x *LiveSession) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[113]
+	mi := &file_lms_v1_types_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10122,7 +10183,7 @@ func (x *LiveSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveSession.ProtoReflect.Descriptor instead.
 func (*LiveSession) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{113}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *LiveSession) GetId() string {
@@ -10248,7 +10309,7 @@ type LiveTarget struct {
 
 func (x *LiveTarget) Reset() {
 	*x = LiveTarget{}
-	mi := &file_lms_v1_types_proto_msgTypes[114]
+	mi := &file_lms_v1_types_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10260,7 +10321,7 @@ func (x *LiveTarget) String() string {
 func (*LiveTarget) ProtoMessage() {}
 
 func (x *LiveTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[114]
+	mi := &file_lms_v1_types_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10273,7 +10334,7 @@ func (x *LiveTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveTarget.ProtoReflect.Descriptor instead.
 func (*LiveTarget) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{114}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *LiveTarget) GetType() string {
@@ -10307,7 +10368,7 @@ type LostReason struct {
 
 func (x *LostReason) Reset() {
 	*x = LostReason{}
-	mi := &file_lms_v1_types_proto_msgTypes[115]
+	mi := &file_lms_v1_types_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10319,7 +10380,7 @@ func (x *LostReason) String() string {
 func (*LostReason) ProtoMessage() {}
 
 func (x *LostReason) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[115]
+	mi := &file_lms_v1_types_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10332,7 +10393,7 @@ func (x *LostReason) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LostReason.ProtoReflect.Descriptor instead.
 func (*LostReason) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{115}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *LostReason) GetId() string {
@@ -10358,7 +10419,7 @@ type LostReasonInput struct {
 
 func (x *LostReasonInput) Reset() {
 	*x = LostReasonInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[116]
+	mi := &file_lms_v1_types_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10370,7 +10431,7 @@ func (x *LostReasonInput) String() string {
 func (*LostReasonInput) ProtoMessage() {}
 
 func (x *LostReasonInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[116]
+	mi := &file_lms_v1_types_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10383,7 +10444,7 @@ func (x *LostReasonInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LostReasonInput.ProtoReflect.Descriptor instead.
 func (*LostReasonInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{116}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *LostReasonInput) GetLabel() string {
@@ -10406,7 +10467,7 @@ type ManualCommissionInput struct {
 
 func (x *ManualCommissionInput) Reset() {
 	*x = ManualCommissionInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[117]
+	mi := &file_lms_v1_types_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10418,7 +10479,7 @@ func (x *ManualCommissionInput) String() string {
 func (*ManualCommissionInput) ProtoMessage() {}
 
 func (x *ManualCommissionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[117]
+	mi := &file_lms_v1_types_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10431,7 +10492,7 @@ func (x *ManualCommissionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManualCommissionInput.ProtoReflect.Descriptor instead.
 func (*ManualCommissionInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{117}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ManualCommissionInput) GetCounsellorId() string {
@@ -10481,7 +10542,7 @@ type ModerationComment struct {
 
 func (x *ModerationComment) Reset() {
 	*x = ModerationComment{}
-	mi := &file_lms_v1_types_proto_msgTypes[118]
+	mi := &file_lms_v1_types_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10493,7 +10554,7 @@ func (x *ModerationComment) String() string {
 func (*ModerationComment) ProtoMessage() {}
 
 func (x *ModerationComment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[118]
+	mi := &file_lms_v1_types_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10506,7 +10567,7 @@ func (x *ModerationComment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModerationComment.ProtoReflect.Descriptor instead.
 func (*ModerationComment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{118}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *ModerationComment) GetId() string {
@@ -10597,7 +10658,7 @@ type ModuleDef struct {
 
 func (x *ModuleDef) Reset() {
 	*x = ModuleDef{}
-	mi := &file_lms_v1_types_proto_msgTypes[119]
+	mi := &file_lms_v1_types_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10609,7 +10670,7 @@ func (x *ModuleDef) String() string {
 func (*ModuleDef) ProtoMessage() {}
 
 func (x *ModuleDef) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[119]
+	mi := &file_lms_v1_types_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10622,7 +10683,7 @@ func (x *ModuleDef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModuleDef.ProtoReflect.Descriptor instead.
 func (*ModuleDef) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{119}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *ModuleDef) GetKey() string {
@@ -10655,7 +10716,7 @@ type MonthInput struct {
 
 func (x *MonthInput) Reset() {
 	*x = MonthInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[120]
+	mi := &file_lms_v1_types_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10667,7 +10728,7 @@ func (x *MonthInput) String() string {
 func (*MonthInput) ProtoMessage() {}
 
 func (x *MonthInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[120]
+	mi := &file_lms_v1_types_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10680,7 +10741,7 @@ func (x *MonthInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonthInput.ProtoReflect.Descriptor instead.
 func (*MonthInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{120}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *MonthInput) GetMonth() string {
@@ -10688,6 +10749,410 @@ func (x *MonthInput) GetMonth() string {
 		return x.Month
 	}
 	return ""
+}
+
+// MsAgentApproveInput turns a pushed student into a real student. Name, email and courses can be corrected first.
+type MsAgentApproveInput struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Email string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
+	Phone string                 `protobuf:"bytes,3,opt,name=phone,proto3" json:"phone,omitempty"`
+	// Empty = the phone number digits
+	Password      string   `protobuf:"bytes,4,opt,name=password,proto3" json:"password,omitempty"`
+	CourseIds     []string `protobuf:"bytes,5,rep,name=course_ids,json=courseIds,proto3" json:"course_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MsAgentApproveInput) Reset() {
+	*x = MsAgentApproveInput{}
+	mi := &file_lms_v1_types_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MsAgentApproveInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MsAgentApproveInput) ProtoMessage() {}
+
+func (x *MsAgentApproveInput) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MsAgentApproveInput.ProtoReflect.Descriptor instead.
+func (*MsAgentApproveInput) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{122}
+}
+
+func (x *MsAgentApproveInput) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MsAgentApproveInput) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *MsAgentApproveInput) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *MsAgentApproveInput) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *MsAgentApproveInput) GetCourseIds() []string {
+	if x != nil {
+		return x.CourseIds
+	}
+	return nil
+}
+
+type MsAgentCounts struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Pending       int32                  `protobuf:"varint,1,opt,name=pending,proto3" json:"pending,omitempty"`
+	Approved      int32                  `protobuf:"varint,2,opt,name=approved,proto3" json:"approved,omitempty"`
+	Locked        int32                  `protobuf:"varint,3,opt,name=locked,proto3" json:"locked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MsAgentCounts) Reset() {
+	*x = MsAgentCounts{}
+	mi := &file_lms_v1_types_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MsAgentCounts) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MsAgentCounts) ProtoMessage() {}
+
+func (x *MsAgentCounts) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MsAgentCounts.ProtoReflect.Descriptor instead.
+func (*MsAgentCounts) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *MsAgentCounts) GetPending() int32 {
+	if x != nil {
+		return x.Pending
+	}
+	return 0
+}
+
+func (x *MsAgentCounts) GetApproved() int32 {
+	if x != nil {
+		return x.Approved
+	}
+	return 0
+}
+
+func (x *MsAgentCounts) GetLocked() int32 {
+	if x != nil {
+		return x.Locked
+	}
+	return 0
+}
+
+// MsAgentStudent is a paying student pushed from the MS Agent CRM, waiting for (or past) admin approval.
+type MsAgentStudent struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	CrmLeadId  int32                  `protobuf:"varint,2,opt,name=crm_lead_id,json=crmLeadId,proto3" json:"crm_lead_id,omitempty"`
+	CrmOrderId int32                  `protobuf:"varint,3,opt,name=crm_order_id,json=crmOrderId,proto3" json:"crm_order_id,omitempty"`
+	OrderCode  string                 `protobuf:"bytes,4,opt,name=order_code,json=orderCode,proto3" json:"order_code,omitempty"`
+	Name       string                 `protobuf:"bytes,5,opt,name=name,proto3" json:"name,omitempty"`
+	Email      string                 `protobuf:"bytes,6,opt,name=email,proto3" json:"email,omitempty"`
+	Phone      string                 `protobuf:"bytes,7,opt,name=phone,proto3" json:"phone,omitempty"`
+	Age        int32                  `protobuf:"varint,8,opt,name=age,proto3" json:"age,omitempty"`
+	Gender     string                 `protobuf:"bytes,9,opt,name=gender,proto3" json:"gender,omitempty"`
+	Country    string                 `protobuf:"bytes,10,opt,name=country,proto3" json:"country,omitempty"`
+	StaffName  string                 `protobuf:"bytes,11,opt,name=staff_name,json=staffName,proto3" json:"staff_name,omitempty"`
+	// Courses requested by the CRM (or assigned at approval)
+	Courses    []*CourseTitle `protobuf:"bytes,12,rep,name=courses,proto3" json:"courses,omitempty"`
+	TotalPaise int64          `protobuf:"varint,13,opt,name=total_paise,json=totalPaise,proto3" json:"total_paise,omitempty"`
+	// Verified in the CRM
+	PaidPaise int64 `protobuf:"varint,14,opt,name=paid_paise,json=paidPaise,proto3" json:"paid_paise,omitempty"`
+	// Recorded in the CRM, not yet verified
+	PendingPaise int64 `protobuf:"varint,15,opt,name=pending_paise,json=pendingPaise,proto3" json:"pending_paise,omitempty"`
+	DuePaise     int64 `protobuf:"varint,16,opt,name=due_paise,json=duePaise,proto3" json:"due_paise,omitempty"`
+	// Next payment date (YYYY-MM-DD); the account locks after this day while money is due
+	DueOn       string  `protobuf:"bytes,17,opt,name=due_on,json=dueOn,proto3" json:"due_on,omitempty"`
+	Status      string  `protobuf:"bytes,18,opt,name=status,proto3" json:"status,omitempty"`
+	StudentId   *string `protobuf:"bytes,19,opt,name=student_id,json=studentId,proto3,oneof" json:"student_id,omitempty"`
+	StudentCode string  `protobuf:"bytes,20,opt,name=student_code,json=studentCode,proto3" json:"student_code,omitempty"`
+	// First password given at approval (the phone number by default)
+	TempPassword  string                 `protobuf:"bytes,21,opt,name=temp_password,json=tempPassword,proto3" json:"temp_password,omitempty"`
+	Locked        bool                   `protobuf:"varint,22,opt,name=locked,proto3" json:"locked,omitempty"`
+	LockedAt      *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=locked_at,json=lockedAt,proto3" json:"locked_at,omitempty"`
+	Note          string                 `protobuf:"bytes,24,opt,name=note,proto3" json:"note,omitempty"`
+	PushCount     int32                  `protobuf:"varint,25,opt,name=push_count,json=pushCount,proto3" json:"push_count,omitempty"`
+	LastPushAt    *timestamppb.Timestamp `protobuf:"bytes,26,opt,name=last_push_at,json=lastPushAt,proto3" json:"last_push_at,omitempty"`
+	ReviewedAt    *timestamppb.Timestamp `protobuf:"bytes,27,opt,name=reviewed_at,json=reviewedAt,proto3" json:"reviewed_at,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,28,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MsAgentStudent) Reset() {
+	*x = MsAgentStudent{}
+	mi := &file_lms_v1_types_proto_msgTypes[124]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MsAgentStudent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MsAgentStudent) ProtoMessage() {}
+
+func (x *MsAgentStudent) ProtoReflect() protoreflect.Message {
+	mi := &file_lms_v1_types_proto_msgTypes[124]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MsAgentStudent.ProtoReflect.Descriptor instead.
+func (*MsAgentStudent) Descriptor() ([]byte, []int) {
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{124}
+}
+
+func (x *MsAgentStudent) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetCrmLeadId() int32 {
+	if x != nil {
+		return x.CrmLeadId
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetCrmOrderId() int32 {
+	if x != nil {
+		return x.CrmOrderId
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetOrderCode() string {
+	if x != nil {
+		return x.OrderCode
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetAge() int32 {
+	if x != nil {
+		return x.Age
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetGender() string {
+	if x != nil {
+		return x.Gender
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetStaffName() string {
+	if x != nil {
+		return x.StaffName
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetCourses() []*CourseTitle {
+	if x != nil {
+		return x.Courses
+	}
+	return nil
+}
+
+func (x *MsAgentStudent) GetTotalPaise() int64 {
+	if x != nil {
+		return x.TotalPaise
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetPaidPaise() int64 {
+	if x != nil {
+		return x.PaidPaise
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetPendingPaise() int64 {
+	if x != nil {
+		return x.PendingPaise
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetDuePaise() int64 {
+	if x != nil {
+		return x.DuePaise
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetDueOn() string {
+	if x != nil {
+		return x.DueOn
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetStudentId() string {
+	if x != nil && x.StudentId != nil {
+		return *x.StudentId
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetStudentCode() string {
+	if x != nil {
+		return x.StudentCode
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetTempPassword() string {
+	if x != nil {
+		return x.TempPassword
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetLocked() bool {
+	if x != nil {
+		return x.Locked
+	}
+	return false
+}
+
+func (x *MsAgentStudent) GetLockedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LockedAt
+	}
+	return nil
+}
+
+func (x *MsAgentStudent) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *MsAgentStudent) GetPushCount() int32 {
+	if x != nil {
+		return x.PushCount
+	}
+	return 0
+}
+
+func (x *MsAgentStudent) GetLastPushAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastPushAt
+	}
+	return nil
+}
+
+func (x *MsAgentStudent) GetReviewedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ReviewedAt
+	}
+	return nil
+}
+
+func (x *MsAgentStudent) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
 }
 
 type MyClassAttendance struct {
@@ -10704,7 +11169,7 @@ type MyClassAttendance struct {
 
 func (x *MyClassAttendance) Reset() {
 	*x = MyClassAttendance{}
-	mi := &file_lms_v1_types_proto_msgTypes[121]
+	mi := &file_lms_v1_types_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10716,7 +11181,7 @@ func (x *MyClassAttendance) String() string {
 func (*MyClassAttendance) ProtoMessage() {}
 
 func (x *MyClassAttendance) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[121]
+	mi := &file_lms_v1_types_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10729,7 +11194,7 @@ func (x *MyClassAttendance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyClassAttendance.ProtoReflect.Descriptor instead.
 func (*MyClassAttendance) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{121}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *MyClassAttendance) GetClassId() string {
@@ -10802,7 +11267,7 @@ type MyCourse struct {
 
 func (x *MyCourse) Reset() {
 	*x = MyCourse{}
-	mi := &file_lms_v1_types_proto_msgTypes[122]
+	mi := &file_lms_v1_types_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10814,7 +11279,7 @@ func (x *MyCourse) String() string {
 func (*MyCourse) ProtoMessage() {}
 
 func (x *MyCourse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[122]
+	mi := &file_lms_v1_types_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10827,7 +11292,7 @@ func (x *MyCourse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyCourse.ProtoReflect.Descriptor instead.
 func (*MyCourse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{122}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *MyCourse) GetEnrollmentId() string {
@@ -10969,7 +11434,7 @@ type MyCourseDetail struct {
 
 func (x *MyCourseDetail) Reset() {
 	*x = MyCourseDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[123]
+	mi := &file_lms_v1_types_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10981,7 +11446,7 @@ func (x *MyCourseDetail) String() string {
 func (*MyCourseDetail) ProtoMessage() {}
 
 func (x *MyCourseDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[123]
+	mi := &file_lms_v1_types_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10994,7 +11459,7 @@ func (x *MyCourseDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyCourseDetail.ProtoReflect.Descriptor instead.
 func (*MyCourseDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{123}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *MyCourseDetail) GetCourse() *MyCourse {
@@ -11044,7 +11509,7 @@ type MyEarnings struct {
 
 func (x *MyEarnings) Reset() {
 	*x = MyEarnings{}
-	mi := &file_lms_v1_types_proto_msgTypes[124]
+	mi := &file_lms_v1_types_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11056,7 +11521,7 @@ func (x *MyEarnings) String() string {
 func (*MyEarnings) ProtoMessage() {}
 
 func (x *MyEarnings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[124]
+	mi := &file_lms_v1_types_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11069,7 +11534,7 @@ func (x *MyEarnings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyEarnings.ProtoReflect.Descriptor instead.
 func (*MyEarnings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{124}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *MyEarnings) GetMonth() string {
@@ -11121,7 +11586,7 @@ type MyQuiz struct {
 
 func (x *MyQuiz) Reset() {
 	*x = MyQuiz{}
-	mi := &file_lms_v1_types_proto_msgTypes[125]
+	mi := &file_lms_v1_types_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11133,7 +11598,7 @@ func (x *MyQuiz) String() string {
 func (*MyQuiz) ProtoMessage() {}
 
 func (x *MyQuiz) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[125]
+	mi := &file_lms_v1_types_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11146,7 +11611,7 @@ func (x *MyQuiz) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyQuiz.ProtoReflect.Descriptor instead.
 func (*MyQuiz) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{125}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *MyQuiz) GetId() string {
@@ -11258,7 +11723,7 @@ type MySales struct {
 
 func (x *MySales) Reset() {
 	*x = MySales{}
-	mi := &file_lms_v1_types_proto_msgTypes[126]
+	mi := &file_lms_v1_types_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11270,7 +11735,7 @@ func (x *MySales) String() string {
 func (*MySales) ProtoMessage() {}
 
 func (x *MySales) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[126]
+	mi := &file_lms_v1_types_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11283,7 +11748,7 @@ func (x *MySales) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MySales.ProtoReflect.Descriptor instead.
 func (*MySales) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{126}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *MySales) GetSalesScope() string {
@@ -11372,7 +11837,7 @@ type MyTask struct {
 
 func (x *MyTask) Reset() {
 	*x = MyTask{}
-	mi := &file_lms_v1_types_proto_msgTypes[127]
+	mi := &file_lms_v1_types_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11384,7 +11849,7 @@ func (x *MyTask) String() string {
 func (*MyTask) ProtoMessage() {}
 
 func (x *MyTask) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[127]
+	mi := &file_lms_v1_types_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11397,7 +11862,7 @@ func (x *MyTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyTask.ProtoReflect.Descriptor instead.
 func (*MyTask) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{127}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *MyTask) GetId() string {
@@ -11516,7 +11981,7 @@ type NewStudentInput struct {
 
 func (x *NewStudentInput) Reset() {
 	*x = NewStudentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[128]
+	mi := &file_lms_v1_types_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11528,7 +11993,7 @@ func (x *NewStudentInput) String() string {
 func (*NewStudentInput) ProtoMessage() {}
 
 func (x *NewStudentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[128]
+	mi := &file_lms_v1_types_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11541,7 +12006,7 @@ func (x *NewStudentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewStudentInput.ProtoReflect.Descriptor instead.
 func (*NewStudentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{128}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *NewStudentInput) GetName() string {
@@ -11574,7 +12039,7 @@ type NoteInput struct {
 
 func (x *NoteInput) Reset() {
 	*x = NoteInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[129]
+	mi := &file_lms_v1_types_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11586,7 +12051,7 @@ func (x *NoteInput) String() string {
 func (*NoteInput) ProtoMessage() {}
 
 func (x *NoteInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[129]
+	mi := &file_lms_v1_types_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11599,7 +12064,7 @@ func (x *NoteInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteInput.ProtoReflect.Descriptor instead.
 func (*NoteInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{129}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *NoteInput) GetBody() string {
@@ -11624,7 +12089,7 @@ type Notification struct {
 
 func (x *Notification) Reset() {
 	*x = Notification{}
-	mi := &file_lms_v1_types_proto_msgTypes[130]
+	mi := &file_lms_v1_types_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11636,7 +12101,7 @@ func (x *Notification) String() string {
 func (*Notification) ProtoMessage() {}
 
 func (x *Notification) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[130]
+	mi := &file_lms_v1_types_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11649,7 +12114,7 @@ func (x *Notification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notification.ProtoReflect.Descriptor instead.
 func (*Notification) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{130}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *Notification) GetId() string {
@@ -11711,7 +12176,7 @@ type NotificationFeed struct {
 
 func (x *NotificationFeed) Reset() {
 	*x = NotificationFeed{}
-	mi := &file_lms_v1_types_proto_msgTypes[131]
+	mi := &file_lms_v1_types_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11723,7 +12188,7 @@ func (x *NotificationFeed) String() string {
 func (*NotificationFeed) ProtoMessage() {}
 
 func (x *NotificationFeed) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[131]
+	mi := &file_lms_v1_types_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11736,7 +12201,7 @@ func (x *NotificationFeed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotificationFeed.ProtoReflect.Descriptor instead.
 func (*NotificationFeed) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{131}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *NotificationFeed) GetItems() []*Notification {
@@ -11765,7 +12230,7 @@ type OnlineCount struct {
 
 func (x *OnlineCount) Reset() {
 	*x = OnlineCount{}
-	mi := &file_lms_v1_types_proto_msgTypes[132]
+	mi := &file_lms_v1_types_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11777,7 +12242,7 @@ func (x *OnlineCount) String() string {
 func (*OnlineCount) ProtoMessage() {}
 
 func (x *OnlineCount) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[132]
+	mi := &file_lms_v1_types_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11790,7 +12255,7 @@ func (x *OnlineCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnlineCount.ProtoReflect.Descriptor instead.
 func (*OnlineCount) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{132}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *OnlineCount) GetTotal() int32 {
@@ -11834,7 +12299,7 @@ type OnlineUser struct {
 
 func (x *OnlineUser) Reset() {
 	*x = OnlineUser{}
-	mi := &file_lms_v1_types_proto_msgTypes[133]
+	mi := &file_lms_v1_types_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11846,7 +12311,7 @@ func (x *OnlineUser) String() string {
 func (*OnlineUser) ProtoMessage() {}
 
 func (x *OnlineUser) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[133]
+	mi := &file_lms_v1_types_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11859,7 +12324,7 @@ func (x *OnlineUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnlineUser.ProtoReflect.Descriptor instead.
 func (*OnlineUser) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{133}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *OnlineUser) GetId() string {
@@ -11938,7 +12403,7 @@ type Overview struct {
 
 func (x *Overview) Reset() {
 	*x = Overview{}
-	mi := &file_lms_v1_types_proto_msgTypes[134]
+	mi := &file_lms_v1_types_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11950,7 +12415,7 @@ func (x *Overview) String() string {
 func (*Overview) ProtoMessage() {}
 
 func (x *Overview) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[134]
+	mi := &file_lms_v1_types_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11963,7 +12428,7 @@ func (x *Overview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Overview.ProtoReflect.Descriptor instead.
 func (*Overview) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{134}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *Overview) GetCounts() *Counts {
@@ -12014,7 +12479,7 @@ type PayInfo struct {
 
 func (x *PayInfo) Reset() {
 	*x = PayInfo{}
-	mi := &file_lms_v1_types_proto_msgTypes[135]
+	mi := &file_lms_v1_types_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12026,7 +12491,7 @@ func (x *PayInfo) String() string {
 func (*PayInfo) ProtoMessage() {}
 
 func (x *PayInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[135]
+	mi := &file_lms_v1_types_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12039,7 +12504,7 @@ func (x *PayInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayInfo.ProtoReflect.Descriptor instead.
 func (*PayInfo) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{135}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *PayInfo) GetUpiId() string {
@@ -12107,7 +12572,7 @@ type Payment struct {
 
 func (x *Payment) Reset() {
 	*x = Payment{}
-	mi := &file_lms_v1_types_proto_msgTypes[136]
+	mi := &file_lms_v1_types_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12119,7 +12584,7 @@ func (x *Payment) String() string {
 func (*Payment) ProtoMessage() {}
 
 func (x *Payment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[136]
+	mi := &file_lms_v1_types_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12132,7 +12597,7 @@ func (x *Payment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payment.ProtoReflect.Descriptor instead.
 func (*Payment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{136}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *Payment) GetId() string {
@@ -12308,7 +12773,7 @@ type PaymentInput struct {
 
 func (x *PaymentInput) Reset() {
 	*x = PaymentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[137]
+	mi := &file_lms_v1_types_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12320,7 +12785,7 @@ func (x *PaymentInput) String() string {
 func (*PaymentInput) ProtoMessage() {}
 
 func (x *PaymentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[137]
+	mi := &file_lms_v1_types_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12333,7 +12798,7 @@ func (x *PaymentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentInput.ProtoReflect.Descriptor instead.
 func (*PaymentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{137}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *PaymentInput) GetAmountPaise() int64 {
@@ -12398,7 +12863,7 @@ type PaymentSettings struct {
 
 func (x *PaymentSettings) Reset() {
 	*x = PaymentSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[138]
+	mi := &file_lms_v1_types_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12410,7 +12875,7 @@ func (x *PaymentSettings) String() string {
 func (*PaymentSettings) ProtoMessage() {}
 
 func (x *PaymentSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[138]
+	mi := &file_lms_v1_types_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12423,7 +12888,7 @@ func (x *PaymentSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentSettings.ProtoReflect.Descriptor instead.
 func (*PaymentSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{138}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *PaymentSettings) GetUpiId() string {
@@ -12479,7 +12944,7 @@ type Payout struct {
 
 func (x *Payout) Reset() {
 	*x = Payout{}
-	mi := &file_lms_v1_types_proto_msgTypes[139]
+	mi := &file_lms_v1_types_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12491,7 +12956,7 @@ func (x *Payout) String() string {
 func (*Payout) ProtoMessage() {}
 
 func (x *Payout) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[139]
+	mi := &file_lms_v1_types_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12504,7 +12969,7 @@ func (x *Payout) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payout.ProtoReflect.Descriptor instead.
 func (*Payout) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{139}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *Payout) GetId() string {
@@ -12591,7 +13056,7 @@ type PayoutInput struct {
 
 func (x *PayoutInput) Reset() {
 	*x = PayoutInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[140]
+	mi := &file_lms_v1_types_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12603,7 +13068,7 @@ func (x *PayoutInput) String() string {
 func (*PayoutInput) ProtoMessage() {}
 
 func (x *PayoutInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[140]
+	mi := &file_lms_v1_types_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12616,7 +13081,7 @@ func (x *PayoutInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayoutInput.ProtoReflect.Descriptor instead.
 func (*PayoutInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{140}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *PayoutInput) GetCounsellorId() string {
@@ -12665,7 +13130,7 @@ type PerformanceReport struct {
 
 func (x *PerformanceReport) Reset() {
 	*x = PerformanceReport{}
-	mi := &file_lms_v1_types_proto_msgTypes[141]
+	mi := &file_lms_v1_types_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12677,7 +13142,7 @@ func (x *PerformanceReport) String() string {
 func (*PerformanceReport) ProtoMessage() {}
 
 func (x *PerformanceReport) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[141]
+	mi := &file_lms_v1_types_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12690,7 +13155,7 @@ func (x *PerformanceReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformanceReport.ProtoReflect.Descriptor instead.
 func (*PerformanceReport) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{141}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *PerformanceReport) GetFrom() string {
@@ -12724,7 +13189,7 @@ type PermissionCatalog struct {
 
 func (x *PermissionCatalog) Reset() {
 	*x = PermissionCatalog{}
-	mi := &file_lms_v1_types_proto_msgTypes[142]
+	mi := &file_lms_v1_types_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12736,7 +13201,7 @@ func (x *PermissionCatalog) String() string {
 func (*PermissionCatalog) ProtoMessage() {}
 
 func (x *PermissionCatalog) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[142]
+	mi := &file_lms_v1_types_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12749,7 +13214,7 @@ func (x *PermissionCatalog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionCatalog.ProtoReflect.Descriptor instead.
 func (*PermissionCatalog) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{142}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *PermissionCatalog) GetModules() []*ModuleDef {
@@ -12776,7 +13241,7 @@ type PlayOption struct {
 
 func (x *PlayOption) Reset() {
 	*x = PlayOption{}
-	mi := &file_lms_v1_types_proto_msgTypes[143]
+	mi := &file_lms_v1_types_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12788,7 +13253,7 @@ func (x *PlayOption) String() string {
 func (*PlayOption) ProtoMessage() {}
 
 func (x *PlayOption) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[143]
+	mi := &file_lms_v1_types_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12801,7 +13266,7 @@ func (x *PlayOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayOption.ProtoReflect.Descriptor instead.
 func (*PlayOption) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{143}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *PlayOption) GetId() string {
@@ -12831,7 +13296,7 @@ type PlayQuestion struct {
 
 func (x *PlayQuestion) Reset() {
 	*x = PlayQuestion{}
-	mi := &file_lms_v1_types_proto_msgTypes[144]
+	mi := &file_lms_v1_types_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12843,7 +13308,7 @@ func (x *PlayQuestion) String() string {
 func (*PlayQuestion) ProtoMessage() {}
 
 func (x *PlayQuestion) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[144]
+	mi := &file_lms_v1_types_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12856,7 +13321,7 @@ func (x *PlayQuestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayQuestion.ProtoReflect.Descriptor instead.
 func (*PlayQuestion) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{144}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *PlayQuestion) GetId() string {
@@ -12912,7 +13377,7 @@ type PlaylistItem struct {
 
 func (x *PlaylistItem) Reset() {
 	*x = PlaylistItem{}
-	mi := &file_lms_v1_types_proto_msgTypes[145]
+	mi := &file_lms_v1_types_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12924,7 +13389,7 @@ func (x *PlaylistItem) String() string {
 func (*PlaylistItem) ProtoMessage() {}
 
 func (x *PlaylistItem) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[145]
+	mi := &file_lms_v1_types_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12937,7 +13402,7 @@ func (x *PlaylistItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaylistItem.ProtoReflect.Descriptor instead.
 func (*PlaylistItem) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{145}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *PlaylistItem) GetId() string {
@@ -13015,7 +13480,7 @@ type PresignInput struct {
 
 func (x *PresignInput) Reset() {
 	*x = PresignInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[146]
+	mi := &file_lms_v1_types_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13027,7 +13492,7 @@ func (x *PresignInput) String() string {
 func (*PresignInput) ProtoMessage() {}
 
 func (x *PresignInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[146]
+	mi := &file_lms_v1_types_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13040,7 +13505,7 @@ func (x *PresignInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresignInput.ProtoReflect.Descriptor instead.
 func (*PresignInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{146}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *PresignInput) GetPurpose() string {
@@ -13082,7 +13547,7 @@ type Presigned struct {
 
 func (x *Presigned) Reset() {
 	*x = Presigned{}
-	mi := &file_lms_v1_types_proto_msgTypes[147]
+	mi := &file_lms_v1_types_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13094,7 +13559,7 @@ func (x *Presigned) String() string {
 func (*Presigned) ProtoMessage() {}
 
 func (x *Presigned) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[147]
+	mi := &file_lms_v1_types_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13107,7 +13572,7 @@ func (x *Presigned) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Presigned.ProtoReflect.Descriptor instead.
 func (*Presigned) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{147}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *Presigned) GetUpload() *Upload {
@@ -13148,7 +13613,7 @@ type PublicBatch struct {
 
 func (x *PublicBatch) Reset() {
 	*x = PublicBatch{}
-	mi := &file_lms_v1_types_proto_msgTypes[148]
+	mi := &file_lms_v1_types_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13160,7 +13625,7 @@ func (x *PublicBatch) String() string {
 func (*PublicBatch) ProtoMessage() {}
 
 func (x *PublicBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[148]
+	mi := &file_lms_v1_types_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13173,7 +13638,7 @@ func (x *PublicBatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicBatch.ProtoReflect.Descriptor instead.
 func (*PublicBatch) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{148}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *PublicBatch) GetId() string {
@@ -13259,7 +13724,7 @@ type PublicCourse struct {
 
 func (x *PublicCourse) Reset() {
 	*x = PublicCourse{}
-	mi := &file_lms_v1_types_proto_msgTypes[149]
+	mi := &file_lms_v1_types_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13271,7 +13736,7 @@ func (x *PublicCourse) String() string {
 func (*PublicCourse) ProtoMessage() {}
 
 func (x *PublicCourse) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[149]
+	mi := &file_lms_v1_types_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13284,7 +13749,7 @@ func (x *PublicCourse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicCourse.ProtoReflect.Descriptor instead.
 func (*PublicCourse) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{149}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *PublicCourse) GetId() string {
@@ -13386,7 +13851,7 @@ type PublicCourseDetail struct {
 
 func (x *PublicCourseDetail) Reset() {
 	*x = PublicCourseDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[150]
+	mi := &file_lms_v1_types_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13398,7 +13863,7 @@ func (x *PublicCourseDetail) String() string {
 func (*PublicCourseDetail) ProtoMessage() {}
 
 func (x *PublicCourseDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[150]
+	mi := &file_lms_v1_types_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13411,7 +13876,7 @@ func (x *PublicCourseDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicCourseDetail.ProtoReflect.Descriptor instead.
 func (*PublicCourseDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{150}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *PublicCourseDetail) GetCourse() *PublicCourse {
@@ -13479,7 +13944,7 @@ type PublicLesson struct {
 
 func (x *PublicLesson) Reset() {
 	*x = PublicLesson{}
-	mi := &file_lms_v1_types_proto_msgTypes[151]
+	mi := &file_lms_v1_types_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13491,7 +13956,7 @@ func (x *PublicLesson) String() string {
 func (*PublicLesson) ProtoMessage() {}
 
 func (x *PublicLesson) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[151]
+	mi := &file_lms_v1_types_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13504,7 +13969,7 @@ func (x *PublicLesson) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicLesson.ProtoReflect.Descriptor instead.
 func (*PublicLesson) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{151}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *PublicLesson) GetId() string {
@@ -13572,7 +14037,7 @@ type PublicPost struct {
 
 func (x *PublicPost) Reset() {
 	*x = PublicPost{}
-	mi := &file_lms_v1_types_proto_msgTypes[152]
+	mi := &file_lms_v1_types_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13584,7 +14049,7 @@ func (x *PublicPost) String() string {
 func (*PublicPost) ProtoMessage() {}
 
 func (x *PublicPost) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[152]
+	mi := &file_lms_v1_types_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13597,7 +14062,7 @@ func (x *PublicPost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicPost.ProtoReflect.Descriptor instead.
 func (*PublicPost) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{152}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *PublicPost) GetId() string {
@@ -13672,7 +14137,7 @@ type QuestionReview struct {
 
 func (x *QuestionReview) Reset() {
 	*x = QuestionReview{}
-	mi := &file_lms_v1_types_proto_msgTypes[153]
+	mi := &file_lms_v1_types_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13684,7 +14149,7 @@ func (x *QuestionReview) String() string {
 func (*QuestionReview) ProtoMessage() {}
 
 func (x *QuestionReview) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[153]
+	mi := &file_lms_v1_types_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13697,7 +14162,7 @@ func (x *QuestionReview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestionReview.ProtoReflect.Descriptor instead.
 func (*QuestionReview) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{153}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *QuestionReview) GetQuestionId() string {
@@ -13775,7 +14240,7 @@ type Quiz struct {
 
 func (x *Quiz) Reset() {
 	*x = Quiz{}
-	mi := &file_lms_v1_types_proto_msgTypes[154]
+	mi := &file_lms_v1_types_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13787,7 +14252,7 @@ func (x *Quiz) String() string {
 func (*Quiz) ProtoMessage() {}
 
 func (x *Quiz) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[154]
+	mi := &file_lms_v1_types_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13800,7 +14265,7 @@ func (x *Quiz) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Quiz.ProtoReflect.Descriptor instead.
 func (*Quiz) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{154}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *Quiz) GetId() string {
@@ -13883,7 +14348,7 @@ type QuizAnswer struct {
 
 func (x *QuizAnswer) Reset() {
 	*x = QuizAnswer{}
-	mi := &file_lms_v1_types_proto_msgTypes[155]
+	mi := &file_lms_v1_types_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13895,7 +14360,7 @@ func (x *QuizAnswer) String() string {
 func (*QuizAnswer) ProtoMessage() {}
 
 func (x *QuizAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[155]
+	mi := &file_lms_v1_types_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13908,7 +14373,7 @@ func (x *QuizAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizAnswer.ProtoReflect.Descriptor instead.
 func (*QuizAnswer) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{155}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *QuizAnswer) GetQuestionId() string {
@@ -13943,7 +14408,7 @@ type QuizAttemptRow struct {
 
 func (x *QuizAttemptRow) Reset() {
 	*x = QuizAttemptRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[156]
+	mi := &file_lms_v1_types_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13955,7 +14420,7 @@ func (x *QuizAttemptRow) String() string {
 func (*QuizAttemptRow) ProtoMessage() {}
 
 func (x *QuizAttemptRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[156]
+	mi := &file_lms_v1_types_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13968,7 +14433,7 @@ func (x *QuizAttemptRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizAttemptRow.ProtoReflect.Descriptor instead.
 func (*QuizAttemptRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{156}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *QuizAttemptRow) GetId() string {
@@ -14055,7 +14520,7 @@ type QuizInput struct {
 
 func (x *QuizInput) Reset() {
 	*x = QuizInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[157]
+	mi := &file_lms_v1_types_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14067,7 +14532,7 @@ func (x *QuizInput) String() string {
 func (*QuizInput) ProtoMessage() {}
 
 func (x *QuizInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[157]
+	mi := &file_lms_v1_types_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14080,7 +14545,7 @@ func (x *QuizInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizInput.ProtoReflect.Descriptor instead.
 func (*QuizInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{157}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *QuizInput) GetTitle() string {
@@ -14136,7 +14601,7 @@ type QuizOption struct {
 
 func (x *QuizOption) Reset() {
 	*x = QuizOption{}
-	mi := &file_lms_v1_types_proto_msgTypes[158]
+	mi := &file_lms_v1_types_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14148,7 +14613,7 @@ func (x *QuizOption) String() string {
 func (*QuizOption) ProtoMessage() {}
 
 func (x *QuizOption) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[158]
+	mi := &file_lms_v1_types_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14161,7 +14626,7 @@ func (x *QuizOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizOption.ProtoReflect.Descriptor instead.
 func (*QuizOption) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{158}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *QuizOption) GetId() string {
@@ -14195,7 +14660,7 @@ type QuizOptionInput struct {
 
 func (x *QuizOptionInput) Reset() {
 	*x = QuizOptionInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[159]
+	mi := &file_lms_v1_types_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14207,7 +14672,7 @@ func (x *QuizOptionInput) String() string {
 func (*QuizOptionInput) ProtoMessage() {}
 
 func (x *QuizOptionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[159]
+	mi := &file_lms_v1_types_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14220,7 +14685,7 @@ func (x *QuizOptionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizOptionInput.ProtoReflect.Descriptor instead.
 func (*QuizOptionInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{159}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *QuizOptionInput) GetBody() string {
@@ -14253,7 +14718,7 @@ type QuizPlay struct {
 
 func (x *QuizPlay) Reset() {
 	*x = QuizPlay{}
-	mi := &file_lms_v1_types_proto_msgTypes[160]
+	mi := &file_lms_v1_types_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14265,7 +14730,7 @@ func (x *QuizPlay) String() string {
 func (*QuizPlay) ProtoMessage() {}
 
 func (x *QuizPlay) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[160]
+	mi := &file_lms_v1_types_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14278,7 +14743,7 @@ func (x *QuizPlay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizPlay.ProtoReflect.Descriptor instead.
 func (*QuizPlay) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{160}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *QuizPlay) GetAttemptId() string {
@@ -14353,7 +14818,7 @@ type QuizQuestion struct {
 
 func (x *QuizQuestion) Reset() {
 	*x = QuizQuestion{}
-	mi := &file_lms_v1_types_proto_msgTypes[161]
+	mi := &file_lms_v1_types_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14365,7 +14830,7 @@ func (x *QuizQuestion) String() string {
 func (*QuizQuestion) ProtoMessage() {}
 
 func (x *QuizQuestion) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[161]
+	mi := &file_lms_v1_types_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14378,7 +14843,7 @@ func (x *QuizQuestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizQuestion.ProtoReflect.Descriptor instead.
 func (*QuizQuestion) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{161}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *QuizQuestion) GetId() string {
@@ -14443,7 +14908,7 @@ type QuizQuestionInput struct {
 
 func (x *QuizQuestionInput) Reset() {
 	*x = QuizQuestionInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[162]
+	mi := &file_lms_v1_types_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14455,7 +14920,7 @@ func (x *QuizQuestionInput) String() string {
 func (*QuizQuestionInput) ProtoMessage() {}
 
 func (x *QuizQuestionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[162]
+	mi := &file_lms_v1_types_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14468,7 +14933,7 @@ func (x *QuizQuestionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizQuestionInput.ProtoReflect.Descriptor instead.
 func (*QuizQuestionInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{162}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *QuizQuestionInput) GetBody() string {
@@ -14521,7 +14986,7 @@ type QuizResult struct {
 
 func (x *QuizResult) Reset() {
 	*x = QuizResult{}
-	mi := &file_lms_v1_types_proto_msgTypes[163]
+	mi := &file_lms_v1_types_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14533,7 +14998,7 @@ func (x *QuizResult) String() string {
 func (*QuizResult) ProtoMessage() {}
 
 func (x *QuizResult) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[163]
+	mi := &file_lms_v1_types_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14546,7 +15011,7 @@ func (x *QuizResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizResult.ProtoReflect.Descriptor instead.
 func (*QuizResult) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{163}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *QuizResult) GetAttemptId() string {
@@ -14607,7 +15072,7 @@ type QuizSubmitInput struct {
 
 func (x *QuizSubmitInput) Reset() {
 	*x = QuizSubmitInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[164]
+	mi := &file_lms_v1_types_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14619,7 +15084,7 @@ func (x *QuizSubmitInput) String() string {
 func (*QuizSubmitInput) ProtoMessage() {}
 
 func (x *QuizSubmitInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[164]
+	mi := &file_lms_v1_types_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14632,7 +15097,7 @@ func (x *QuizSubmitInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizSubmitInput.ProtoReflect.Descriptor instead.
 func (*QuizSubmitInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{164}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *QuizSubmitInput) GetAnswers() []*QuizAnswer {
@@ -14651,7 +15116,7 @@ type ReasonInput struct {
 
 func (x *ReasonInput) Reset() {
 	*x = ReasonInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[165]
+	mi := &file_lms_v1_types_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14663,7 +15128,7 @@ func (x *ReasonInput) String() string {
 func (*ReasonInput) ProtoMessage() {}
 
 func (x *ReasonInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[165]
+	mi := &file_lms_v1_types_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14676,7 +15141,7 @@ func (x *ReasonInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReasonInput.ProtoReflect.Descriptor instead.
 func (*ReasonInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{165}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *ReasonInput) GetReason() string {
@@ -14696,7 +15161,7 @@ type ReasonRow struct {
 
 func (x *ReasonRow) Reset() {
 	*x = ReasonRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[166]
+	mi := &file_lms_v1_types_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14708,7 +15173,7 @@ func (x *ReasonRow) String() string {
 func (*ReasonRow) ProtoMessage() {}
 
 func (x *ReasonRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[166]
+	mi := &file_lms_v1_types_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14721,7 +15186,7 @@ func (x *ReasonRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReasonRow.ProtoReflect.Descriptor instead.
 func (*ReasonRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{166}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *ReasonRow) GetReason() string {
@@ -14748,7 +15213,7 @@ type RecordingInput struct {
 
 func (x *RecordingInput) Reset() {
 	*x = RecordingInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[167]
+	mi := &file_lms_v1_types_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14760,7 +15225,7 @@ func (x *RecordingInput) String() string {
 func (*RecordingInput) ProtoMessage() {}
 
 func (x *RecordingInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[167]
+	mi := &file_lms_v1_types_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14773,7 +15238,7 @@ func (x *RecordingInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordingInput.ProtoReflect.Descriptor instead.
 func (*RecordingInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{167}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *RecordingInput) GetRecordingUrl() string {
@@ -14799,7 +15264,7 @@ type Refund struct {
 
 func (x *Refund) Reset() {
 	*x = Refund{}
-	mi := &file_lms_v1_types_proto_msgTypes[168]
+	mi := &file_lms_v1_types_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14811,7 +15276,7 @@ func (x *Refund) String() string {
 func (*Refund) ProtoMessage() {}
 
 func (x *Refund) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[168]
+	mi := &file_lms_v1_types_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14824,7 +15289,7 @@ func (x *Refund) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Refund.ProtoReflect.Descriptor instead.
 func (*Refund) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{168}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *Refund) GetId() string {
@@ -14896,7 +15361,7 @@ type RefundInput struct {
 
 func (x *RefundInput) Reset() {
 	*x = RefundInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[169]
+	mi := &file_lms_v1_types_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14908,7 +15373,7 @@ func (x *RefundInput) String() string {
 func (*RefundInput) ProtoMessage() {}
 
 func (x *RefundInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[169]
+	mi := &file_lms_v1_types_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14921,7 +15386,7 @@ func (x *RefundInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundInput.ProtoReflect.Descriptor instead.
 func (*RefundInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{169}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *RefundInput) GetAmountPaise() int64 {
@@ -14975,7 +15440,7 @@ type ReminderSettings struct {
 
 func (x *ReminderSettings) Reset() {
 	*x = ReminderSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[170]
+	mi := &file_lms_v1_types_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14987,7 +15452,7 @@ func (x *ReminderSettings) String() string {
 func (*ReminderSettings) ProtoMessage() {}
 
 func (x *ReminderSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[170]
+	mi := &file_lms_v1_types_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15000,7 +15465,7 @@ func (x *ReminderSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReminderSettings.ProtoReflect.Descriptor instead.
 func (*ReminderSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{170}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ReminderSettings) GetFeeDaysBefore() int32 {
@@ -15055,7 +15520,7 @@ type ReportRange struct {
 
 func (x *ReportRange) Reset() {
 	*x = ReportRange{}
-	mi := &file_lms_v1_types_proto_msgTypes[171]
+	mi := &file_lms_v1_types_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15067,7 +15532,7 @@ func (x *ReportRange) String() string {
 func (*ReportRange) ProtoMessage() {}
 
 func (x *ReportRange) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[171]
+	mi := &file_lms_v1_types_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15080,7 +15545,7 @@ func (x *ReportRange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportRange.ProtoReflect.Descriptor instead.
 func (*ReportRange) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{171}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *ReportRange) GetFrom() string {
@@ -15114,7 +15579,7 @@ type RequestLog struct {
 
 func (x *RequestLog) Reset() {
 	*x = RequestLog{}
-	mi := &file_lms_v1_types_proto_msgTypes[172]
+	mi := &file_lms_v1_types_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15126,7 +15591,7 @@ func (x *RequestLog) String() string {
 func (*RequestLog) ProtoMessage() {}
 
 func (x *RequestLog) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[172]
+	mi := &file_lms_v1_types_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15139,7 +15604,7 @@ func (x *RequestLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestLog.ProtoReflect.Descriptor instead.
 func (*RequestLog) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{172}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *RequestLog) GetAt() *timestamppb.Timestamp {
@@ -15209,7 +15674,7 @@ type ReviewInput struct {
 
 func (x *ReviewInput) Reset() {
 	*x = ReviewInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[173]
+	mi := &file_lms_v1_types_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15221,7 +15686,7 @@ func (x *ReviewInput) String() string {
 func (*ReviewInput) ProtoMessage() {}
 
 func (x *ReviewInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[173]
+	mi := &file_lms_v1_types_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15234,7 +15699,7 @@ func (x *ReviewInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewInput.ProtoReflect.Descriptor instead.
 func (*ReviewInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{173}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *ReviewInput) GetStatus() string {
@@ -15277,7 +15742,7 @@ type Role struct {
 
 func (x *Role) Reset() {
 	*x = Role{}
-	mi := &file_lms_v1_types_proto_msgTypes[174]
+	mi := &file_lms_v1_types_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15289,7 +15754,7 @@ func (x *Role) String() string {
 func (*Role) ProtoMessage() {}
 
 func (x *Role) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[174]
+	mi := &file_lms_v1_types_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15302,7 +15767,7 @@ func (x *Role) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Role.ProtoReflect.Descriptor instead.
 func (*Role) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{174}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *Role) GetId() string {
@@ -15374,7 +15839,7 @@ type RoleInput struct {
 
 func (x *RoleInput) Reset() {
 	*x = RoleInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[175]
+	mi := &file_lms_v1_types_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15386,7 +15851,7 @@ func (x *RoleInput) String() string {
 func (*RoleInput) ProtoMessage() {}
 
 func (x *RoleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[175]
+	mi := &file_lms_v1_types_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15399,7 +15864,7 @@ func (x *RoleInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleInput.ProtoReflect.Descriptor instead.
 func (*RoleInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{175}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *RoleInput) GetName() string {
@@ -15447,7 +15912,7 @@ type RoleRef struct {
 
 func (x *RoleRef) Reset() {
 	*x = RoleRef{}
-	mi := &file_lms_v1_types_proto_msgTypes[176]
+	mi := &file_lms_v1_types_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15459,7 +15924,7 @@ func (x *RoleRef) String() string {
 func (*RoleRef) ProtoMessage() {}
 
 func (x *RoleRef) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[176]
+	mi := &file_lms_v1_types_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15472,7 +15937,7 @@ func (x *RoleRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleRef.ProtoReflect.Descriptor instead.
 func (*RoleRef) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{176}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *RoleRef) GetId() string {
@@ -15505,7 +15970,7 @@ type RosterRow struct {
 
 func (x *RosterRow) Reset() {
 	*x = RosterRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[177]
+	mi := &file_lms_v1_types_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15517,7 +15982,7 @@ func (x *RosterRow) String() string {
 func (*RosterRow) ProtoMessage() {}
 
 func (x *RosterRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[177]
+	mi := &file_lms_v1_types_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15530,7 +15995,7 @@ func (x *RosterRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RosterRow.ProtoReflect.Descriptor instead.
 func (*RosterRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{177}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *RosterRow) GetStudentId() string {
@@ -15599,7 +16064,7 @@ type SalesCounts struct {
 
 func (x *SalesCounts) Reset() {
 	*x = SalesCounts{}
-	mi := &file_lms_v1_types_proto_msgTypes[178]
+	mi := &file_lms_v1_types_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15611,7 +16076,7 @@ func (x *SalesCounts) String() string {
 func (*SalesCounts) ProtoMessage() {}
 
 func (x *SalesCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[178]
+	mi := &file_lms_v1_types_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15624,7 +16089,7 @@ func (x *SalesCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalesCounts.ProtoReflect.Descriptor instead.
 func (*SalesCounts) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{178}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SalesCounts) GetOpenLeads() int32 {
@@ -15695,7 +16160,7 @@ type SalesSettings struct {
 
 func (x *SalesSettings) Reset() {
 	*x = SalesSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[179]
+	mi := &file_lms_v1_types_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15707,7 +16172,7 @@ func (x *SalesSettings) String() string {
 func (*SalesSettings) ProtoMessage() {}
 
 func (x *SalesSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[179]
+	mi := &file_lms_v1_types_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15720,7 +16185,7 @@ func (x *SalesSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SalesSettings.ProtoReflect.Descriptor instead.
 func (*SalesSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{179}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SalesSettings) GetBusiness() *BusinessSettings {
@@ -15774,7 +16239,7 @@ type ServerOverview struct {
 
 func (x *ServerOverview) Reset() {
 	*x = ServerOverview{}
-	mi := &file_lms_v1_types_proto_msgTypes[180]
+	mi := &file_lms_v1_types_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15786,7 +16251,7 @@ func (x *ServerOverview) String() string {
 func (*ServerOverview) ProtoMessage() {}
 
 func (x *ServerOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[180]
+	mi := &file_lms_v1_types_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15799,7 +16264,7 @@ func (x *ServerOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerOverview.ProtoReflect.Descriptor instead.
 func (*ServerOverview) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{180}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *ServerOverview) GetPeriod() string {
@@ -15897,7 +16362,7 @@ type ServerPoint struct {
 
 func (x *ServerPoint) Reset() {
 	*x = ServerPoint{}
-	mi := &file_lms_v1_types_proto_msgTypes[181]
+	mi := &file_lms_v1_types_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15909,7 +16374,7 @@ func (x *ServerPoint) String() string {
 func (*ServerPoint) ProtoMessage() {}
 
 func (x *ServerPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[181]
+	mi := &file_lms_v1_types_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15922,7 +16387,7 @@ func (x *ServerPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerPoint.ProtoReflect.Descriptor instead.
 func (*ServerPoint) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{181}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *ServerPoint) GetAt() *timestamppb.Timestamp {
@@ -16049,7 +16514,7 @@ type Settings struct {
 
 func (x *Settings) Reset() {
 	*x = Settings{}
-	mi := &file_lms_v1_types_proto_msgTypes[182]
+	mi := &file_lms_v1_types_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16061,7 +16526,7 @@ func (x *Settings) String() string {
 func (*Settings) ProtoMessage() {}
 
 func (x *Settings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[182]
+	mi := &file_lms_v1_types_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16074,7 +16539,7 @@ func (x *Settings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Settings.ProtoReflect.Descriptor instead.
 func (*Settings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{182}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *Settings) GetBranding() *Branding {
@@ -16115,7 +16580,7 @@ type SettingsView struct {
 
 func (x *SettingsView) Reset() {
 	*x = SettingsView{}
-	mi := &file_lms_v1_types_proto_msgTypes[183]
+	mi := &file_lms_v1_types_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16127,7 +16592,7 @@ func (x *SettingsView) String() string {
 func (*SettingsView) ProtoMessage() {}
 
 func (x *SettingsView) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[183]
+	mi := &file_lms_v1_types_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16140,7 +16605,7 @@ func (x *SettingsView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SettingsView.ProtoReflect.Descriptor instead.
 func (*SettingsView) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{183}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *SettingsView) GetSettings() *Settings {
@@ -16167,7 +16632,7 @@ type SignupSettings struct {
 
 func (x *SignupSettings) Reset() {
 	*x = SignupSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[184]
+	mi := &file_lms_v1_types_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16179,7 +16644,7 @@ func (x *SignupSettings) String() string {
 func (*SignupSettings) ProtoMessage() {}
 
 func (x *SignupSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[184]
+	mi := &file_lms_v1_types_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16192,7 +16657,7 @@ func (x *SignupSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignupSettings.ProtoReflect.Descriptor instead.
 func (*SignupSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{184}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *SignupSettings) GetEnabled() bool {
@@ -16216,7 +16681,7 @@ type SiteInfo struct {
 
 func (x *SiteInfo) Reset() {
 	*x = SiteInfo{}
-	mi := &file_lms_v1_types_proto_msgTypes[185]
+	mi := &file_lms_v1_types_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16228,7 +16693,7 @@ func (x *SiteInfo) String() string {
 func (*SiteInfo) ProtoMessage() {}
 
 func (x *SiteInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[185]
+	mi := &file_lms_v1_types_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16241,7 +16706,7 @@ func (x *SiteInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SiteInfo.ProtoReflect.Descriptor instead.
 func (*SiteInfo) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{185}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *SiteInfo) GetBranding() *Branding {
@@ -16282,7 +16747,7 @@ type Slab struct {
 
 func (x *Slab) Reset() {
 	*x = Slab{}
-	mi := &file_lms_v1_types_proto_msgTypes[186]
+	mi := &file_lms_v1_types_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16294,7 +16759,7 @@ func (x *Slab) String() string {
 func (*Slab) ProtoMessage() {}
 
 func (x *Slab) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[186]
+	mi := &file_lms_v1_types_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16307,7 +16772,7 @@ func (x *Slab) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Slab.ProtoReflect.Descriptor instead.
 func (*Slab) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{186}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *Slab) GetMinAdmissions() int32 {
@@ -16337,7 +16802,7 @@ type SourceRow struct {
 
 func (x *SourceRow) Reset() {
 	*x = SourceRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[187]
+	mi := &file_lms_v1_types_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16349,7 +16814,7 @@ func (x *SourceRow) String() string {
 func (*SourceRow) ProtoMessage() {}
 
 func (x *SourceRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[187]
+	mi := &file_lms_v1_types_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16362,7 +16827,7 @@ func (x *SourceRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceRow.ProtoReflect.Descriptor instead.
 func (*SourceRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{187}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *SourceRow) GetSource() string {
@@ -16419,7 +16884,7 @@ type Staff struct {
 
 func (x *Staff) Reset() {
 	*x = Staff{}
-	mi := &file_lms_v1_types_proto_msgTypes[188]
+	mi := &file_lms_v1_types_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16431,7 +16896,7 @@ func (x *Staff) String() string {
 func (*Staff) ProtoMessage() {}
 
 func (x *Staff) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[188]
+	mi := &file_lms_v1_types_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16444,7 +16909,7 @@ func (x *Staff) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Staff.ProtoReflect.Descriptor instead.
 func (*Staff) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{188}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *Staff) GetId() string {
@@ -16540,7 +17005,7 @@ type StaffInput struct {
 
 func (x *StaffInput) Reset() {
 	*x = StaffInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[189]
+	mi := &file_lms_v1_types_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16552,7 +17017,7 @@ func (x *StaffInput) String() string {
 func (*StaffInput) ProtoMessage() {}
 
 func (x *StaffInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[189]
+	mi := &file_lms_v1_types_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16565,7 +17030,7 @@ func (x *StaffInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffInput.ProtoReflect.Descriptor instead.
 func (*StaffInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{189}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *StaffInput) GetName() string {
@@ -16632,7 +17097,7 @@ type Stage struct {
 
 func (x *Stage) Reset() {
 	*x = Stage{}
-	mi := &file_lms_v1_types_proto_msgTypes[190]
+	mi := &file_lms_v1_types_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16644,7 +17109,7 @@ func (x *Stage) String() string {
 func (*Stage) ProtoMessage() {}
 
 func (x *Stage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[190]
+	mi := &file_lms_v1_types_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16657,7 +17122,7 @@ func (x *Stage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Stage.ProtoReflect.Descriptor instead.
 func (*Stage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{190}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *Stage) GetId() string {
@@ -16722,7 +17187,7 @@ type StageInput struct {
 
 func (x *StageInput) Reset() {
 	*x = StageInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[191]
+	mi := &file_lms_v1_types_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16734,7 +17199,7 @@ func (x *StageInput) String() string {
 func (*StageInput) ProtoMessage() {}
 
 func (x *StageInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[191]
+	mi := &file_lms_v1_types_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16747,7 +17212,7 @@ func (x *StageInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageInput.ProtoReflect.Descriptor instead.
 func (*StageInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{191}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *StageInput) GetName() string {
@@ -16796,7 +17261,7 @@ type Student struct {
 
 func (x *Student) Reset() {
 	*x = Student{}
-	mi := &file_lms_v1_types_proto_msgTypes[192]
+	mi := &file_lms_v1_types_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16808,7 +17273,7 @@ func (x *Student) String() string {
 func (*Student) ProtoMessage() {}
 
 func (x *Student) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[192]
+	mi := &file_lms_v1_types_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16821,7 +17286,7 @@ func (x *Student) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Student.ProtoReflect.Descriptor instead.
 func (*Student) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{192}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *Student) GetId() string {
@@ -16905,7 +17370,7 @@ type StudentDetail struct {
 
 func (x *StudentDetail) Reset() {
 	*x = StudentDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[193]
+	mi := &file_lms_v1_types_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16917,7 +17382,7 @@ func (x *StudentDetail) String() string {
 func (*StudentDetail) ProtoMessage() {}
 
 func (x *StudentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[193]
+	mi := &file_lms_v1_types_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16930,7 +17395,7 @@ func (x *StudentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentDetail.ProtoReflect.Descriptor instead.
 func (*StudentDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{193}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *StudentDetail) GetStudent() *Student {
@@ -16965,7 +17430,7 @@ type StudentFeeAccount struct {
 
 func (x *StudentFeeAccount) Reset() {
 	*x = StudentFeeAccount{}
-	mi := &file_lms_v1_types_proto_msgTypes[194]
+	mi := &file_lms_v1_types_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16977,7 +17442,7 @@ func (x *StudentFeeAccount) String() string {
 func (*StudentFeeAccount) ProtoMessage() {}
 
 func (x *StudentFeeAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[194]
+	mi := &file_lms_v1_types_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16990,7 +17455,7 @@ func (x *StudentFeeAccount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentFeeAccount.ProtoReflect.Descriptor instead.
 func (*StudentFeeAccount) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{194}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *StudentFeeAccount) GetAdmission() *Admission {
@@ -17031,7 +17496,7 @@ type StudentFees struct {
 
 func (x *StudentFees) Reset() {
 	*x = StudentFees{}
-	mi := &file_lms_v1_types_proto_msgTypes[195]
+	mi := &file_lms_v1_types_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17043,7 +17508,7 @@ func (x *StudentFees) String() string {
 func (*StudentFees) ProtoMessage() {}
 
 func (x *StudentFees) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[195]
+	mi := &file_lms_v1_types_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17056,7 +17521,7 @@ func (x *StudentFees) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentFees.ProtoReflect.Descriptor instead.
 func (*StudentFees) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{195}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *StudentFees) GetAccounts() []*StudentFeeAccount {
@@ -17138,7 +17603,7 @@ type StudentInput struct {
 
 func (x *StudentInput) Reset() {
 	*x = StudentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[196]
+	mi := &file_lms_v1_types_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17150,7 +17615,7 @@ func (x *StudentInput) String() string {
 func (*StudentInput) ProtoMessage() {}
 
 func (x *StudentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[196]
+	mi := &file_lms_v1_types_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17163,7 +17628,7 @@ func (x *StudentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentInput.ProtoReflect.Descriptor instead.
 func (*StudentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{196}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *StudentInput) GetName() string {
@@ -17223,7 +17688,7 @@ type StudentPaymentInput struct {
 
 func (x *StudentPaymentInput) Reset() {
 	*x = StudentPaymentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[197]
+	mi := &file_lms_v1_types_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17235,7 +17700,7 @@ func (x *StudentPaymentInput) String() string {
 func (*StudentPaymentInput) ProtoMessage() {}
 
 func (x *StudentPaymentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[197]
+	mi := &file_lms_v1_types_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17248,7 +17713,7 @@ func (x *StudentPaymentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudentPaymentInput.ProtoReflect.Descriptor instead.
 func (*StudentPaymentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{197}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *StudentPaymentInput) GetAdmissionId() string {
@@ -17312,7 +17777,7 @@ type Submission struct {
 
 func (x *Submission) Reset() {
 	*x = Submission{}
-	mi := &file_lms_v1_types_proto_msgTypes[198]
+	mi := &file_lms_v1_types_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17324,7 +17789,7 @@ func (x *Submission) String() string {
 func (*Submission) ProtoMessage() {}
 
 func (x *Submission) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[198]
+	mi := &file_lms_v1_types_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17337,7 +17802,7 @@ func (x *Submission) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Submission.ProtoReflect.Descriptor instead.
 func (*Submission) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{198}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *Submission) GetId() string {
@@ -17423,7 +17888,7 @@ type SubmissionDetail struct {
 
 func (x *SubmissionDetail) Reset() {
 	*x = SubmissionDetail{}
-	mi := &file_lms_v1_types_proto_msgTypes[199]
+	mi := &file_lms_v1_types_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17435,7 +17900,7 @@ func (x *SubmissionDetail) String() string {
 func (*SubmissionDetail) ProtoMessage() {}
 
 func (x *SubmissionDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[199]
+	mi := &file_lms_v1_types_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17448,7 +17913,7 @@ func (x *SubmissionDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionDetail.ProtoReflect.Descriptor instead.
 func (*SubmissionDetail) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{199}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *SubmissionDetail) GetTask() *TaskBrief {
@@ -17495,7 +17960,7 @@ type SubmissionInput struct {
 
 func (x *SubmissionInput) Reset() {
 	*x = SubmissionInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[200]
+	mi := &file_lms_v1_types_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17507,7 +17972,7 @@ func (x *SubmissionInput) String() string {
 func (*SubmissionInput) ProtoMessage() {}
 
 func (x *SubmissionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[200]
+	mi := &file_lms_v1_types_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17520,7 +17985,7 @@ func (x *SubmissionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionInput.ProtoReflect.Descriptor instead.
 func (*SubmissionInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{200}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *SubmissionInput) GetItems() []*SubmissionItemInput {
@@ -17547,7 +18012,7 @@ type SubmissionItem struct {
 
 func (x *SubmissionItem) Reset() {
 	*x = SubmissionItem{}
-	mi := &file_lms_v1_types_proto_msgTypes[201]
+	mi := &file_lms_v1_types_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17559,7 +18024,7 @@ func (x *SubmissionItem) String() string {
 func (*SubmissionItem) ProtoMessage() {}
 
 func (x *SubmissionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[201]
+	mi := &file_lms_v1_types_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17572,7 +18037,7 @@ func (x *SubmissionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionItem.ProtoReflect.Descriptor instead.
 func (*SubmissionItem) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{201}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *SubmissionItem) GetId() string {
@@ -17653,7 +18118,7 @@ type SubmissionItemInput struct {
 
 func (x *SubmissionItemInput) Reset() {
 	*x = SubmissionItemInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[202]
+	mi := &file_lms_v1_types_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17665,7 +18130,7 @@ func (x *SubmissionItemInput) String() string {
 func (*SubmissionItemInput) ProtoMessage() {}
 
 func (x *SubmissionItemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[202]
+	mi := &file_lms_v1_types_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17678,7 +18143,7 @@ func (x *SubmissionItemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionItemInput.ProtoReflect.Descriptor instead.
 func (*SubmissionItemInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{202}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *SubmissionItemInput) GetKind() string {
@@ -17735,7 +18200,7 @@ type SubmissionRow struct {
 
 func (x *SubmissionRow) Reset() {
 	*x = SubmissionRow{}
-	mi := &file_lms_v1_types_proto_msgTypes[203]
+	mi := &file_lms_v1_types_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17747,7 +18212,7 @@ func (x *SubmissionRow) String() string {
 func (*SubmissionRow) ProtoMessage() {}
 
 func (x *SubmissionRow) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[203]
+	mi := &file_lms_v1_types_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17760,7 +18225,7 @@ func (x *SubmissionRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionRow.ProtoReflect.Descriptor instead.
 func (*SubmissionRow) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{203}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *SubmissionRow) GetId() string {
@@ -17896,7 +18361,7 @@ type SyncInput struct {
 
 func (x *SyncInput) Reset() {
 	*x = SyncInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[204]
+	mi := &file_lms_v1_types_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17908,7 +18373,7 @@ func (x *SyncInput) String() string {
 func (*SyncInput) ProtoMessage() {}
 
 func (x *SyncInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[204]
+	mi := &file_lms_v1_types_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17921,7 +18386,7 @@ func (x *SyncInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncInput.ProtoReflect.Descriptor instead.
 func (*SyncInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{204}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *SyncInput) GetCalendar() bool {
@@ -17957,7 +18422,7 @@ type SyncResult struct {
 
 func (x *SyncResult) Reset() {
 	*x = SyncResult{}
-	mi := &file_lms_v1_types_proto_msgTypes[205]
+	mi := &file_lms_v1_types_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17969,7 +18434,7 @@ func (x *SyncResult) String() string {
 func (*SyncResult) ProtoMessage() {}
 
 func (x *SyncResult) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[205]
+	mi := &file_lms_v1_types_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17982,7 +18447,7 @@ func (x *SyncResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncResult.ProtoReflect.Descriptor instead.
 func (*SyncResult) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{205}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *SyncResult) GetCalendar() *SyncStep {
@@ -18024,7 +18489,7 @@ type SyncStep struct {
 
 func (x *SyncStep) Reset() {
 	*x = SyncStep{}
-	mi := &file_lms_v1_types_proto_msgTypes[206]
+	mi := &file_lms_v1_types_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18036,7 +18501,7 @@ func (x *SyncStep) String() string {
 func (*SyncStep) ProtoMessage() {}
 
 func (x *SyncStep) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[206]
+	mi := &file_lms_v1_types_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18049,7 +18514,7 @@ func (x *SyncStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncStep.ProtoReflect.Descriptor instead.
 func (*SyncStep) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{206}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *SyncStep) GetRan() bool {
@@ -18100,7 +18565,7 @@ type SystemInfo struct {
 
 func (x *SystemInfo) Reset() {
 	*x = SystemInfo{}
-	mi := &file_lms_v1_types_proto_msgTypes[207]
+	mi := &file_lms_v1_types_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18112,7 +18577,7 @@ func (x *SystemInfo) String() string {
 func (*SystemInfo) ProtoMessage() {}
 
 func (x *SystemInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[207]
+	mi := &file_lms_v1_types_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18125,7 +18590,7 @@ func (x *SystemInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemInfo.ProtoReflect.Descriptor instead.
 func (*SystemInfo) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{207}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *SystemInfo) GetHost() string {
@@ -18273,7 +18738,7 @@ type TargetProgress struct {
 
 func (x *TargetProgress) Reset() {
 	*x = TargetProgress{}
-	mi := &file_lms_v1_types_proto_msgTypes[208]
+	mi := &file_lms_v1_types_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18285,7 +18750,7 @@ func (x *TargetProgress) String() string {
 func (*TargetProgress) ProtoMessage() {}
 
 func (x *TargetProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[208]
+	mi := &file_lms_v1_types_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18298,7 +18763,7 @@ func (x *TargetProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetProgress.ProtoReflect.Descriptor instead.
 func (*TargetProgress) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{208}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *TargetProgress) GetMonth() string {
@@ -18384,7 +18849,7 @@ type Task struct {
 
 func (x *Task) Reset() {
 	*x = Task{}
-	mi := &file_lms_v1_types_proto_msgTypes[209]
+	mi := &file_lms_v1_types_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18396,7 +18861,7 @@ func (x *Task) String() string {
 func (*Task) ProtoMessage() {}
 
 func (x *Task) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[209]
+	mi := &file_lms_v1_types_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18409,7 +18874,7 @@ func (x *Task) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Task.ProtoReflect.Descriptor instead.
 func (*Task) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{209}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *Task) GetId() string {
@@ -18515,7 +18980,7 @@ type TaskBrief struct {
 
 func (x *TaskBrief) Reset() {
 	*x = TaskBrief{}
-	mi := &file_lms_v1_types_proto_msgTypes[210]
+	mi := &file_lms_v1_types_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18527,7 +18992,7 @@ func (x *TaskBrief) String() string {
 func (*TaskBrief) ProtoMessage() {}
 
 func (x *TaskBrief) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[210]
+	mi := &file_lms_v1_types_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18540,7 +19005,7 @@ func (x *TaskBrief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskBrief.ProtoReflect.Descriptor instead.
 func (*TaskBrief) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{210}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *TaskBrief) GetId() string {
@@ -18637,7 +19102,7 @@ type TaskInput struct {
 
 func (x *TaskInput) Reset() {
 	*x = TaskInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[211]
+	mi := &file_lms_v1_types_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18649,7 +19114,7 @@ func (x *TaskInput) String() string {
 func (*TaskInput) ProtoMessage() {}
 
 func (x *TaskInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[211]
+	mi := &file_lms_v1_types_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18662,7 +19127,7 @@ func (x *TaskInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskInput.ProtoReflect.Descriptor instead.
 func (*TaskInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{211}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *TaskInput) GetTitle() string {
@@ -18745,7 +19210,7 @@ type TaskPage struct {
 
 func (x *TaskPage) Reset() {
 	*x = TaskPage{}
-	mi := &file_lms_v1_types_proto_msgTypes[212]
+	mi := &file_lms_v1_types_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18757,7 +19222,7 @@ func (x *TaskPage) String() string {
 func (*TaskPage) ProtoMessage() {}
 
 func (x *TaskPage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[212]
+	mi := &file_lms_v1_types_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18770,7 +19235,7 @@ func (x *TaskPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskPage.ProtoReflect.Descriptor instead.
 func (*TaskPage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{212}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *TaskPage) GetTask() *TaskBrief {
@@ -18841,7 +19306,7 @@ type TaskRules struct {
 
 func (x *TaskRules) Reset() {
 	*x = TaskRules{}
-	mi := &file_lms_v1_types_proto_msgTypes[213]
+	mi := &file_lms_v1_types_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18853,7 +19318,7 @@ func (x *TaskRules) String() string {
 func (*TaskRules) ProtoMessage() {}
 
 func (x *TaskRules) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[213]
+	mi := &file_lms_v1_types_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18866,7 +19331,7 @@ func (x *TaskRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskRules.ProtoReflect.Descriptor instead.
 func (*TaskRules) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{213}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *TaskRules) GetMaxFiles() int32 {
@@ -18909,7 +19374,7 @@ type Team struct {
 
 func (x *Team) Reset() {
 	*x = Team{}
-	mi := &file_lms_v1_types_proto_msgTypes[214]
+	mi := &file_lms_v1_types_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18921,7 +19386,7 @@ func (x *Team) String() string {
 func (*Team) ProtoMessage() {}
 
 func (x *Team) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[214]
+	mi := &file_lms_v1_types_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18934,7 +19399,7 @@ func (x *Team) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Team.ProtoReflect.Descriptor instead.
 func (*Team) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{214}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *Team) GetId() string {
@@ -18974,7 +19439,7 @@ type TeamInput struct {
 
 func (x *TeamInput) Reset() {
 	*x = TeamInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[215]
+	mi := &file_lms_v1_types_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18986,7 +19451,7 @@ func (x *TeamInput) String() string {
 func (*TeamInput) ProtoMessage() {}
 
 func (x *TeamInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[215]
+	mi := &file_lms_v1_types_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18999,7 +19464,7 @@ func (x *TeamInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamInput.ProtoReflect.Descriptor instead.
 func (*TeamInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{215}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *TeamInput) GetName() string {
@@ -19025,7 +19490,7 @@ type ThreadComment struct {
 
 func (x *ThreadComment) Reset() {
 	*x = ThreadComment{}
-	mi := &file_lms_v1_types_proto_msgTypes[216]
+	mi := &file_lms_v1_types_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19037,7 +19502,7 @@ func (x *ThreadComment) String() string {
 func (*ThreadComment) ProtoMessage() {}
 
 func (x *ThreadComment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[216]
+	mi := &file_lms_v1_types_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19050,7 +19515,7 @@ func (x *ThreadComment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThreadComment.ProtoReflect.Descriptor instead.
 func (*ThreadComment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{216}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *ThreadComment) GetId() string {
@@ -19124,7 +19589,7 @@ type TrafficStat struct {
 
 func (x *TrafficStat) Reset() {
 	*x = TrafficStat{}
-	mi := &file_lms_v1_types_proto_msgTypes[217]
+	mi := &file_lms_v1_types_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19136,7 +19601,7 @@ func (x *TrafficStat) String() string {
 func (*TrafficStat) ProtoMessage() {}
 
 func (x *TrafficStat) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[217]
+	mi := &file_lms_v1_types_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19149,7 +19614,7 @@ func (x *TrafficStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrafficStat.ProtoReflect.Descriptor instead.
 func (*TrafficStat) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{217}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *TrafficStat) GetRequests() int32 {
@@ -19208,7 +19673,7 @@ type Upload struct {
 
 func (x *Upload) Reset() {
 	*x = Upload{}
-	mi := &file_lms_v1_types_proto_msgTypes[218]
+	mi := &file_lms_v1_types_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19220,7 +19685,7 @@ func (x *Upload) String() string {
 func (*Upload) ProtoMessage() {}
 
 func (x *Upload) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[218]
+	mi := &file_lms_v1_types_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19233,7 +19698,7 @@ func (x *Upload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Upload.ProtoReflect.Descriptor instead.
 func (*Upload) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{218}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *Upload) GetId() string {
@@ -19288,7 +19753,7 @@ type UploadSettings struct {
 
 func (x *UploadSettings) Reset() {
 	*x = UploadSettings{}
-	mi := &file_lms_v1_types_proto_msgTypes[219]
+	mi := &file_lms_v1_types_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19300,7 +19765,7 @@ func (x *UploadSettings) String() string {
 func (*UploadSettings) ProtoMessage() {}
 
 func (x *UploadSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[219]
+	mi := &file_lms_v1_types_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19313,7 +19778,7 @@ func (x *UploadSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadSettings.ProtoReflect.Descriptor instead.
 func (*UploadSettings) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{219}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *UploadSettings) GetMaxImageMb() int32 {
@@ -19353,7 +19818,7 @@ type Video struct {
 
 func (x *Video) Reset() {
 	*x = Video{}
-	mi := &file_lms_v1_types_proto_msgTypes[220]
+	mi := &file_lms_v1_types_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19365,7 +19830,7 @@ func (x *Video) String() string {
 func (*Video) ProtoMessage() {}
 
 func (x *Video) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[220]
+	mi := &file_lms_v1_types_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19378,7 +19843,7 @@ func (x *Video) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Video.ProtoReflect.Descriptor instead.
 func (*Video) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{220}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *Video) GetId() string {
@@ -19498,7 +19963,7 @@ type VideoComment struct {
 
 func (x *VideoComment) Reset() {
 	*x = VideoComment{}
-	mi := &file_lms_v1_types_proto_msgTypes[221]
+	mi := &file_lms_v1_types_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19510,7 +19975,7 @@ func (x *VideoComment) String() string {
 func (*VideoComment) ProtoMessage() {}
 
 func (x *VideoComment) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[221]
+	mi := &file_lms_v1_types_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19523,7 +19988,7 @@ func (x *VideoComment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoComment.ProtoReflect.Descriptor instead.
 func (*VideoComment) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{221}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *VideoComment) GetId() string {
@@ -19613,7 +20078,7 @@ type VideoCommentInput struct {
 
 func (x *VideoCommentInput) Reset() {
 	*x = VideoCommentInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[222]
+	mi := &file_lms_v1_types_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19625,7 +20090,7 @@ func (x *VideoCommentInput) String() string {
 func (*VideoCommentInput) ProtoMessage() {}
 
 func (x *VideoCommentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[222]
+	mi := &file_lms_v1_types_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19638,7 +20103,7 @@ func (x *VideoCommentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCommentInput.ProtoReflect.Descriptor instead.
 func (*VideoCommentInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{222}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *VideoCommentInput) GetBody() string {
@@ -19672,7 +20137,7 @@ type VideoInput struct {
 
 func (x *VideoInput) Reset() {
 	*x = VideoInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[223]
+	mi := &file_lms_v1_types_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19684,7 +20149,7 @@ func (x *VideoInput) String() string {
 func (*VideoInput) ProtoMessage() {}
 
 func (x *VideoInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[223]
+	mi := &file_lms_v1_types_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19697,7 +20162,7 @@ func (x *VideoInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoInput.ProtoReflect.Descriptor instead.
 func (*VideoInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{223}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *VideoInput) GetTitle() string {
@@ -19753,7 +20218,7 @@ type VideoLink struct {
 
 func (x *VideoLink) Reset() {
 	*x = VideoLink{}
-	mi := &file_lms_v1_types_proto_msgTypes[224]
+	mi := &file_lms_v1_types_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19765,7 +20230,7 @@ func (x *VideoLink) String() string {
 func (*VideoLink) ProtoMessage() {}
 
 func (x *VideoLink) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[224]
+	mi := &file_lms_v1_types_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19778,7 +20243,7 @@ func (x *VideoLink) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoLink.ProtoReflect.Descriptor instead.
 func (*VideoLink) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{224}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *VideoLink) GetProviderRef() string {
@@ -19812,7 +20277,7 @@ type VideoLinkInput struct {
 
 func (x *VideoLinkInput) Reset() {
 	*x = VideoLinkInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[225]
+	mi := &file_lms_v1_types_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19824,7 +20289,7 @@ func (x *VideoLinkInput) String() string {
 func (*VideoLinkInput) ProtoMessage() {}
 
 func (x *VideoLinkInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[225]
+	mi := &file_lms_v1_types_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19837,7 +20302,7 @@ func (x *VideoLinkInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoLinkInput.ProtoReflect.Descriptor instead.
 func (*VideoLinkInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{225}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *VideoLinkInput) GetProvider() string {
@@ -19868,7 +20333,7 @@ type VideoResource struct {
 
 func (x *VideoResource) Reset() {
 	*x = VideoResource{}
-	mi := &file_lms_v1_types_proto_msgTypes[226]
+	mi := &file_lms_v1_types_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19880,7 +20345,7 @@ func (x *VideoResource) String() string {
 func (*VideoResource) ProtoMessage() {}
 
 func (x *VideoResource) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[226]
+	mi := &file_lms_v1_types_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19893,7 +20358,7 @@ func (x *VideoResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoResource.ProtoReflect.Descriptor instead.
 func (*VideoResource) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{226}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *VideoResource) GetTitle() string {
@@ -19927,7 +20392,7 @@ type VideoResourcesInput struct {
 
 func (x *VideoResourcesInput) Reset() {
 	*x = VideoResourcesInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[227]
+	mi := &file_lms_v1_types_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19939,7 +20404,7 @@ func (x *VideoResourcesInput) String() string {
 func (*VideoResourcesInput) ProtoMessage() {}
 
 func (x *VideoResourcesInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[227]
+	mi := &file_lms_v1_types_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19952,7 +20417,7 @@ func (x *VideoResourcesInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoResourcesInput.ProtoReflect.Descriptor instead.
 func (*VideoResourcesInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{227}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *VideoResourcesInput) GetResources() []*VideoResource {
@@ -19983,7 +20448,7 @@ type WaBroadcast struct {
 
 func (x *WaBroadcast) Reset() {
 	*x = WaBroadcast{}
-	mi := &file_lms_v1_types_proto_msgTypes[228]
+	mi := &file_lms_v1_types_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19995,7 +20460,7 @@ func (x *WaBroadcast) String() string {
 func (*WaBroadcast) ProtoMessage() {}
 
 func (x *WaBroadcast) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[228]
+	mi := &file_lms_v1_types_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20008,7 +20473,7 @@ func (x *WaBroadcast) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaBroadcast.ProtoReflect.Descriptor instead.
 func (*WaBroadcast) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{228}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *WaBroadcast) GetId() string {
@@ -20116,7 +20581,7 @@ type WaBroadcastInput struct {
 
 func (x *WaBroadcastInput) Reset() {
 	*x = WaBroadcastInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[229]
+	mi := &file_lms_v1_types_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20128,7 +20593,7 @@ func (x *WaBroadcastInput) String() string {
 func (*WaBroadcastInput) ProtoMessage() {}
 
 func (x *WaBroadcastInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[229]
+	mi := &file_lms_v1_types_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20141,7 +20606,7 @@ func (x *WaBroadcastInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaBroadcastInput.ProtoReflect.Descriptor instead.
 func (*WaBroadcastInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{229}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *WaBroadcastInput) GetName() string {
@@ -20203,7 +20668,7 @@ type WaConfig struct {
 
 func (x *WaConfig) Reset() {
 	*x = WaConfig{}
-	mi := &file_lms_v1_types_proto_msgTypes[230]
+	mi := &file_lms_v1_types_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20215,7 +20680,7 @@ func (x *WaConfig) String() string {
 func (*WaConfig) ProtoMessage() {}
 
 func (x *WaConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[230]
+	mi := &file_lms_v1_types_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20228,7 +20693,7 @@ func (x *WaConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaConfig.ProtoReflect.Descriptor instead.
 func (*WaConfig) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{230}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *WaConfig) GetEnabled() bool {
@@ -20336,7 +20801,7 @@ type WaConfigInput struct {
 
 func (x *WaConfigInput) Reset() {
 	*x = WaConfigInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[231]
+	mi := &file_lms_v1_types_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20348,7 +20813,7 @@ func (x *WaConfigInput) String() string {
 func (*WaConfigInput) ProtoMessage() {}
 
 func (x *WaConfigInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[231]
+	mi := &file_lms_v1_types_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20361,7 +20826,7 @@ func (x *WaConfigInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaConfigInput.ProtoReflect.Descriptor instead.
 func (*WaConfigInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{231}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *WaConfigInput) GetEnabled() bool {
@@ -20467,7 +20932,7 @@ type WaContact struct {
 
 func (x *WaContact) Reset() {
 	*x = WaContact{}
-	mi := &file_lms_v1_types_proto_msgTypes[232]
+	mi := &file_lms_v1_types_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20479,7 +20944,7 @@ func (x *WaContact) String() string {
 func (*WaContact) ProtoMessage() {}
 
 func (x *WaContact) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[232]
+	mi := &file_lms_v1_types_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20492,7 +20957,7 @@ func (x *WaContact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaContact.ProtoReflect.Descriptor instead.
 func (*WaContact) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{232}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *WaContact) GetId() string {
@@ -20634,7 +21099,7 @@ type WaMessage struct {
 
 func (x *WaMessage) Reset() {
 	*x = WaMessage{}
-	mi := &file_lms_v1_types_proto_msgTypes[233]
+	mi := &file_lms_v1_types_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20646,7 +21111,7 @@ func (x *WaMessage) String() string {
 func (*WaMessage) ProtoMessage() {}
 
 func (x *WaMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[233]
+	mi := &file_lms_v1_types_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20659,7 +21124,7 @@ func (x *WaMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaMessage.ProtoReflect.Descriptor instead.
 func (*WaMessage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{233}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *WaMessage) GetId() string {
@@ -20757,7 +21222,7 @@ type WaQuickReply struct {
 
 func (x *WaQuickReply) Reset() {
 	*x = WaQuickReply{}
-	mi := &file_lms_v1_types_proto_msgTypes[234]
+	mi := &file_lms_v1_types_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20769,7 +21234,7 @@ func (x *WaQuickReply) String() string {
 func (*WaQuickReply) ProtoMessage() {}
 
 func (x *WaQuickReply) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[234]
+	mi := &file_lms_v1_types_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20782,7 +21247,7 @@ func (x *WaQuickReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaQuickReply.ProtoReflect.Descriptor instead.
 func (*WaQuickReply) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{234}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *WaQuickReply) GetId() string {
@@ -20816,7 +21281,7 @@ type WaQuickReplyInput struct {
 
 func (x *WaQuickReplyInput) Reset() {
 	*x = WaQuickReplyInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[235]
+	mi := &file_lms_v1_types_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20828,7 +21293,7 @@ func (x *WaQuickReplyInput) String() string {
 func (*WaQuickReplyInput) ProtoMessage() {}
 
 func (x *WaQuickReplyInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[235]
+	mi := &file_lms_v1_types_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20841,7 +21306,7 @@ func (x *WaQuickReplyInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaQuickReplyInput.ProtoReflect.Descriptor instead.
 func (*WaQuickReplyInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{235}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *WaQuickReplyInput) GetShortcut() string {
@@ -20871,7 +21336,7 @@ type WaSendInput struct {
 
 func (x *WaSendInput) Reset() {
 	*x = WaSendInput{}
-	mi := &file_lms_v1_types_proto_msgTypes[236]
+	mi := &file_lms_v1_types_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20883,7 +21348,7 @@ func (x *WaSendInput) String() string {
 func (*WaSendInput) ProtoMessage() {}
 
 func (x *WaSendInput) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[236]
+	mi := &file_lms_v1_types_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20896,7 +21361,7 @@ func (x *WaSendInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaSendInput.ProtoReflect.Descriptor instead.
 func (*WaSendInput) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{236}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *WaSendInput) GetText() string {
@@ -20943,7 +21408,7 @@ type WaTemplate struct {
 
 func (x *WaTemplate) Reset() {
 	*x = WaTemplate{}
-	mi := &file_lms_v1_types_proto_msgTypes[237]
+	mi := &file_lms_v1_types_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20955,7 +21420,7 @@ func (x *WaTemplate) String() string {
 func (*WaTemplate) ProtoMessage() {}
 
 func (x *WaTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[237]
+	mi := &file_lms_v1_types_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20968,7 +21433,7 @@ func (x *WaTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaTemplate.ProtoReflect.Descriptor instead.
 func (*WaTemplate) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{237}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *WaTemplate) GetId() string {
@@ -21038,7 +21503,7 @@ type WaTemplateSend struct {
 
 func (x *WaTemplateSend) Reset() {
 	*x = WaTemplateSend{}
-	mi := &file_lms_v1_types_proto_msgTypes[238]
+	mi := &file_lms_v1_types_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21050,7 +21515,7 @@ func (x *WaTemplateSend) String() string {
 func (*WaTemplateSend) ProtoMessage() {}
 
 func (x *WaTemplateSend) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[238]
+	mi := &file_lms_v1_types_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21063,7 +21528,7 @@ func (x *WaTemplateSend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaTemplateSend.ProtoReflect.Descriptor instead.
 func (*WaTemplateSend) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{238}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *WaTemplateSend) GetName() string {
@@ -21098,7 +21563,7 @@ type WaThread struct {
 
 func (x *WaThread) Reset() {
 	*x = WaThread{}
-	mi := &file_lms_v1_types_proto_msgTypes[239]
+	mi := &file_lms_v1_types_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21110,7 +21575,7 @@ func (x *WaThread) String() string {
 func (*WaThread) ProtoMessage() {}
 
 func (x *WaThread) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[239]
+	mi := &file_lms_v1_types_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21123,7 +21588,7 @@ func (x *WaThread) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WaThread.ProtoReflect.Descriptor instead.
 func (*WaThread) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{239}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *WaThread) GetContact() *WaContact {
@@ -21157,7 +21622,7 @@ type WatchPage struct {
 
 func (x *WatchPage) Reset() {
 	*x = WatchPage{}
-	mi := &file_lms_v1_types_proto_msgTypes[240]
+	mi := &file_lms_v1_types_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21169,7 +21634,7 @@ func (x *WatchPage) String() string {
 func (*WatchPage) ProtoMessage() {}
 
 func (x *WatchPage) ProtoReflect() protoreflect.Message {
-	mi := &file_lms_v1_types_proto_msgTypes[240]
+	mi := &file_lms_v1_types_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21182,7 +21647,7 @@ func (x *WatchPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchPage.ProtoReflect.Descriptor instead.
 func (*WatchPage) Descriptor() ([]byte, []int) {
-	return file_lms_v1_types_proto_rawDescGZIP(), []int{240}
+	return file_lms_v1_types_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *WatchPage) GetVideo() *Video {
@@ -21874,7 +22339,7 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\rupcoming_live\x18\t \x01(\x05R\fupcomingLive\x12\x1b\n" +
 	"\tnew_leads\x18\n" +
 	" \x01(\x05R\bnewLeads\x12\"\n" +
-	"\fcertificates\x18\v \x01(\x05R\fcertificates\"\xa2\a\n" +
+	"\fcertificates\x18\v \x01(\x05R\fcertificates\"\xca\a\n" +
 	"\x06Course\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x14\n" +
@@ -21895,15 +22360,16 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\x0ewhat_you_learn\x18\x0f \x03(\tR\fwhatYouLearn\x12/\n" +
 	"\x13certificate_enabled\x18\x10 \x01(\bR\x12certificateEnabled\x12\x94\x01\n" +
 	"\x17certificate_template_id\x18\x11 \x01(\tBW\xbaHTrR2P^(|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$H\x00R\x15certificateTemplateId\x88\x01\x01\x12)\n" +
-	"\x10certificate_text\x18\x12 \x01(\tR\x0fcertificateText\x12\x1f\n" +
-	"\vvideo_count\x18\x13 \x01(\x05R\n" +
+	"\x10certificate_text\x18\x12 \x01(\tR\x0fcertificateText\x12&\n" +
+	"\x0fms_agent_listed\x18\x13 \x01(\bR\rmsAgentListed\x12\x1f\n" +
+	"\vvideo_count\x18\x14 \x01(\x05R\n" +
 	"videoCount\x12#\n" +
-	"\rstudent_count\x18\x14 \x01(\x05R\fstudentCount\x12(\n" +
-	"\amentors\x18\x15 \x03(\v2\x0e.lms.v1.PersonR\amentors\x129\n" +
+	"\rstudent_count\x18\x15 \x01(\x05R\fstudentCount\x12(\n" +
+	"\amentors\x18\x16 \x03(\v2\x0e.lms.v1.PersonR\amentors\x129\n" +
 	"\n" +
-	"created_at\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"created_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\x1a\n" +
+	"updated_at\x18\x18 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\x1a\n" +
 	"\x18_certificate_template_id\"\xf7\a\n" +
 	"\vCourseInput\x12 \n" +
 	"\x05title\x18\x01 \x01(\tB\n" +
@@ -21948,7 +22414,10 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1a\n" +
 	"\bstudents\x18\x03 \x01(\x05R\bstudents\x12!\n" +
 	"\favg_progress\x18\x04 \x01(\x05R\vavgProgress\x12\x1c\n" +
-	"\tcompleted\x18\x05 \x01(\x05R\tcompleted\"\xb5\x01\n" +
+	"\tcompleted\x18\x05 \x01(\x05R\tcompleted\"=\n" +
+	"\vCourseTitle\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\"\xb5\x01\n" +
 	"\x06DbPool\x12\x10\n" +
 	"\x03max\x18\x01 \x01(\x05R\x03max\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x05R\x05total\x12\x12\n" +
@@ -22440,7 +22909,61 @@ const file_lms_v1_types_proto_rawDesc = "" +
 	"\x05group\x18\x03 \x01(\tR\x05group\">\n" +
 	"\n" +
 	"MonthInput\x120\n" +
-	"\x05month\x18\x01 \x01(\tB\x1a\xbaH\x17r\x152\x13^[0-9]{4}-[0-9]{2}$R\x05month\"\xf7\x01\n" +
+	"\x05month\x18\x01 \x01(\tB\x1a\xbaH\x17r\x152\x13^[0-9]{4}-[0-9]{2}$R\x05month\"\xd1\x01\n" +
+	"\x13MsAgentApproveInput\x12\x1d\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18xR\x04name\x12 \n" +
+	"\x05email\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xc8\x01`\x01R\x05email\x12 \n" +
+	"\x05phone\x18\x03 \x01(\tB\n" +
+	"\xbaH\a\xd8\x01\x01r\x02\x18\x1eR\x05phone\x12'\n" +
+	"\bpassword\x18\x04 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\x18\xc8\x01R\bpassword\x12.\n" +
+	"\n" +
+	"course_ids\x18\x05 \x03(\tB\x0f\xbaH\f\x92\x01\t\x102\"\x05r\x03\xb0\x01\x01R\tcourseIds\"]\n" +
+	"\rMsAgentCounts\x12\x18\n" +
+	"\apending\x18\x01 \x01(\x05R\apending\x12\x1a\n" +
+	"\bapproved\x18\x02 \x01(\x05R\bapproved\x12\x16\n" +
+	"\x06locked\x18\x03 \x01(\x05R\x06locked\"\xc0\b\n" +
+	"\x0eMsAgentStudent\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12\x1e\n" +
+	"\vcrm_lead_id\x18\x02 \x01(\x05R\tcrmLeadId\x12 \n" +
+	"\fcrm_order_id\x18\x03 \x01(\x05R\n" +
+	"crmOrderId\x12\x1d\n" +
+	"\n" +
+	"order_code\x18\x04 \x01(\tR\torderCode\x12\x12\n" +
+	"\x04name\x18\x05 \x01(\tR\x04name\x12\x14\n" +
+	"\x05email\x18\x06 \x01(\tR\x05email\x12\x14\n" +
+	"\x05phone\x18\a \x01(\tR\x05phone\x12\x10\n" +
+	"\x03age\x18\b \x01(\x05R\x03age\x12\x16\n" +
+	"\x06gender\x18\t \x01(\tR\x06gender\x12\x18\n" +
+	"\acountry\x18\n" +
+	" \x01(\tR\acountry\x12\x1d\n" +
+	"\n" +
+	"staff_name\x18\v \x01(\tR\tstaffName\x12-\n" +
+	"\acourses\x18\f \x03(\v2\x13.lms.v1.CourseTitleR\acourses\x12\x1f\n" +
+	"\vtotal_paise\x18\r \x01(\x03R\n" +
+	"totalPaise\x12\x1d\n" +
+	"\n" +
+	"paid_paise\x18\x0e \x01(\x03R\tpaidPaise\x12#\n" +
+	"\rpending_paise\x18\x0f \x01(\x03R\fpendingPaise\x12\x1b\n" +
+	"\tdue_paise\x18\x10 \x01(\x03R\bduePaise\x12\x15\n" +
+	"\x06due_on\x18\x11 \x01(\tR\x05dueOn\x12:\n" +
+	"\x06status\x18\x12 \x01(\tB\"\xbaH\x1fr\x1dR\apendingR\bapprovedR\brejectedR\x06status\x12{\n" +
+	"\n" +
+	"student_id\x18\x13 \x01(\tBW\xbaHTrR2P^(|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$H\x00R\tstudentId\x88\x01\x01\x12!\n" +
+	"\fstudent_code\x18\x14 \x01(\tR\vstudentCode\x12#\n" +
+	"\rtemp_password\x18\x15 \x01(\tR\ftempPassword\x12\x16\n" +
+	"\x06locked\x18\x16 \x01(\bR\x06locked\x127\n" +
+	"\tlocked_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\blockedAt\x12\x12\n" +
+	"\x04note\x18\x18 \x01(\tR\x04note\x12\x1d\n" +
+	"\n" +
+	"push_count\x18\x19 \x01(\x05R\tpushCount\x12<\n" +
+	"\flast_push_at\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastPushAt\x12;\n" +
+	"\vreviewed_at\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"reviewedAt\x129\n" +
+	"\n" +
+	"created_at\x18\x1c \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAtB\r\n" +
+	"\v_student_id\"\xf7\x01\n" +
 	"\x11MyClassAttendance\x12#\n" +
 	"\bclass_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\aclassId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1d\n" +
@@ -23592,7 +24115,7 @@ func file_lms_v1_types_proto_rawDescGZIP() []byte {
 	return file_lms_v1_types_proto_rawDescData
 }
 
-var file_lms_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 245)
+var file_lms_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 249)
 var file_lms_v1_types_proto_goTypes = []any{
 	(*StringList)(nil),                // 0: lms.v1.StringList
 	(*ApiInfo)(nil),                   // 1: lms.v1.ApiInfo
@@ -23658,442 +24181,451 @@ var file_lms_v1_types_proto_goTypes = []any{
 	(*CourseInput)(nil),               // 61: lms.v1.CourseInput
 	(*CourseOption)(nil),              // 62: lms.v1.CourseOption
 	(*CourseStat)(nil),                // 63: lms.v1.CourseStat
-	(*DbPool)(nil),                    // 64: lms.v1.DbPool
-	(*DbQuery)(nil),                   // 65: lms.v1.DbQuery
-	(*DbTable)(nil),                   // 66: lms.v1.DbTable
-	(*DbUser)(nil),                    // 67: lms.v1.DbUser
-	(*Dashboard)(nil),                 // 68: lms.v1.Dashboard
-	(*DashboardStats)(nil),            // 69: lms.v1.DashboardStats
-	(*DatabaseBrief)(nil),             // 70: lms.v1.DatabaseBrief
-	(*DatabaseStats)(nil),             // 71: lms.v1.DatabaseStats
-	(*DayPoint)(nil),                  // 72: lms.v1.DayPoint
-	(*DueRow)(nil),                    // 73: lms.v1.DueRow
-	(*DuesReport)(nil),                // 74: lms.v1.DuesReport
-	(*EndpointStat)(nil),              // 75: lms.v1.EndpointStat
-	(*EnrollInput)(nil),               // 76: lms.v1.EnrollInput
-	(*Enrollment)(nil),                // 77: lms.v1.Enrollment
-	(*EnrollmentUpdate)(nil),          // 78: lms.v1.EnrollmentUpdate
-	(*FeeLineInput)(nil),              // 79: lms.v1.FeeLineInput
-	(*FeeQuote)(nil),                  // 80: lms.v1.FeeQuote
-	(*FeeQuoteInput)(nil),             // 81: lms.v1.FeeQuoteInput
-	(*FollowUp)(nil),                  // 82: lms.v1.FollowUp
-	(*FollowUpInput)(nil),             // 83: lms.v1.FollowUpInput
-	(*FunnelReport)(nil),              // 84: lms.v1.FunnelReport
-	(*FunnelStage)(nil),               // 85: lms.v1.FunnelStage
-	(*GstMonth)(nil),                  // 86: lms.v1.GstMonth
-	(*GstReport)(nil),                 // 87: lms.v1.GstReport
-	(*GoogleSettings)(nil),            // 88: lms.v1.GoogleSettings
-	(*GoogleStatus)(nil),              // 89: lms.v1.GoogleStatus
-	(*Ids)(nil),                       // 90: lms.v1.Ids
-	(*ImportInput)(nil),               // 91: lms.v1.ImportInput
-	(*ImportResult)(nil),              // 92: lms.v1.ImportResult
-	(*Installment)(nil),               // 93: lms.v1.Installment
-	(*InstallmentInput)(nil),          // 94: lms.v1.InstallmentInput
-	(*InstallmentPlan)(nil),           // 95: lms.v1.InstallmentPlan
-	(*InstallmentsInput)(nil),         // 96: lms.v1.InstallmentsInput
-	(*JoinResult)(nil),                // 97: lms.v1.JoinResult
-	(*Lead)(nil),                      // 98: lms.v1.Lead
-	(*LeadActivity)(nil),              // 99: lms.v1.LeadActivity
-	(*LeadCreate)(nil),                // 100: lms.v1.LeadCreate
-	(*LeadCreated)(nil),               // 101: lms.v1.LeadCreated
-	(*LeadDetail)(nil),                // 102: lms.v1.LeadDetail
-	(*LeadImportInput)(nil),           // 103: lms.v1.LeadImportInput
-	(*LeadInput)(nil),                 // 104: lms.v1.LeadInput
-	(*LeadList)(nil),                  // 105: lms.v1.LeadList
-	(*LeadStageInput)(nil),            // 106: lms.v1.LeadStageInput
-	(*LeadUpdate)(nil),                // 107: lms.v1.LeadUpdate
-	(*LiveAttendanceInput)(nil),       // 108: lms.v1.LiveAttendanceInput
-	(*LiveAttendanceMark)(nil),        // 109: lms.v1.LiveAttendanceMark
-	(*LiveDetail)(nil),                // 110: lms.v1.LiveDetail
-	(*LiveInput)(nil),                 // 111: lms.v1.LiveInput
-	(*LiveRosterRow)(nil),             // 112: lms.v1.LiveRosterRow
-	(*LiveSession)(nil),               // 113: lms.v1.LiveSession
-	(*LiveTarget)(nil),                // 114: lms.v1.LiveTarget
-	(*LostReason)(nil),                // 115: lms.v1.LostReason
-	(*LostReasonInput)(nil),           // 116: lms.v1.LostReasonInput
-	(*ManualCommissionInput)(nil),     // 117: lms.v1.ManualCommissionInput
-	(*ModerationComment)(nil),         // 118: lms.v1.ModerationComment
-	(*ModuleDef)(nil),                 // 119: lms.v1.ModuleDef
-	(*MonthInput)(nil),                // 120: lms.v1.MonthInput
-	(*MyClassAttendance)(nil),         // 121: lms.v1.MyClassAttendance
-	(*MyCourse)(nil),                  // 122: lms.v1.MyCourse
-	(*MyCourseDetail)(nil),            // 123: lms.v1.MyCourseDetail
-	(*MyEarnings)(nil),                // 124: lms.v1.MyEarnings
-	(*MyQuiz)(nil),                    // 125: lms.v1.MyQuiz
-	(*MySales)(nil),                   // 126: lms.v1.MySales
-	(*MyTask)(nil),                    // 127: lms.v1.MyTask
-	(*NewStudentInput)(nil),           // 128: lms.v1.NewStudentInput
-	(*NoteInput)(nil),                 // 129: lms.v1.NoteInput
-	(*Notification)(nil),              // 130: lms.v1.Notification
-	(*NotificationFeed)(nil),          // 131: lms.v1.NotificationFeed
-	(*OnlineCount)(nil),               // 132: lms.v1.OnlineCount
-	(*OnlineUser)(nil),                // 133: lms.v1.OnlineUser
-	(*Overview)(nil),                  // 134: lms.v1.Overview
-	(*PayInfo)(nil),                   // 135: lms.v1.PayInfo
-	(*Payment)(nil),                   // 136: lms.v1.Payment
-	(*PaymentInput)(nil),              // 137: lms.v1.PaymentInput
-	(*PaymentSettings)(nil),           // 138: lms.v1.PaymentSettings
-	(*Payout)(nil),                    // 139: lms.v1.Payout
-	(*PayoutInput)(nil),               // 140: lms.v1.PayoutInput
-	(*PerformanceReport)(nil),         // 141: lms.v1.PerformanceReport
-	(*PermissionCatalog)(nil),         // 142: lms.v1.PermissionCatalog
-	(*PlayOption)(nil),                // 143: lms.v1.PlayOption
-	(*PlayQuestion)(nil),              // 144: lms.v1.PlayQuestion
-	(*PlaylistItem)(nil),              // 145: lms.v1.PlaylistItem
-	(*PresignInput)(nil),              // 146: lms.v1.PresignInput
-	(*Presigned)(nil),                 // 147: lms.v1.Presigned
-	(*PublicBatch)(nil),               // 148: lms.v1.PublicBatch
-	(*PublicCourse)(nil),              // 149: lms.v1.PublicCourse
-	(*PublicCourseDetail)(nil),        // 150: lms.v1.PublicCourseDetail
-	(*PublicLesson)(nil),              // 151: lms.v1.PublicLesson
-	(*PublicPost)(nil),                // 152: lms.v1.PublicPost
-	(*QuestionReview)(nil),            // 153: lms.v1.QuestionReview
-	(*Quiz)(nil),                      // 154: lms.v1.Quiz
-	(*QuizAnswer)(nil),                // 155: lms.v1.QuizAnswer
-	(*QuizAttemptRow)(nil),            // 156: lms.v1.QuizAttemptRow
-	(*QuizInput)(nil),                 // 157: lms.v1.QuizInput
-	(*QuizOption)(nil),                // 158: lms.v1.QuizOption
-	(*QuizOptionInput)(nil),           // 159: lms.v1.QuizOptionInput
-	(*QuizPlay)(nil),                  // 160: lms.v1.QuizPlay
-	(*QuizQuestion)(nil),              // 161: lms.v1.QuizQuestion
-	(*QuizQuestionInput)(nil),         // 162: lms.v1.QuizQuestionInput
-	(*QuizResult)(nil),                // 163: lms.v1.QuizResult
-	(*QuizSubmitInput)(nil),           // 164: lms.v1.QuizSubmitInput
-	(*ReasonInput)(nil),               // 165: lms.v1.ReasonInput
-	(*ReasonRow)(nil),                 // 166: lms.v1.ReasonRow
-	(*RecordingInput)(nil),            // 167: lms.v1.RecordingInput
-	(*Refund)(nil),                    // 168: lms.v1.Refund
-	(*RefundInput)(nil),               // 169: lms.v1.RefundInput
-	(*ReminderSettings)(nil),          // 170: lms.v1.ReminderSettings
-	(*ReportRange)(nil),               // 171: lms.v1.ReportRange
-	(*RequestLog)(nil),                // 172: lms.v1.RequestLog
-	(*ReviewInput)(nil),               // 173: lms.v1.ReviewInput
-	(*Role)(nil),                      // 174: lms.v1.Role
-	(*RoleInput)(nil),                 // 175: lms.v1.RoleInput
-	(*RoleRef)(nil),                   // 176: lms.v1.RoleRef
-	(*RosterRow)(nil),                 // 177: lms.v1.RosterRow
-	(*SalesCounts)(nil),               // 178: lms.v1.SalesCounts
-	(*SalesSettings)(nil),             // 179: lms.v1.SalesSettings
-	(*ServerOverview)(nil),            // 180: lms.v1.ServerOverview
-	(*ServerPoint)(nil),               // 181: lms.v1.ServerPoint
-	(*Settings)(nil),                  // 182: lms.v1.Settings
-	(*SettingsView)(nil),              // 183: lms.v1.SettingsView
-	(*SignupSettings)(nil),            // 184: lms.v1.SignupSettings
-	(*SiteInfo)(nil),                  // 185: lms.v1.SiteInfo
-	(*Slab)(nil),                      // 186: lms.v1.Slab
-	(*SourceRow)(nil),                 // 187: lms.v1.SourceRow
-	(*Staff)(nil),                     // 188: lms.v1.Staff
-	(*StaffInput)(nil),                // 189: lms.v1.StaffInput
-	(*Stage)(nil),                     // 190: lms.v1.Stage
-	(*StageInput)(nil),                // 191: lms.v1.StageInput
-	(*Student)(nil),                   // 192: lms.v1.Student
-	(*StudentDetail)(nil),             // 193: lms.v1.StudentDetail
-	(*StudentFeeAccount)(nil),         // 194: lms.v1.StudentFeeAccount
-	(*StudentFees)(nil),               // 195: lms.v1.StudentFees
-	(*StudentInput)(nil),              // 196: lms.v1.StudentInput
-	(*StudentPaymentInput)(nil),       // 197: lms.v1.StudentPaymentInput
-	(*Submission)(nil),                // 198: lms.v1.Submission
-	(*SubmissionDetail)(nil),          // 199: lms.v1.SubmissionDetail
-	(*SubmissionInput)(nil),           // 200: lms.v1.SubmissionInput
-	(*SubmissionItem)(nil),            // 201: lms.v1.SubmissionItem
-	(*SubmissionItemInput)(nil),       // 202: lms.v1.SubmissionItemInput
-	(*SubmissionRow)(nil),             // 203: lms.v1.SubmissionRow
-	(*SyncInput)(nil),                 // 204: lms.v1.SyncInput
-	(*SyncResult)(nil),                // 205: lms.v1.SyncResult
-	(*SyncStep)(nil),                  // 206: lms.v1.SyncStep
-	(*SystemInfo)(nil),                // 207: lms.v1.SystemInfo
-	(*TargetProgress)(nil),            // 208: lms.v1.TargetProgress
-	(*Task)(nil),                      // 209: lms.v1.Task
-	(*TaskBrief)(nil),                 // 210: lms.v1.TaskBrief
-	(*TaskInput)(nil),                 // 211: lms.v1.TaskInput
-	(*TaskPage)(nil),                  // 212: lms.v1.TaskPage
-	(*TaskRules)(nil),                 // 213: lms.v1.TaskRules
-	(*Team)(nil),                      // 214: lms.v1.Team
-	(*TeamInput)(nil),                 // 215: lms.v1.TeamInput
-	(*ThreadComment)(nil),             // 216: lms.v1.ThreadComment
-	(*TrafficStat)(nil),               // 217: lms.v1.TrafficStat
-	(*Upload)(nil),                    // 218: lms.v1.Upload
-	(*UploadSettings)(nil),            // 219: lms.v1.UploadSettings
-	(*Video)(nil),                     // 220: lms.v1.Video
-	(*VideoComment)(nil),              // 221: lms.v1.VideoComment
-	(*VideoCommentInput)(nil),         // 222: lms.v1.VideoCommentInput
-	(*VideoInput)(nil),                // 223: lms.v1.VideoInput
-	(*VideoLink)(nil),                 // 224: lms.v1.VideoLink
-	(*VideoLinkInput)(nil),            // 225: lms.v1.VideoLinkInput
-	(*VideoResource)(nil),             // 226: lms.v1.VideoResource
-	(*VideoResourcesInput)(nil),       // 227: lms.v1.VideoResourcesInput
-	(*WaBroadcast)(nil),               // 228: lms.v1.WaBroadcast
-	(*WaBroadcastInput)(nil),          // 229: lms.v1.WaBroadcastInput
-	(*WaConfig)(nil),                  // 230: lms.v1.WaConfig
-	(*WaConfigInput)(nil),             // 231: lms.v1.WaConfigInput
-	(*WaContact)(nil),                 // 232: lms.v1.WaContact
-	(*WaMessage)(nil),                 // 233: lms.v1.WaMessage
-	(*WaQuickReply)(nil),              // 234: lms.v1.WaQuickReply
-	(*WaQuickReplyInput)(nil),         // 235: lms.v1.WaQuickReplyInput
-	(*WaSendInput)(nil),               // 236: lms.v1.WaSendInput
-	(*WaTemplate)(nil),                // 237: lms.v1.WaTemplate
-	(*WaTemplateSend)(nil),            // 238: lms.v1.WaTemplateSend
-	(*WaThread)(nil),                  // 239: lms.v1.WaThread
-	(*WatchPage)(nil),                 // 240: lms.v1.WatchPage
-	nil,                               // 241: lms.v1.LeadList.StageCountsEntry
-	nil,                               // 242: lms.v1.Presigned.HeadersEntry
-	nil,                               // 243: lms.v1.Role.PermissionsEntry
-	nil,                               // 244: lms.v1.RoleInput.PermissionsEntry
-	(*timestamppb.Timestamp)(nil),     // 245: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),           // 246: google.protobuf.Struct
-	(*Person)(nil),                    // 247: lms.v1.Person
+	(*CourseTitle)(nil),               // 64: lms.v1.CourseTitle
+	(*DbPool)(nil),                    // 65: lms.v1.DbPool
+	(*DbQuery)(nil),                   // 66: lms.v1.DbQuery
+	(*DbTable)(nil),                   // 67: lms.v1.DbTable
+	(*DbUser)(nil),                    // 68: lms.v1.DbUser
+	(*Dashboard)(nil),                 // 69: lms.v1.Dashboard
+	(*DashboardStats)(nil),            // 70: lms.v1.DashboardStats
+	(*DatabaseBrief)(nil),             // 71: lms.v1.DatabaseBrief
+	(*DatabaseStats)(nil),             // 72: lms.v1.DatabaseStats
+	(*DayPoint)(nil),                  // 73: lms.v1.DayPoint
+	(*DueRow)(nil),                    // 74: lms.v1.DueRow
+	(*DuesReport)(nil),                // 75: lms.v1.DuesReport
+	(*EndpointStat)(nil),              // 76: lms.v1.EndpointStat
+	(*EnrollInput)(nil),               // 77: lms.v1.EnrollInput
+	(*Enrollment)(nil),                // 78: lms.v1.Enrollment
+	(*EnrollmentUpdate)(nil),          // 79: lms.v1.EnrollmentUpdate
+	(*FeeLineInput)(nil),              // 80: lms.v1.FeeLineInput
+	(*FeeQuote)(nil),                  // 81: lms.v1.FeeQuote
+	(*FeeQuoteInput)(nil),             // 82: lms.v1.FeeQuoteInput
+	(*FollowUp)(nil),                  // 83: lms.v1.FollowUp
+	(*FollowUpInput)(nil),             // 84: lms.v1.FollowUpInput
+	(*FunnelReport)(nil),              // 85: lms.v1.FunnelReport
+	(*FunnelStage)(nil),               // 86: lms.v1.FunnelStage
+	(*GstMonth)(nil),                  // 87: lms.v1.GstMonth
+	(*GstReport)(nil),                 // 88: lms.v1.GstReport
+	(*GoogleSettings)(nil),            // 89: lms.v1.GoogleSettings
+	(*GoogleStatus)(nil),              // 90: lms.v1.GoogleStatus
+	(*Ids)(nil),                       // 91: lms.v1.Ids
+	(*ImportInput)(nil),               // 92: lms.v1.ImportInput
+	(*ImportResult)(nil),              // 93: lms.v1.ImportResult
+	(*Installment)(nil),               // 94: lms.v1.Installment
+	(*InstallmentInput)(nil),          // 95: lms.v1.InstallmentInput
+	(*InstallmentPlan)(nil),           // 96: lms.v1.InstallmentPlan
+	(*InstallmentsInput)(nil),         // 97: lms.v1.InstallmentsInput
+	(*JoinResult)(nil),                // 98: lms.v1.JoinResult
+	(*Lead)(nil),                      // 99: lms.v1.Lead
+	(*LeadActivity)(nil),              // 100: lms.v1.LeadActivity
+	(*LeadCreate)(nil),                // 101: lms.v1.LeadCreate
+	(*LeadCreated)(nil),               // 102: lms.v1.LeadCreated
+	(*LeadDetail)(nil),                // 103: lms.v1.LeadDetail
+	(*LeadImportInput)(nil),           // 104: lms.v1.LeadImportInput
+	(*LeadInput)(nil),                 // 105: lms.v1.LeadInput
+	(*LeadList)(nil),                  // 106: lms.v1.LeadList
+	(*LeadStageInput)(nil),            // 107: lms.v1.LeadStageInput
+	(*LeadUpdate)(nil),                // 108: lms.v1.LeadUpdate
+	(*LiveAttendanceInput)(nil),       // 109: lms.v1.LiveAttendanceInput
+	(*LiveAttendanceMark)(nil),        // 110: lms.v1.LiveAttendanceMark
+	(*LiveDetail)(nil),                // 111: lms.v1.LiveDetail
+	(*LiveInput)(nil),                 // 112: lms.v1.LiveInput
+	(*LiveRosterRow)(nil),             // 113: lms.v1.LiveRosterRow
+	(*LiveSession)(nil),               // 114: lms.v1.LiveSession
+	(*LiveTarget)(nil),                // 115: lms.v1.LiveTarget
+	(*LostReason)(nil),                // 116: lms.v1.LostReason
+	(*LostReasonInput)(nil),           // 117: lms.v1.LostReasonInput
+	(*ManualCommissionInput)(nil),     // 118: lms.v1.ManualCommissionInput
+	(*ModerationComment)(nil),         // 119: lms.v1.ModerationComment
+	(*ModuleDef)(nil),                 // 120: lms.v1.ModuleDef
+	(*MonthInput)(nil),                // 121: lms.v1.MonthInput
+	(*MsAgentApproveInput)(nil),       // 122: lms.v1.MsAgentApproveInput
+	(*MsAgentCounts)(nil),             // 123: lms.v1.MsAgentCounts
+	(*MsAgentStudent)(nil),            // 124: lms.v1.MsAgentStudent
+	(*MyClassAttendance)(nil),         // 125: lms.v1.MyClassAttendance
+	(*MyCourse)(nil),                  // 126: lms.v1.MyCourse
+	(*MyCourseDetail)(nil),            // 127: lms.v1.MyCourseDetail
+	(*MyEarnings)(nil),                // 128: lms.v1.MyEarnings
+	(*MyQuiz)(nil),                    // 129: lms.v1.MyQuiz
+	(*MySales)(nil),                   // 130: lms.v1.MySales
+	(*MyTask)(nil),                    // 131: lms.v1.MyTask
+	(*NewStudentInput)(nil),           // 132: lms.v1.NewStudentInput
+	(*NoteInput)(nil),                 // 133: lms.v1.NoteInput
+	(*Notification)(nil),              // 134: lms.v1.Notification
+	(*NotificationFeed)(nil),          // 135: lms.v1.NotificationFeed
+	(*OnlineCount)(nil),               // 136: lms.v1.OnlineCount
+	(*OnlineUser)(nil),                // 137: lms.v1.OnlineUser
+	(*Overview)(nil),                  // 138: lms.v1.Overview
+	(*PayInfo)(nil),                   // 139: lms.v1.PayInfo
+	(*Payment)(nil),                   // 140: lms.v1.Payment
+	(*PaymentInput)(nil),              // 141: lms.v1.PaymentInput
+	(*PaymentSettings)(nil),           // 142: lms.v1.PaymentSettings
+	(*Payout)(nil),                    // 143: lms.v1.Payout
+	(*PayoutInput)(nil),               // 144: lms.v1.PayoutInput
+	(*PerformanceReport)(nil),         // 145: lms.v1.PerformanceReport
+	(*PermissionCatalog)(nil),         // 146: lms.v1.PermissionCatalog
+	(*PlayOption)(nil),                // 147: lms.v1.PlayOption
+	(*PlayQuestion)(nil),              // 148: lms.v1.PlayQuestion
+	(*PlaylistItem)(nil),              // 149: lms.v1.PlaylistItem
+	(*PresignInput)(nil),              // 150: lms.v1.PresignInput
+	(*Presigned)(nil),                 // 151: lms.v1.Presigned
+	(*PublicBatch)(nil),               // 152: lms.v1.PublicBatch
+	(*PublicCourse)(nil),              // 153: lms.v1.PublicCourse
+	(*PublicCourseDetail)(nil),        // 154: lms.v1.PublicCourseDetail
+	(*PublicLesson)(nil),              // 155: lms.v1.PublicLesson
+	(*PublicPost)(nil),                // 156: lms.v1.PublicPost
+	(*QuestionReview)(nil),            // 157: lms.v1.QuestionReview
+	(*Quiz)(nil),                      // 158: lms.v1.Quiz
+	(*QuizAnswer)(nil),                // 159: lms.v1.QuizAnswer
+	(*QuizAttemptRow)(nil),            // 160: lms.v1.QuizAttemptRow
+	(*QuizInput)(nil),                 // 161: lms.v1.QuizInput
+	(*QuizOption)(nil),                // 162: lms.v1.QuizOption
+	(*QuizOptionInput)(nil),           // 163: lms.v1.QuizOptionInput
+	(*QuizPlay)(nil),                  // 164: lms.v1.QuizPlay
+	(*QuizQuestion)(nil),              // 165: lms.v1.QuizQuestion
+	(*QuizQuestionInput)(nil),         // 166: lms.v1.QuizQuestionInput
+	(*QuizResult)(nil),                // 167: lms.v1.QuizResult
+	(*QuizSubmitInput)(nil),           // 168: lms.v1.QuizSubmitInput
+	(*ReasonInput)(nil),               // 169: lms.v1.ReasonInput
+	(*ReasonRow)(nil),                 // 170: lms.v1.ReasonRow
+	(*RecordingInput)(nil),            // 171: lms.v1.RecordingInput
+	(*Refund)(nil),                    // 172: lms.v1.Refund
+	(*RefundInput)(nil),               // 173: lms.v1.RefundInput
+	(*ReminderSettings)(nil),          // 174: lms.v1.ReminderSettings
+	(*ReportRange)(nil),               // 175: lms.v1.ReportRange
+	(*RequestLog)(nil),                // 176: lms.v1.RequestLog
+	(*ReviewInput)(nil),               // 177: lms.v1.ReviewInput
+	(*Role)(nil),                      // 178: lms.v1.Role
+	(*RoleInput)(nil),                 // 179: lms.v1.RoleInput
+	(*RoleRef)(nil),                   // 180: lms.v1.RoleRef
+	(*RosterRow)(nil),                 // 181: lms.v1.RosterRow
+	(*SalesCounts)(nil),               // 182: lms.v1.SalesCounts
+	(*SalesSettings)(nil),             // 183: lms.v1.SalesSettings
+	(*ServerOverview)(nil),            // 184: lms.v1.ServerOverview
+	(*ServerPoint)(nil),               // 185: lms.v1.ServerPoint
+	(*Settings)(nil),                  // 186: lms.v1.Settings
+	(*SettingsView)(nil),              // 187: lms.v1.SettingsView
+	(*SignupSettings)(nil),            // 188: lms.v1.SignupSettings
+	(*SiteInfo)(nil),                  // 189: lms.v1.SiteInfo
+	(*Slab)(nil),                      // 190: lms.v1.Slab
+	(*SourceRow)(nil),                 // 191: lms.v1.SourceRow
+	(*Staff)(nil),                     // 192: lms.v1.Staff
+	(*StaffInput)(nil),                // 193: lms.v1.StaffInput
+	(*Stage)(nil),                     // 194: lms.v1.Stage
+	(*StageInput)(nil),                // 195: lms.v1.StageInput
+	(*Student)(nil),                   // 196: lms.v1.Student
+	(*StudentDetail)(nil),             // 197: lms.v1.StudentDetail
+	(*StudentFeeAccount)(nil),         // 198: lms.v1.StudentFeeAccount
+	(*StudentFees)(nil),               // 199: lms.v1.StudentFees
+	(*StudentInput)(nil),              // 200: lms.v1.StudentInput
+	(*StudentPaymentInput)(nil),       // 201: lms.v1.StudentPaymentInput
+	(*Submission)(nil),                // 202: lms.v1.Submission
+	(*SubmissionDetail)(nil),          // 203: lms.v1.SubmissionDetail
+	(*SubmissionInput)(nil),           // 204: lms.v1.SubmissionInput
+	(*SubmissionItem)(nil),            // 205: lms.v1.SubmissionItem
+	(*SubmissionItemInput)(nil),       // 206: lms.v1.SubmissionItemInput
+	(*SubmissionRow)(nil),             // 207: lms.v1.SubmissionRow
+	(*SyncInput)(nil),                 // 208: lms.v1.SyncInput
+	(*SyncResult)(nil),                // 209: lms.v1.SyncResult
+	(*SyncStep)(nil),                  // 210: lms.v1.SyncStep
+	(*SystemInfo)(nil),                // 211: lms.v1.SystemInfo
+	(*TargetProgress)(nil),            // 212: lms.v1.TargetProgress
+	(*Task)(nil),                      // 213: lms.v1.Task
+	(*TaskBrief)(nil),                 // 214: lms.v1.TaskBrief
+	(*TaskInput)(nil),                 // 215: lms.v1.TaskInput
+	(*TaskPage)(nil),                  // 216: lms.v1.TaskPage
+	(*TaskRules)(nil),                 // 217: lms.v1.TaskRules
+	(*Team)(nil),                      // 218: lms.v1.Team
+	(*TeamInput)(nil),                 // 219: lms.v1.TeamInput
+	(*ThreadComment)(nil),             // 220: lms.v1.ThreadComment
+	(*TrafficStat)(nil),               // 221: lms.v1.TrafficStat
+	(*Upload)(nil),                    // 222: lms.v1.Upload
+	(*UploadSettings)(nil),            // 223: lms.v1.UploadSettings
+	(*Video)(nil),                     // 224: lms.v1.Video
+	(*VideoComment)(nil),              // 225: lms.v1.VideoComment
+	(*VideoCommentInput)(nil),         // 226: lms.v1.VideoCommentInput
+	(*VideoInput)(nil),                // 227: lms.v1.VideoInput
+	(*VideoLink)(nil),                 // 228: lms.v1.VideoLink
+	(*VideoLinkInput)(nil),            // 229: lms.v1.VideoLinkInput
+	(*VideoResource)(nil),             // 230: lms.v1.VideoResource
+	(*VideoResourcesInput)(nil),       // 231: lms.v1.VideoResourcesInput
+	(*WaBroadcast)(nil),               // 232: lms.v1.WaBroadcast
+	(*WaBroadcastInput)(nil),          // 233: lms.v1.WaBroadcastInput
+	(*WaConfig)(nil),                  // 234: lms.v1.WaConfig
+	(*WaConfigInput)(nil),             // 235: lms.v1.WaConfigInput
+	(*WaContact)(nil),                 // 236: lms.v1.WaContact
+	(*WaMessage)(nil),                 // 237: lms.v1.WaMessage
+	(*WaQuickReply)(nil),              // 238: lms.v1.WaQuickReply
+	(*WaQuickReplyInput)(nil),         // 239: lms.v1.WaQuickReplyInput
+	(*WaSendInput)(nil),               // 240: lms.v1.WaSendInput
+	(*WaTemplate)(nil),                // 241: lms.v1.WaTemplate
+	(*WaTemplateSend)(nil),            // 242: lms.v1.WaTemplateSend
+	(*WaThread)(nil),                  // 243: lms.v1.WaThread
+	(*WatchPage)(nil),                 // 244: lms.v1.WatchPage
+	nil,                               // 245: lms.v1.LeadList.StageCountsEntry
+	nil,                               // 246: lms.v1.Presigned.HeadersEntry
+	nil,                               // 247: lms.v1.Role.PermissionsEntry
+	nil,                               // 248: lms.v1.RoleInput.PermissionsEntry
+	(*timestamppb.Timestamp)(nil),     // 249: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),           // 250: google.protobuf.Struct
+	(*Person)(nil),                    // 251: lms.v1.Person
 }
 var file_lms_v1_types_proto_depIdxs = []int32{
-	245, // 0: lms.v1.ApiInfo.started_at:type_name -> google.protobuf.Timestamp
-	245, // 1: lms.v1.Admission.created_at:type_name -> google.protobuf.Timestamp
-	245, // 2: lms.v1.Admission.approved_at:type_name -> google.protobuf.Timestamp
+	249, // 0: lms.v1.ApiInfo.started_at:type_name -> google.protobuf.Timestamp
+	249, // 1: lms.v1.Admission.created_at:type_name -> google.protobuf.Timestamp
+	249, // 2: lms.v1.Admission.approved_at:type_name -> google.protobuf.Timestamp
 	2,   // 3: lms.v1.AdmissionDetail.admission:type_name -> lms.v1.Admission
 	3,   // 4: lms.v1.AdmissionDetail.course_lines:type_name -> lms.v1.AdmissionCourse
-	93,  // 5: lms.v1.AdmissionDetail.installments:type_name -> lms.v1.Installment
-	136, // 6: lms.v1.AdmissionDetail.payments:type_name -> lms.v1.Payment
-	168, // 7: lms.v1.AdmissionDetail.refunds:type_name -> lms.v1.Refund
+	94,  // 5: lms.v1.AdmissionDetail.installments:type_name -> lms.v1.Installment
+	140, // 6: lms.v1.AdmissionDetail.payments:type_name -> lms.v1.Payment
+	172, // 7: lms.v1.AdmissionDetail.refunds:type_name -> lms.v1.Refund
 	51,  // 8: lms.v1.AdmissionDetail.commission:type_name -> lms.v1.CommissionEntry
-	128, // 9: lms.v1.AdmissionInput.student:type_name -> lms.v1.NewStudentInput
-	79,  // 10: lms.v1.AdmissionInput.courses:type_name -> lms.v1.FeeLineInput
-	94,  // 11: lms.v1.AdmissionInput.installments:type_name -> lms.v1.InstallmentInput
-	95,  // 12: lms.v1.AdmissionInput.plan:type_name -> lms.v1.InstallmentPlan
-	137, // 13: lms.v1.AdmissionInput.advance:type_name -> lms.v1.PaymentInput
-	245, // 14: lms.v1.Announcement.created_at:type_name -> google.protobuf.Timestamp
+	132, // 9: lms.v1.AdmissionInput.student:type_name -> lms.v1.NewStudentInput
+	80,  // 10: lms.v1.AdmissionInput.courses:type_name -> lms.v1.FeeLineInput
+	95,  // 11: lms.v1.AdmissionInput.installments:type_name -> lms.v1.InstallmentInput
+	96,  // 12: lms.v1.AdmissionInput.plan:type_name -> lms.v1.InstallmentPlan
+	141, // 13: lms.v1.AdmissionInput.advance:type_name -> lms.v1.PaymentInput
+	249, // 14: lms.v1.Announcement.created_at:type_name -> google.protobuf.Timestamp
 	15,  // 15: lms.v1.AttendanceInput.records:type_name -> lms.v1.AttendanceMark
-	246, // 16: lms.v1.AuditEntry.data:type_name -> google.protobuf.Struct
-	245, // 17: lms.v1.AuditEntry.created_at:type_name -> google.protobuf.Timestamp
-	245, // 18: lms.v1.Batch.created_at:type_name -> google.protobuf.Timestamp
+	250, // 16: lms.v1.AuditEntry.data:type_name -> google.protobuf.Struct
+	249, // 17: lms.v1.AuditEntry.created_at:type_name -> google.protobuf.Timestamp
+	249, // 18: lms.v1.Batch.created_at:type_name -> google.protobuf.Timestamp
 	19,  // 19: lms.v1.BatchDetail.batch:type_name -> lms.v1.Batch
-	247, // 20: lms.v1.BatchDetail.mentors:type_name -> lms.v1.Person
+	251, // 20: lms.v1.BatchDetail.mentors:type_name -> lms.v1.Person
 	23,  // 21: lms.v1.BatchDetail.students:type_name -> lms.v1.BatchStudent
-	245, // 22: lms.v1.BlogPost.published_at:type_name -> google.protobuf.Timestamp
-	245, // 23: lms.v1.BlogPost.created_at:type_name -> google.protobuf.Timestamp
-	245, // 24: lms.v1.BlogPost.updated_at:type_name -> google.protobuf.Timestamp
-	246, // 25: lms.v1.CmsBlock.data:type_name -> google.protobuf.Struct
-	245, // 26: lms.v1.CmsBlock.updated_at:type_name -> google.protobuf.Timestamp
-	246, // 27: lms.v1.CmsInput.data:type_name -> google.protobuf.Struct
-	245, // 28: lms.v1.CallInput.started_at:type_name -> google.protobuf.Timestamp
-	245, // 29: lms.v1.Certificate.issued_at:type_name -> google.protobuf.Timestamp
-	245, // 30: lms.v1.Certificate.revoked_at:type_name -> google.protobuf.Timestamp
+	249, // 22: lms.v1.BlogPost.published_at:type_name -> google.protobuf.Timestamp
+	249, // 23: lms.v1.BlogPost.created_at:type_name -> google.protobuf.Timestamp
+	249, // 24: lms.v1.BlogPost.updated_at:type_name -> google.protobuf.Timestamp
+	250, // 25: lms.v1.CmsBlock.data:type_name -> google.protobuf.Struct
+	249, // 26: lms.v1.CmsBlock.updated_at:type_name -> google.protobuf.Timestamp
+	250, // 27: lms.v1.CmsInput.data:type_name -> google.protobuf.Struct
+	249, // 28: lms.v1.CallInput.started_at:type_name -> google.protobuf.Timestamp
+	249, // 29: lms.v1.Certificate.issued_at:type_name -> google.protobuf.Timestamp
+	249, // 30: lms.v1.Certificate.revoked_at:type_name -> google.protobuf.Timestamp
 	37,  // 31: lms.v1.CertificateTemplate.fields:type_name -> lms.v1.CertificateField
-	245, // 32: lms.v1.CertificateTemplate.created_at:type_name -> google.protobuf.Timestamp
-	245, // 33: lms.v1.CertificateTemplate.updated_at:type_name -> google.protobuf.Timestamp
+	249, // 32: lms.v1.CertificateTemplate.created_at:type_name -> google.protobuf.Timestamp
+	249, // 33: lms.v1.CertificateTemplate.updated_at:type_name -> google.protobuf.Timestamp
 	37,  // 34: lms.v1.CertificateTemplateInput.fields:type_name -> lms.v1.CertificateField
-	245, // 35: lms.v1.CertificateVerification.issued_at:type_name -> google.protobuf.Timestamp
-	245, // 36: lms.v1.ClassInput.starts_at:type_name -> google.protobuf.Timestamp
-	245, // 37: lms.v1.ClassInput.ends_at:type_name -> google.protobuf.Timestamp
-	245, // 38: lms.v1.ClassQr.expires_at:type_name -> google.protobuf.Timestamp
-	245, // 39: lms.v1.ClassSession.starts_at:type_name -> google.protobuf.Timestamp
-	245, // 40: lms.v1.ClassSession.ends_at:type_name -> google.protobuf.Timestamp
-	245, // 41: lms.v1.ClassSession.qr_expires_at:type_name -> google.protobuf.Timestamp
+	249, // 35: lms.v1.CertificateVerification.issued_at:type_name -> google.protobuf.Timestamp
+	249, // 36: lms.v1.ClassInput.starts_at:type_name -> google.protobuf.Timestamp
+	249, // 37: lms.v1.ClassInput.ends_at:type_name -> google.protobuf.Timestamp
+	249, // 38: lms.v1.ClassQr.expires_at:type_name -> google.protobuf.Timestamp
+	249, // 39: lms.v1.ClassSession.starts_at:type_name -> google.protobuf.Timestamp
+	249, // 40: lms.v1.ClassSession.ends_at:type_name -> google.protobuf.Timestamp
+	249, // 41: lms.v1.ClassSession.qr_expires_at:type_name -> google.protobuf.Timestamp
 	48,  // 42: lms.v1.CollectionsReport.rows:type_name -> lms.v1.CollectionRow
-	245, // 43: lms.v1.CommissionEntry.created_at:type_name -> google.protobuf.Timestamp
-	208, // 44: lms.v1.CommissionRow.target:type_name -> lms.v1.TargetProgress
+	249, // 43: lms.v1.CommissionEntry.created_at:type_name -> google.protobuf.Timestamp
+	212, // 44: lms.v1.CommissionRow.target:type_name -> lms.v1.TargetProgress
 	52,  // 45: lms.v1.CommissionSummary.rows:type_name -> lms.v1.CommissionRow
 	52,  // 46: lms.v1.CommissionSummary.totals:type_name -> lms.v1.CommissionRow
-	186, // 47: lms.v1.CommissionTarget.slabs:type_name -> lms.v1.Slab
-	186, // 48: lms.v1.CommissionTargetInput.slabs:type_name -> lms.v1.Slab
-	245, // 49: lms.v1.Counsellor.last_assigned_at:type_name -> google.protobuf.Timestamp
-	245, // 50: lms.v1.Counsellor.last_seen_at:type_name -> google.protobuf.Timestamp
-	247, // 51: lms.v1.Course.mentors:type_name -> lms.v1.Person
-	245, // 52: lms.v1.Course.created_at:type_name -> google.protobuf.Timestamp
-	245, // 53: lms.v1.Course.updated_at:type_name -> google.protobuf.Timestamp
-	245, // 54: lms.v1.DbTable.last_vacuum:type_name -> google.protobuf.Timestamp
-	69,  // 55: lms.v1.Dashboard.stats:type_name -> lms.v1.DashboardStats
-	122, // 56: lms.v1.Dashboard.courses:type_name -> lms.v1.MyCourse
-	127, // 57: lms.v1.Dashboard.next_tasks:type_name -> lms.v1.MyTask
-	113, // 58: lms.v1.Dashboard.upcoming_live:type_name -> lms.v1.LiveSession
+	190, // 47: lms.v1.CommissionTarget.slabs:type_name -> lms.v1.Slab
+	190, // 48: lms.v1.CommissionTargetInput.slabs:type_name -> lms.v1.Slab
+	249, // 49: lms.v1.Counsellor.last_assigned_at:type_name -> google.protobuf.Timestamp
+	249, // 50: lms.v1.Counsellor.last_seen_at:type_name -> google.protobuf.Timestamp
+	251, // 51: lms.v1.Course.mentors:type_name -> lms.v1.Person
+	249, // 52: lms.v1.Course.created_at:type_name -> google.protobuf.Timestamp
+	249, // 53: lms.v1.Course.updated_at:type_name -> google.protobuf.Timestamp
+	249, // 54: lms.v1.DbTable.last_vacuum:type_name -> google.protobuf.Timestamp
+	70,  // 55: lms.v1.Dashboard.stats:type_name -> lms.v1.DashboardStats
+	126, // 56: lms.v1.Dashboard.courses:type_name -> lms.v1.MyCourse
+	131, // 57: lms.v1.Dashboard.next_tasks:type_name -> lms.v1.MyTask
+	114, // 58: lms.v1.Dashboard.upcoming_live:type_name -> lms.v1.LiveSession
 	8,   // 59: lms.v1.Dashboard.announcements:type_name -> lms.v1.Announcement
-	245, // 60: lms.v1.DatabaseStats.started_at:type_name -> google.protobuf.Timestamp
-	64,  // 61: lms.v1.DatabaseStats.pool:type_name -> lms.v1.DbPool
-	67,  // 62: lms.v1.DatabaseStats.users:type_name -> lms.v1.DbUser
-	66,  // 63: lms.v1.DatabaseStats.tables:type_name -> lms.v1.DbTable
-	65,  // 64: lms.v1.DatabaseStats.running:type_name -> lms.v1.DbQuery
-	73,  // 65: lms.v1.DuesReport.rows:type_name -> lms.v1.DueRow
+	249, // 60: lms.v1.DatabaseStats.started_at:type_name -> google.protobuf.Timestamp
+	65,  // 61: lms.v1.DatabaseStats.pool:type_name -> lms.v1.DbPool
+	68,  // 62: lms.v1.DatabaseStats.users:type_name -> lms.v1.DbUser
+	67,  // 63: lms.v1.DatabaseStats.tables:type_name -> lms.v1.DbTable
+	66,  // 64: lms.v1.DatabaseStats.running:type_name -> lms.v1.DbQuery
+	74,  // 65: lms.v1.DuesReport.rows:type_name -> lms.v1.DueRow
 	7,   // 66: lms.v1.DuesReport.aging:type_name -> lms.v1.AgingBucket
-	245, // 67: lms.v1.Enrollment.enrolled_at:type_name -> google.protobuf.Timestamp
-	245, // 68: lms.v1.Enrollment.completed_at:type_name -> google.protobuf.Timestamp
+	249, // 67: lms.v1.Enrollment.enrolled_at:type_name -> google.protobuf.Timestamp
+	249, // 68: lms.v1.Enrollment.completed_at:type_name -> google.protobuf.Timestamp
 	3,   // 69: lms.v1.FeeQuote.lines:type_name -> lms.v1.AdmissionCourse
-	94,  // 70: lms.v1.FeeQuote.installments:type_name -> lms.v1.InstallmentInput
-	79,  // 71: lms.v1.FeeQuoteInput.courses:type_name -> lms.v1.FeeLineInput
-	95,  // 72: lms.v1.FeeQuoteInput.plan:type_name -> lms.v1.InstallmentPlan
-	245, // 73: lms.v1.FollowUp.due_at:type_name -> google.protobuf.Timestamp
-	245, // 74: lms.v1.FollowUp.done_at:type_name -> google.protobuf.Timestamp
-	245, // 75: lms.v1.FollowUp.created_at:type_name -> google.protobuf.Timestamp
-	245, // 76: lms.v1.FollowUpInput.due_at:type_name -> google.protobuf.Timestamp
-	85,  // 77: lms.v1.FunnelReport.stages:type_name -> lms.v1.FunnelStage
-	187, // 78: lms.v1.FunnelReport.sources:type_name -> lms.v1.SourceRow
-	166, // 79: lms.v1.FunnelReport.lost_reasons:type_name -> lms.v1.ReasonRow
-	86,  // 80: lms.v1.GstReport.months:type_name -> lms.v1.GstMonth
-	86,  // 81: lms.v1.GstReport.totals:type_name -> lms.v1.GstMonth
-	94,  // 82: lms.v1.InstallmentsInput.installments:type_name -> lms.v1.InstallmentInput
-	95,  // 83: lms.v1.InstallmentsInput.plan:type_name -> lms.v1.InstallmentPlan
-	245, // 84: lms.v1.Lead.assigned_at:type_name -> google.protobuf.Timestamp
-	245, // 85: lms.v1.Lead.sla_due_at:type_name -> google.protobuf.Timestamp
-	245, // 86: lms.v1.Lead.first_contacted_at:type_name -> google.protobuf.Timestamp
-	245, // 87: lms.v1.Lead.last_activity_at:type_name -> google.protobuf.Timestamp
-	245, // 88: lms.v1.Lead.next_follow_up_at:type_name -> google.protobuf.Timestamp
-	245, // 89: lms.v1.Lead.created_at:type_name -> google.protobuf.Timestamp
-	245, // 90: lms.v1.Lead.updated_at:type_name -> google.protobuf.Timestamp
-	246, // 91: lms.v1.LeadActivity.data:type_name -> google.protobuf.Struct
-	245, // 92: lms.v1.LeadActivity.created_at:type_name -> google.protobuf.Timestamp
-	98,  // 93: lms.v1.LeadCreated.lead:type_name -> lms.v1.Lead
-	98,  // 94: lms.v1.LeadDetail.lead:type_name -> lms.v1.Lead
-	99,  // 95: lms.v1.LeadDetail.activities:type_name -> lms.v1.LeadActivity
-	82,  // 96: lms.v1.LeadDetail.follow_ups:type_name -> lms.v1.FollowUp
-	232, // 97: lms.v1.LeadDetail.whatsapp:type_name -> lms.v1.WaContact
-	98,  // 98: lms.v1.LeadList.items:type_name -> lms.v1.Lead
-	241, // 99: lms.v1.LeadList.stage_counts:type_name -> lms.v1.LeadList.StageCountsEntry
-	109, // 100: lms.v1.LiveAttendanceInput.records:type_name -> lms.v1.LiveAttendanceMark
-	113, // 101: lms.v1.LiveDetail.session:type_name -> lms.v1.LiveSession
-	112, // 102: lms.v1.LiveDetail.roster:type_name -> lms.v1.LiveRosterRow
-	245, // 103: lms.v1.LiveInput.starts_at:type_name -> google.protobuf.Timestamp
-	245, // 104: lms.v1.LiveInput.ends_at:type_name -> google.protobuf.Timestamp
-	114, // 105: lms.v1.LiveInput.targets:type_name -> lms.v1.LiveTarget
-	245, // 106: lms.v1.LiveRosterRow.joined_at:type_name -> google.protobuf.Timestamp
-	245, // 107: lms.v1.LiveSession.starts_at:type_name -> google.protobuf.Timestamp
-	245, // 108: lms.v1.LiveSession.ends_at:type_name -> google.protobuf.Timestamp
-	245, // 109: lms.v1.LiveSession.last_synced_at:type_name -> google.protobuf.Timestamp
-	114, // 110: lms.v1.LiveSession.targets:type_name -> lms.v1.LiveTarget
-	245, // 111: lms.v1.ModerationComment.created_at:type_name -> google.protobuf.Timestamp
-	245, // 112: lms.v1.MyClassAttendance.starts_at:type_name -> google.protobuf.Timestamp
-	245, // 113: lms.v1.MyClassAttendance.marked_at:type_name -> google.protobuf.Timestamp
-	245, // 114: lms.v1.MyCourse.enrolled_at:type_name -> google.protobuf.Timestamp
-	122, // 115: lms.v1.MyCourseDetail.course:type_name -> lms.v1.MyCourse
-	247, // 116: lms.v1.MyCourseDetail.mentors:type_name -> lms.v1.Person
-	145, // 117: lms.v1.MyCourseDetail.playlist:type_name -> lms.v1.PlaylistItem
-	52,  // 118: lms.v1.MyEarnings.row:type_name -> lms.v1.CommissionRow
-	51,  // 119: lms.v1.MyEarnings.entries:type_name -> lms.v1.CommissionEntry
-	139, // 120: lms.v1.MyEarnings.payouts:type_name -> lms.v1.Payout
-	178, // 121: lms.v1.MySales.counts:type_name -> lms.v1.SalesCounts
-	208, // 122: lms.v1.MySales.target:type_name -> lms.v1.TargetProgress
-	245, // 123: lms.v1.MyTask.due_at:type_name -> google.protobuf.Timestamp
-	245, // 124: lms.v1.MyTask.submitted_at:type_name -> google.protobuf.Timestamp
-	245, // 125: lms.v1.Notification.read_at:type_name -> google.protobuf.Timestamp
-	245, // 126: lms.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
-	130, // 127: lms.v1.NotificationFeed.items:type_name -> lms.v1.Notification
-	245, // 128: lms.v1.OnlineUser.last_seen:type_name -> google.protobuf.Timestamp
-	59,  // 129: lms.v1.Overview.counts:type_name -> lms.v1.Counts
-	72,  // 130: lms.v1.Overview.daily:type_name -> lms.v1.DayPoint
-	63,  // 131: lms.v1.Overview.courses:type_name -> lms.v1.CourseStat
-	16,  // 132: lms.v1.Overview.attendance:type_name -> lms.v1.AttendanceStat
-	245, // 133: lms.v1.Payment.approved_at:type_name -> google.protobuf.Timestamp
-	245, // 134: lms.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
-	245, // 135: lms.v1.Payout.created_at:type_name -> google.protobuf.Timestamp
-	58,  // 136: lms.v1.PerformanceReport.rows:type_name -> lms.v1.CounsellorPerformance
-	119, // 137: lms.v1.PermissionCatalog.modules:type_name -> lms.v1.ModuleDef
-	143, // 138: lms.v1.PlayQuestion.options:type_name -> lms.v1.PlayOption
-	218, // 139: lms.v1.Presigned.upload:type_name -> lms.v1.Upload
-	242, // 140: lms.v1.Presigned.headers:type_name -> lms.v1.Presigned.HeadersEntry
-	149, // 141: lms.v1.PublicCourseDetail.course:type_name -> lms.v1.PublicCourse
-	151, // 142: lms.v1.PublicCourseDetail.lessons:type_name -> lms.v1.PublicLesson
-	247, // 143: lms.v1.PublicCourseDetail.mentors:type_name -> lms.v1.Person
-	148, // 144: lms.v1.PublicCourseDetail.batches:type_name -> lms.v1.PublicBatch
-	245, // 145: lms.v1.PublicPost.published_at:type_name -> google.protobuf.Timestamp
-	161, // 146: lms.v1.Quiz.questions:type_name -> lms.v1.QuizQuestion
-	245, // 147: lms.v1.QuizAttemptRow.started_at:type_name -> google.protobuf.Timestamp
-	245, // 148: lms.v1.QuizAttemptRow.submitted_at:type_name -> google.protobuf.Timestamp
-	162, // 149: lms.v1.QuizInput.questions:type_name -> lms.v1.QuizQuestionInput
-	245, // 150: lms.v1.QuizPlay.started_at:type_name -> google.protobuf.Timestamp
-	245, // 151: lms.v1.QuizPlay.deadline:type_name -> google.protobuf.Timestamp
-	144, // 152: lms.v1.QuizPlay.questions:type_name -> lms.v1.PlayQuestion
-	158, // 153: lms.v1.QuizQuestion.options:type_name -> lms.v1.QuizOption
-	159, // 154: lms.v1.QuizQuestionInput.options:type_name -> lms.v1.QuizOptionInput
-	153, // 155: lms.v1.QuizResult.review:type_name -> lms.v1.QuestionReview
-	155, // 156: lms.v1.QuizSubmitInput.answers:type_name -> lms.v1.QuizAnswer
-	245, // 157: lms.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
-	245, // 158: lms.v1.RequestLog.at:type_name -> google.protobuf.Timestamp
-	243, // 159: lms.v1.Role.permissions:type_name -> lms.v1.Role.PermissionsEntry
-	244, // 160: lms.v1.RoleInput.permissions:type_name -> lms.v1.RoleInput.PermissionsEntry
-	245, // 161: lms.v1.RosterRow.marked_at:type_name -> google.protobuf.Timestamp
-	31,  // 162: lms.v1.SalesSettings.business:type_name -> lms.v1.BusinessSettings
-	138, // 163: lms.v1.SalesSettings.payments:type_name -> lms.v1.PaymentSettings
-	34,  // 164: lms.v1.SalesSettings.crm:type_name -> lms.v1.CrmSettings
-	170, // 165: lms.v1.SalesSettings.reminders:type_name -> lms.v1.ReminderSettings
-	207, // 166: lms.v1.ServerOverview.system:type_name -> lms.v1.SystemInfo
-	1,   // 167: lms.v1.ServerOverview.api:type_name -> lms.v1.ApiInfo
-	217, // 168: lms.v1.ServerOverview.traffic:type_name -> lms.v1.TrafficStat
-	217, // 169: lms.v1.ServerOverview.recent:type_name -> lms.v1.TrafficStat
-	132, // 170: lms.v1.ServerOverview.online:type_name -> lms.v1.OnlineCount
-	70,  // 171: lms.v1.ServerOverview.database:type_name -> lms.v1.DatabaseBrief
-	181, // 172: lms.v1.ServerOverview.points:type_name -> lms.v1.ServerPoint
-	245, // 173: lms.v1.ServerPoint.at:type_name -> google.protobuf.Timestamp
-	28,  // 174: lms.v1.Settings.branding:type_name -> lms.v1.Branding
-	88,  // 175: lms.v1.Settings.google:type_name -> lms.v1.GoogleSettings
-	219, // 176: lms.v1.Settings.uploads:type_name -> lms.v1.UploadSettings
-	184, // 177: lms.v1.Settings.signup:type_name -> lms.v1.SignupSettings
-	182, // 178: lms.v1.SettingsView.settings:type_name -> lms.v1.Settings
-	89,  // 179: lms.v1.SettingsView.google_status:type_name -> lms.v1.GoogleStatus
-	28,  // 180: lms.v1.SiteInfo.branding:type_name -> lms.v1.Branding
-	246, // 181: lms.v1.SiteInfo.blocks:type_name -> google.protobuf.Struct
-	245, // 182: lms.v1.Staff.last_login_at:type_name -> google.protobuf.Timestamp
-	245, // 183: lms.v1.Staff.created_at:type_name -> google.protobuf.Timestamp
-	176, // 184: lms.v1.Staff.roles:type_name -> lms.v1.RoleRef
-	245, // 185: lms.v1.Student.last_login_at:type_name -> google.protobuf.Timestamp
-	245, // 186: lms.v1.Student.created_at:type_name -> google.protobuf.Timestamp
-	192, // 187: lms.v1.StudentDetail.student:type_name -> lms.v1.Student
-	77,  // 188: lms.v1.StudentDetail.enrollments:type_name -> lms.v1.Enrollment
-	2,   // 189: lms.v1.StudentFeeAccount.admission:type_name -> lms.v1.Admission
-	93,  // 190: lms.v1.StudentFeeAccount.installments:type_name -> lms.v1.Installment
-	136, // 191: lms.v1.StudentFeeAccount.payments:type_name -> lms.v1.Payment
-	194, // 192: lms.v1.StudentFees.accounts:type_name -> lms.v1.StudentFeeAccount
-	135, // 193: lms.v1.StudentFees.pay:type_name -> lms.v1.PayInfo
-	76,  // 194: lms.v1.StudentInput.enrollments:type_name -> lms.v1.EnrollInput
-	245, // 195: lms.v1.Submission.reviewed_at:type_name -> google.protobuf.Timestamp
-	245, // 196: lms.v1.Submission.created_at:type_name -> google.protobuf.Timestamp
-	201, // 197: lms.v1.Submission.items:type_name -> lms.v1.SubmissionItem
-	210, // 198: lms.v1.SubmissionDetail.task:type_name -> lms.v1.TaskBrief
-	247, // 199: lms.v1.SubmissionDetail.student:type_name -> lms.v1.Person
-	198, // 200: lms.v1.SubmissionDetail.current:type_name -> lms.v1.Submission
-	198, // 201: lms.v1.SubmissionDetail.history:type_name -> lms.v1.Submission
-	216, // 202: lms.v1.SubmissionDetail.comments:type_name -> lms.v1.ThreadComment
-	202, // 203: lms.v1.SubmissionInput.items:type_name -> lms.v1.SubmissionItemInput
-	245, // 204: lms.v1.SubmissionRow.created_at:type_name -> google.protobuf.Timestamp
-	245, // 205: lms.v1.SubmissionRow.reviewed_at:type_name -> google.protobuf.Timestamp
-	206, // 206: lms.v1.SyncResult.calendar:type_name -> lms.v1.SyncStep
-	206, // 207: lms.v1.SyncResult.attendance:type_name -> lms.v1.SyncStep
-	206, // 208: lms.v1.SyncResult.recording:type_name -> lms.v1.SyncStep
-	113, // 209: lms.v1.SyncResult.session:type_name -> lms.v1.LiveSession
-	245, // 210: lms.v1.SystemInfo.boot_time:type_name -> google.protobuf.Timestamp
-	245, // 211: lms.v1.SystemInfo.sampled_at:type_name -> google.protobuf.Timestamp
-	186, // 212: lms.v1.TargetProgress.next_slab:type_name -> lms.v1.Slab
-	245, // 213: lms.v1.Task.due_at:type_name -> google.protobuf.Timestamp
-	245, // 214: lms.v1.TaskBrief.due_at:type_name -> google.protobuf.Timestamp
-	245, // 215: lms.v1.TaskInput.due_at:type_name -> google.protobuf.Timestamp
-	210, // 216: lms.v1.TaskPage.task:type_name -> lms.v1.TaskBrief
-	213, // 217: lms.v1.TaskPage.rules:type_name -> lms.v1.TaskRules
-	198, // 218: lms.v1.TaskPage.attempts:type_name -> lms.v1.Submission
-	216, // 219: lms.v1.TaskPage.comments:type_name -> lms.v1.ThreadComment
-	245, // 220: lms.v1.Team.created_at:type_name -> google.protobuf.Timestamp
-	13,  // 221: lms.v1.ThreadComment.attachment:type_name -> lms.v1.Attachment
-	245, // 222: lms.v1.ThreadComment.created_at:type_name -> google.protobuf.Timestamp
-	209, // 223: lms.v1.Video.tasks:type_name -> lms.v1.Task
-	226, // 224: lms.v1.Video.resources:type_name -> lms.v1.VideoResource
-	245, // 225: lms.v1.VideoComment.created_at:type_name -> google.protobuf.Timestamp
-	221, // 226: lms.v1.VideoComment.replies:type_name -> lms.v1.VideoComment
-	226, // 227: lms.v1.VideoResourcesInput.resources:type_name -> lms.v1.VideoResource
-	29,  // 228: lms.v1.WaBroadcast.audience:type_name -> lms.v1.BroadcastAudience
-	245, // 229: lms.v1.WaBroadcast.created_at:type_name -> google.protobuf.Timestamp
-	245, // 230: lms.v1.WaBroadcast.finished_at:type_name -> google.protobuf.Timestamp
-	29,  // 231: lms.v1.WaBroadcastInput.audience:type_name -> lms.v1.BroadcastAudience
-	245, // 232: lms.v1.WaContact.last_inbound_at:type_name -> google.protobuf.Timestamp
-	245, // 233: lms.v1.WaContact.last_message_at:type_name -> google.protobuf.Timestamp
-	245, // 234: lms.v1.WaMessage.created_at:type_name -> google.protobuf.Timestamp
-	238, // 235: lms.v1.WaSendInput.template:type_name -> lms.v1.WaTemplateSend
-	245, // 236: lms.v1.WaTemplate.synced_at:type_name -> google.protobuf.Timestamp
-	232, // 237: lms.v1.WaThread.contact:type_name -> lms.v1.WaContact
-	233, // 238: lms.v1.WaThread.messages:type_name -> lms.v1.WaMessage
-	220, // 239: lms.v1.WatchPage.video:type_name -> lms.v1.Video
-	145, // 240: lms.v1.WatchPage.playlist:type_name -> lms.v1.PlaylistItem
-	127, // 241: lms.v1.WatchPage.tasks:type_name -> lms.v1.MyTask
-	125, // 242: lms.v1.WatchPage.quizzes:type_name -> lms.v1.MyQuiz
-	0,   // 243: lms.v1.Role.PermissionsEntry.value:type_name -> lms.v1.StringList
-	0,   // 244: lms.v1.RoleInput.PermissionsEntry.value:type_name -> lms.v1.StringList
-	245, // [245:245] is the sub-list for method output_type
-	245, // [245:245] is the sub-list for method input_type
-	245, // [245:245] is the sub-list for extension type_name
-	245, // [245:245] is the sub-list for extension extendee
-	0,   // [0:245] is the sub-list for field type_name
+	95,  // 70: lms.v1.FeeQuote.installments:type_name -> lms.v1.InstallmentInput
+	80,  // 71: lms.v1.FeeQuoteInput.courses:type_name -> lms.v1.FeeLineInput
+	96,  // 72: lms.v1.FeeQuoteInput.plan:type_name -> lms.v1.InstallmentPlan
+	249, // 73: lms.v1.FollowUp.due_at:type_name -> google.protobuf.Timestamp
+	249, // 74: lms.v1.FollowUp.done_at:type_name -> google.protobuf.Timestamp
+	249, // 75: lms.v1.FollowUp.created_at:type_name -> google.protobuf.Timestamp
+	249, // 76: lms.v1.FollowUpInput.due_at:type_name -> google.protobuf.Timestamp
+	86,  // 77: lms.v1.FunnelReport.stages:type_name -> lms.v1.FunnelStage
+	191, // 78: lms.v1.FunnelReport.sources:type_name -> lms.v1.SourceRow
+	170, // 79: lms.v1.FunnelReport.lost_reasons:type_name -> lms.v1.ReasonRow
+	87,  // 80: lms.v1.GstReport.months:type_name -> lms.v1.GstMonth
+	87,  // 81: lms.v1.GstReport.totals:type_name -> lms.v1.GstMonth
+	95,  // 82: lms.v1.InstallmentsInput.installments:type_name -> lms.v1.InstallmentInput
+	96,  // 83: lms.v1.InstallmentsInput.plan:type_name -> lms.v1.InstallmentPlan
+	249, // 84: lms.v1.Lead.assigned_at:type_name -> google.protobuf.Timestamp
+	249, // 85: lms.v1.Lead.sla_due_at:type_name -> google.protobuf.Timestamp
+	249, // 86: lms.v1.Lead.first_contacted_at:type_name -> google.protobuf.Timestamp
+	249, // 87: lms.v1.Lead.last_activity_at:type_name -> google.protobuf.Timestamp
+	249, // 88: lms.v1.Lead.next_follow_up_at:type_name -> google.protobuf.Timestamp
+	249, // 89: lms.v1.Lead.created_at:type_name -> google.protobuf.Timestamp
+	249, // 90: lms.v1.Lead.updated_at:type_name -> google.protobuf.Timestamp
+	250, // 91: lms.v1.LeadActivity.data:type_name -> google.protobuf.Struct
+	249, // 92: lms.v1.LeadActivity.created_at:type_name -> google.protobuf.Timestamp
+	99,  // 93: lms.v1.LeadCreated.lead:type_name -> lms.v1.Lead
+	99,  // 94: lms.v1.LeadDetail.lead:type_name -> lms.v1.Lead
+	100, // 95: lms.v1.LeadDetail.activities:type_name -> lms.v1.LeadActivity
+	83,  // 96: lms.v1.LeadDetail.follow_ups:type_name -> lms.v1.FollowUp
+	236, // 97: lms.v1.LeadDetail.whatsapp:type_name -> lms.v1.WaContact
+	99,  // 98: lms.v1.LeadList.items:type_name -> lms.v1.Lead
+	245, // 99: lms.v1.LeadList.stage_counts:type_name -> lms.v1.LeadList.StageCountsEntry
+	110, // 100: lms.v1.LiveAttendanceInput.records:type_name -> lms.v1.LiveAttendanceMark
+	114, // 101: lms.v1.LiveDetail.session:type_name -> lms.v1.LiveSession
+	113, // 102: lms.v1.LiveDetail.roster:type_name -> lms.v1.LiveRosterRow
+	249, // 103: lms.v1.LiveInput.starts_at:type_name -> google.protobuf.Timestamp
+	249, // 104: lms.v1.LiveInput.ends_at:type_name -> google.protobuf.Timestamp
+	115, // 105: lms.v1.LiveInput.targets:type_name -> lms.v1.LiveTarget
+	249, // 106: lms.v1.LiveRosterRow.joined_at:type_name -> google.protobuf.Timestamp
+	249, // 107: lms.v1.LiveSession.starts_at:type_name -> google.protobuf.Timestamp
+	249, // 108: lms.v1.LiveSession.ends_at:type_name -> google.protobuf.Timestamp
+	249, // 109: lms.v1.LiveSession.last_synced_at:type_name -> google.protobuf.Timestamp
+	115, // 110: lms.v1.LiveSession.targets:type_name -> lms.v1.LiveTarget
+	249, // 111: lms.v1.ModerationComment.created_at:type_name -> google.protobuf.Timestamp
+	64,  // 112: lms.v1.MsAgentStudent.courses:type_name -> lms.v1.CourseTitle
+	249, // 113: lms.v1.MsAgentStudent.locked_at:type_name -> google.protobuf.Timestamp
+	249, // 114: lms.v1.MsAgentStudent.last_push_at:type_name -> google.protobuf.Timestamp
+	249, // 115: lms.v1.MsAgentStudent.reviewed_at:type_name -> google.protobuf.Timestamp
+	249, // 116: lms.v1.MsAgentStudent.created_at:type_name -> google.protobuf.Timestamp
+	249, // 117: lms.v1.MyClassAttendance.starts_at:type_name -> google.protobuf.Timestamp
+	249, // 118: lms.v1.MyClassAttendance.marked_at:type_name -> google.protobuf.Timestamp
+	249, // 119: lms.v1.MyCourse.enrolled_at:type_name -> google.protobuf.Timestamp
+	126, // 120: lms.v1.MyCourseDetail.course:type_name -> lms.v1.MyCourse
+	251, // 121: lms.v1.MyCourseDetail.mentors:type_name -> lms.v1.Person
+	149, // 122: lms.v1.MyCourseDetail.playlist:type_name -> lms.v1.PlaylistItem
+	52,  // 123: lms.v1.MyEarnings.row:type_name -> lms.v1.CommissionRow
+	51,  // 124: lms.v1.MyEarnings.entries:type_name -> lms.v1.CommissionEntry
+	143, // 125: lms.v1.MyEarnings.payouts:type_name -> lms.v1.Payout
+	182, // 126: lms.v1.MySales.counts:type_name -> lms.v1.SalesCounts
+	212, // 127: lms.v1.MySales.target:type_name -> lms.v1.TargetProgress
+	249, // 128: lms.v1.MyTask.due_at:type_name -> google.protobuf.Timestamp
+	249, // 129: lms.v1.MyTask.submitted_at:type_name -> google.protobuf.Timestamp
+	249, // 130: lms.v1.Notification.read_at:type_name -> google.protobuf.Timestamp
+	249, // 131: lms.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
+	134, // 132: lms.v1.NotificationFeed.items:type_name -> lms.v1.Notification
+	249, // 133: lms.v1.OnlineUser.last_seen:type_name -> google.protobuf.Timestamp
+	59,  // 134: lms.v1.Overview.counts:type_name -> lms.v1.Counts
+	73,  // 135: lms.v1.Overview.daily:type_name -> lms.v1.DayPoint
+	63,  // 136: lms.v1.Overview.courses:type_name -> lms.v1.CourseStat
+	16,  // 137: lms.v1.Overview.attendance:type_name -> lms.v1.AttendanceStat
+	249, // 138: lms.v1.Payment.approved_at:type_name -> google.protobuf.Timestamp
+	249, // 139: lms.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
+	249, // 140: lms.v1.Payout.created_at:type_name -> google.protobuf.Timestamp
+	58,  // 141: lms.v1.PerformanceReport.rows:type_name -> lms.v1.CounsellorPerformance
+	120, // 142: lms.v1.PermissionCatalog.modules:type_name -> lms.v1.ModuleDef
+	147, // 143: lms.v1.PlayQuestion.options:type_name -> lms.v1.PlayOption
+	222, // 144: lms.v1.Presigned.upload:type_name -> lms.v1.Upload
+	246, // 145: lms.v1.Presigned.headers:type_name -> lms.v1.Presigned.HeadersEntry
+	153, // 146: lms.v1.PublicCourseDetail.course:type_name -> lms.v1.PublicCourse
+	155, // 147: lms.v1.PublicCourseDetail.lessons:type_name -> lms.v1.PublicLesson
+	251, // 148: lms.v1.PublicCourseDetail.mentors:type_name -> lms.v1.Person
+	152, // 149: lms.v1.PublicCourseDetail.batches:type_name -> lms.v1.PublicBatch
+	249, // 150: lms.v1.PublicPost.published_at:type_name -> google.protobuf.Timestamp
+	165, // 151: lms.v1.Quiz.questions:type_name -> lms.v1.QuizQuestion
+	249, // 152: lms.v1.QuizAttemptRow.started_at:type_name -> google.protobuf.Timestamp
+	249, // 153: lms.v1.QuizAttemptRow.submitted_at:type_name -> google.protobuf.Timestamp
+	166, // 154: lms.v1.QuizInput.questions:type_name -> lms.v1.QuizQuestionInput
+	249, // 155: lms.v1.QuizPlay.started_at:type_name -> google.protobuf.Timestamp
+	249, // 156: lms.v1.QuizPlay.deadline:type_name -> google.protobuf.Timestamp
+	148, // 157: lms.v1.QuizPlay.questions:type_name -> lms.v1.PlayQuestion
+	162, // 158: lms.v1.QuizQuestion.options:type_name -> lms.v1.QuizOption
+	163, // 159: lms.v1.QuizQuestionInput.options:type_name -> lms.v1.QuizOptionInput
+	157, // 160: lms.v1.QuizResult.review:type_name -> lms.v1.QuestionReview
+	159, // 161: lms.v1.QuizSubmitInput.answers:type_name -> lms.v1.QuizAnswer
+	249, // 162: lms.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
+	249, // 163: lms.v1.RequestLog.at:type_name -> google.protobuf.Timestamp
+	247, // 164: lms.v1.Role.permissions:type_name -> lms.v1.Role.PermissionsEntry
+	248, // 165: lms.v1.RoleInput.permissions:type_name -> lms.v1.RoleInput.PermissionsEntry
+	249, // 166: lms.v1.RosterRow.marked_at:type_name -> google.protobuf.Timestamp
+	31,  // 167: lms.v1.SalesSettings.business:type_name -> lms.v1.BusinessSettings
+	142, // 168: lms.v1.SalesSettings.payments:type_name -> lms.v1.PaymentSettings
+	34,  // 169: lms.v1.SalesSettings.crm:type_name -> lms.v1.CrmSettings
+	174, // 170: lms.v1.SalesSettings.reminders:type_name -> lms.v1.ReminderSettings
+	211, // 171: lms.v1.ServerOverview.system:type_name -> lms.v1.SystemInfo
+	1,   // 172: lms.v1.ServerOverview.api:type_name -> lms.v1.ApiInfo
+	221, // 173: lms.v1.ServerOverview.traffic:type_name -> lms.v1.TrafficStat
+	221, // 174: lms.v1.ServerOverview.recent:type_name -> lms.v1.TrafficStat
+	136, // 175: lms.v1.ServerOverview.online:type_name -> lms.v1.OnlineCount
+	71,  // 176: lms.v1.ServerOverview.database:type_name -> lms.v1.DatabaseBrief
+	185, // 177: lms.v1.ServerOverview.points:type_name -> lms.v1.ServerPoint
+	249, // 178: lms.v1.ServerPoint.at:type_name -> google.protobuf.Timestamp
+	28,  // 179: lms.v1.Settings.branding:type_name -> lms.v1.Branding
+	89,  // 180: lms.v1.Settings.google:type_name -> lms.v1.GoogleSettings
+	223, // 181: lms.v1.Settings.uploads:type_name -> lms.v1.UploadSettings
+	188, // 182: lms.v1.Settings.signup:type_name -> lms.v1.SignupSettings
+	186, // 183: lms.v1.SettingsView.settings:type_name -> lms.v1.Settings
+	90,  // 184: lms.v1.SettingsView.google_status:type_name -> lms.v1.GoogleStatus
+	28,  // 185: lms.v1.SiteInfo.branding:type_name -> lms.v1.Branding
+	250, // 186: lms.v1.SiteInfo.blocks:type_name -> google.protobuf.Struct
+	249, // 187: lms.v1.Staff.last_login_at:type_name -> google.protobuf.Timestamp
+	249, // 188: lms.v1.Staff.created_at:type_name -> google.protobuf.Timestamp
+	180, // 189: lms.v1.Staff.roles:type_name -> lms.v1.RoleRef
+	249, // 190: lms.v1.Student.last_login_at:type_name -> google.protobuf.Timestamp
+	249, // 191: lms.v1.Student.created_at:type_name -> google.protobuf.Timestamp
+	196, // 192: lms.v1.StudentDetail.student:type_name -> lms.v1.Student
+	78,  // 193: lms.v1.StudentDetail.enrollments:type_name -> lms.v1.Enrollment
+	2,   // 194: lms.v1.StudentFeeAccount.admission:type_name -> lms.v1.Admission
+	94,  // 195: lms.v1.StudentFeeAccount.installments:type_name -> lms.v1.Installment
+	140, // 196: lms.v1.StudentFeeAccount.payments:type_name -> lms.v1.Payment
+	198, // 197: lms.v1.StudentFees.accounts:type_name -> lms.v1.StudentFeeAccount
+	139, // 198: lms.v1.StudentFees.pay:type_name -> lms.v1.PayInfo
+	77,  // 199: lms.v1.StudentInput.enrollments:type_name -> lms.v1.EnrollInput
+	249, // 200: lms.v1.Submission.reviewed_at:type_name -> google.protobuf.Timestamp
+	249, // 201: lms.v1.Submission.created_at:type_name -> google.protobuf.Timestamp
+	205, // 202: lms.v1.Submission.items:type_name -> lms.v1.SubmissionItem
+	214, // 203: lms.v1.SubmissionDetail.task:type_name -> lms.v1.TaskBrief
+	251, // 204: lms.v1.SubmissionDetail.student:type_name -> lms.v1.Person
+	202, // 205: lms.v1.SubmissionDetail.current:type_name -> lms.v1.Submission
+	202, // 206: lms.v1.SubmissionDetail.history:type_name -> lms.v1.Submission
+	220, // 207: lms.v1.SubmissionDetail.comments:type_name -> lms.v1.ThreadComment
+	206, // 208: lms.v1.SubmissionInput.items:type_name -> lms.v1.SubmissionItemInput
+	249, // 209: lms.v1.SubmissionRow.created_at:type_name -> google.protobuf.Timestamp
+	249, // 210: lms.v1.SubmissionRow.reviewed_at:type_name -> google.protobuf.Timestamp
+	210, // 211: lms.v1.SyncResult.calendar:type_name -> lms.v1.SyncStep
+	210, // 212: lms.v1.SyncResult.attendance:type_name -> lms.v1.SyncStep
+	210, // 213: lms.v1.SyncResult.recording:type_name -> lms.v1.SyncStep
+	114, // 214: lms.v1.SyncResult.session:type_name -> lms.v1.LiveSession
+	249, // 215: lms.v1.SystemInfo.boot_time:type_name -> google.protobuf.Timestamp
+	249, // 216: lms.v1.SystemInfo.sampled_at:type_name -> google.protobuf.Timestamp
+	190, // 217: lms.v1.TargetProgress.next_slab:type_name -> lms.v1.Slab
+	249, // 218: lms.v1.Task.due_at:type_name -> google.protobuf.Timestamp
+	249, // 219: lms.v1.TaskBrief.due_at:type_name -> google.protobuf.Timestamp
+	249, // 220: lms.v1.TaskInput.due_at:type_name -> google.protobuf.Timestamp
+	214, // 221: lms.v1.TaskPage.task:type_name -> lms.v1.TaskBrief
+	217, // 222: lms.v1.TaskPage.rules:type_name -> lms.v1.TaskRules
+	202, // 223: lms.v1.TaskPage.attempts:type_name -> lms.v1.Submission
+	220, // 224: lms.v1.TaskPage.comments:type_name -> lms.v1.ThreadComment
+	249, // 225: lms.v1.Team.created_at:type_name -> google.protobuf.Timestamp
+	13,  // 226: lms.v1.ThreadComment.attachment:type_name -> lms.v1.Attachment
+	249, // 227: lms.v1.ThreadComment.created_at:type_name -> google.protobuf.Timestamp
+	213, // 228: lms.v1.Video.tasks:type_name -> lms.v1.Task
+	230, // 229: lms.v1.Video.resources:type_name -> lms.v1.VideoResource
+	249, // 230: lms.v1.VideoComment.created_at:type_name -> google.protobuf.Timestamp
+	225, // 231: lms.v1.VideoComment.replies:type_name -> lms.v1.VideoComment
+	230, // 232: lms.v1.VideoResourcesInput.resources:type_name -> lms.v1.VideoResource
+	29,  // 233: lms.v1.WaBroadcast.audience:type_name -> lms.v1.BroadcastAudience
+	249, // 234: lms.v1.WaBroadcast.created_at:type_name -> google.protobuf.Timestamp
+	249, // 235: lms.v1.WaBroadcast.finished_at:type_name -> google.protobuf.Timestamp
+	29,  // 236: lms.v1.WaBroadcastInput.audience:type_name -> lms.v1.BroadcastAudience
+	249, // 237: lms.v1.WaContact.last_inbound_at:type_name -> google.protobuf.Timestamp
+	249, // 238: lms.v1.WaContact.last_message_at:type_name -> google.protobuf.Timestamp
+	249, // 239: lms.v1.WaMessage.created_at:type_name -> google.protobuf.Timestamp
+	242, // 240: lms.v1.WaSendInput.template:type_name -> lms.v1.WaTemplateSend
+	249, // 241: lms.v1.WaTemplate.synced_at:type_name -> google.protobuf.Timestamp
+	236, // 242: lms.v1.WaThread.contact:type_name -> lms.v1.WaContact
+	237, // 243: lms.v1.WaThread.messages:type_name -> lms.v1.WaMessage
+	224, // 244: lms.v1.WatchPage.video:type_name -> lms.v1.Video
+	149, // 245: lms.v1.WatchPage.playlist:type_name -> lms.v1.PlaylistItem
+	131, // 246: lms.v1.WatchPage.tasks:type_name -> lms.v1.MyTask
+	129, // 247: lms.v1.WatchPage.quizzes:type_name -> lms.v1.MyQuiz
+	0,   // 248: lms.v1.Role.PermissionsEntry.value:type_name -> lms.v1.StringList
+	0,   // 249: lms.v1.RoleInput.PermissionsEntry.value:type_name -> lms.v1.StringList
+	250, // [250:250] is the sub-list for method output_type
+	250, // [250:250] is the sub-list for method input_type
+	250, // [250:250] is the sub-list for extension type_name
+	250, // [250:250] is the sub-list for extension extendee
+	0,   // [0:250] is the sub-list for field type_name
 }
 
 func init() { file_lms_v1_types_proto_init() }
@@ -24119,43 +24651,44 @@ func file_lms_v1_types_proto_init() {
 	file_lms_v1_types_proto_msgTypes[57].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[60].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[61].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[76].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[77].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[78].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[79].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[82].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[91].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[98].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[80].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[83].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[92].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[99].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[100].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[103].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[101].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[104].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[107].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[111].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[113].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[118].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[122].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[105].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[108].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[112].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[114].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[119].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[124].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[126].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[127].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[137].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[172].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[173].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[198].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[201].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[130].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[131].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[141].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[176].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[177].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[202].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[203].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[221].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[222].OneofWrappers = []any{}
-	file_lms_v1_types_proto_msgTypes[232].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[205].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[206].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[207].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[225].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[226].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[236].OneofWrappers = []any{}
 	file_lms_v1_types_proto_msgTypes[240].OneofWrappers = []any{}
+	file_lms_v1_types_proto_msgTypes[244].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_lms_v1_types_proto_rawDesc), len(file_lms_v1_types_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   245,
+			NumMessages:   249,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

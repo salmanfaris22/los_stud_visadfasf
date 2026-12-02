@@ -121,7 +121,7 @@ INSERT INTO courses (slug, title, subtitle, description, thumbnail_url, level, l
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
         $11, $12, $13, $14, $15,
         $16, $17, $18)
-RETURNING id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text
+RETURNING id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text, ms_agent_listed
 `
 
 type CreateCourseParams struct {
@@ -189,6 +189,7 @@ func (q *Queries) CreateCourse(ctx context.Context, arg CreateCourseParams) (Cou
 		&i.CertificateEnabled,
 		&i.CertificateTemplateID,
 		&i.CertificateText,
+		&i.MsAgentListed,
 	)
 	return i, err
 }
@@ -324,7 +325,7 @@ func (q *Queries) DeleteVideo(ctx context.Context, id uuid.UUID) error {
 }
 
 const getCourse = `-- name: GetCourse :one
-SELECT id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text FROM courses WHERE id = $1
+SELECT id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text, ms_agent_listed FROM courses WHERE id = $1
 `
 
 func (q *Queries) GetCourse(ctx context.Context, id uuid.UUID) (Course, error) {
@@ -352,12 +353,13 @@ func (q *Queries) GetCourse(ctx context.Context, id uuid.UUID) (Course, error) {
 		&i.CertificateEnabled,
 		&i.CertificateTemplateID,
 		&i.CertificateText,
+		&i.MsAgentListed,
 	)
 	return i, err
 }
 
 const getCourseBySlug = `-- name: GetCourseBySlug :one
-SELECT id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text FROM courses WHERE slug = $1
+SELECT id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text, ms_agent_listed FROM courses WHERE slug = $1
 `
 
 func (q *Queries) GetCourseBySlug(ctx context.Context, slug string) (Course, error) {
@@ -385,6 +387,7 @@ func (q *Queries) GetCourseBySlug(ctx context.Context, slug string) (Course, err
 		&i.CertificateEnabled,
 		&i.CertificateTemplateID,
 		&i.CertificateText,
+		&i.MsAgentListed,
 	)
 	return i, err
 }
@@ -597,7 +600,7 @@ func (q *Queries) ListCourseVideos(ctx context.Context, courseID uuid.UUID) ([]V
 }
 
 const listCourses = `-- name: ListCourses :many
-SELECT c.id, c.slug, c.title, c.subtitle, c.description, c.thumbnail_url, c.level, c.language, c.category, c.status, c.is_public, c.price_label, c.what_you_learn, c.created_by, c.created_at, c.updated_at, c.fee_paise, c.gst_bp, c.certificate_enabled, c.certificate_template_id, c.certificate_text,
+SELECT c.id, c.slug, c.title, c.subtitle, c.description, c.thumbnail_url, c.level, c.language, c.category, c.status, c.is_public, c.price_label, c.what_you_learn, c.created_by, c.created_at, c.updated_at, c.fee_paise, c.gst_bp, c.certificate_enabled, c.certificate_template_id, c.certificate_text, c.ms_agent_listed,
        (SELECT count(*) FROM videos v WHERE v.course_id = c.id AND v.archived_at IS NULL)::int AS video_count,
        (SELECT count(*) FROM enrollments e WHERE e.course_id = c.id)::int AS student_count,
        count(*) OVER () AS total_count
@@ -639,6 +642,7 @@ type ListCoursesRow struct {
 	CertificateEnabled    bool       `json:"certificate_enabled"`
 	CertificateTemplateID *uuid.UUID `json:"certificate_template_id"`
 	CertificateText       string     `json:"certificate_text"`
+	MsAgentListed         bool       `json:"ms_agent_listed"`
 	VideoCount            int32      `json:"video_count"`
 	StudentCount          int32      `json:"student_count"`
 	TotalCount            int64      `json:"total_count"`
@@ -681,6 +685,7 @@ func (q *Queries) ListCourses(ctx context.Context, arg ListCoursesParams) ([]Lis
 			&i.CertificateEnabled,
 			&i.CertificateTemplateID,
 			&i.CertificateText,
+			&i.MsAgentListed,
 			&i.VideoCount,
 			&i.StudentCount,
 			&i.TotalCount,
@@ -868,7 +873,7 @@ SET slug = $1, title = $2, subtitle = $3, description = $4, thumbnail_url = $5,
     certificate_enabled = $15, certificate_template_id = $16,
     certificate_text = $17, updated_at = now()
 WHERE id = $18
-RETURNING id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text
+RETURNING id, slug, title, subtitle, description, thumbnail_url, level, language, category, status, is_public, price_label, what_you_learn, created_by, created_at, updated_at, fee_paise, gst_bp, certificate_enabled, certificate_template_id, certificate_text, ms_agent_listed
 `
 
 type UpdateCourseParams struct {
@@ -936,6 +941,7 @@ func (q *Queries) UpdateCourse(ctx context.Context, arg UpdateCourseParams) (Cou
 		&i.CertificateEnabled,
 		&i.CertificateTemplateID,
 		&i.CertificateText,
+		&i.MsAgentListed,
 	)
 	return i, err
 }

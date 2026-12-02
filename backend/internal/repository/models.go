@@ -262,6 +262,7 @@ type Course struct {
 	CertificateEnabled    bool       `json:"certificate_enabled"`
 	CertificateTemplateID *uuid.UUID `json:"certificate_template_id"`
 	CertificateText       string     `json:"certificate_text"`
+	MsAgentListed         bool       `json:"ms_agent_listed"`
 }
 
 type CourseMentor struct {
@@ -422,6 +423,37 @@ type LostReason struct {
 	ID       uuid.UUID `json:"id"`
 	Label    string    `json:"label"`
 	Position int32     `json:"position"`
+}
+
+type MsAgentStudent struct {
+	ID           uuid.UUID   `json:"id"`
+	CrmLeadID    int64       `json:"crm_lead_id"`
+	CrmOrderID   *int64      `json:"crm_order_id"`
+	OrderCode    string      `json:"order_code"`
+	Name         string      `json:"name"`
+	Email        string      `json:"email"`
+	Phone        string      `json:"phone"`
+	Age          *int32      `json:"age"`
+	Gender       string      `json:"gender"`
+	Country      string      `json:"country"`
+	StaffName    string      `json:"staff_name"`
+	CourseIds    []uuid.UUID `json:"course_ids"`
+	TotalPaise   int64       `json:"total_paise"`
+	PaidPaise    int64       `json:"paid_paise"`
+	PendingPaise int64       `json:"pending_paise"`
+	DueOn        *time.Time  `json:"due_on"`
+	Status       string      `json:"status"`
+	StudentID    *uuid.UUID  `json:"student_id"`
+	TempPassword string      `json:"temp_password"`
+	Locked       bool        `json:"locked"`
+	LockedAt     *time.Time  `json:"locked_at"`
+	Note         string      `json:"note"`
+	PushCount    int32       `json:"push_count"`
+	LastPushAt   time.Time   `json:"last_push_at"`
+	ReviewedBy   *uuid.UUID  `json:"reviewed_by"`
+	ReviewedAt   *time.Time  `json:"reviewed_at"`
+	CreatedAt    time.Time   `json:"created_at"`
+	UpdatedAt    time.Time   `json:"updated_at"`
 }
 
 type Notification struct {

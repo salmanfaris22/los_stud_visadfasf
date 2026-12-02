@@ -24,6 +24,7 @@ export * from "./gen/lms/v1/server_pb";
 export * from "./gen/lms/v1/site_pb";
 export * from "./gen/lms/v1/staff_pb";
 export * from "./gen/lms/v1/students_pb";
+export * from "./gen/lms/v1/ms_agent_pb";
 export * from "./gen/lms/v1/submissions_pb";
 export * from "./gen/lms/v1/types_pb";
 export * from "./gen/lms/v1/uploads_pb";

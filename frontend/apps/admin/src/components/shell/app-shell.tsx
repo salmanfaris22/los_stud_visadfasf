@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight, LogOut, Menu, Moon, Search, Sun, User } from "lucide-react";
 
 import {
-  Avatar, BrandMark, Button, Dialog, DialogContent, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  Avatar, BrandMark, LogoIcon, Button, Dialog, DialogContent, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger, SheetContent, Skeleton, ThemeToggle, cn, useTheme,
 } from "@lms/ui";
 import { AuthService, useRpcMutation } from "@lms/api-client";
@@ -51,6 +51,7 @@ function SidebarNav({ onNavigate, id }: { onNavigate?: () => void; id: string })
 function Brand() {
   return (
     <Link href="/dashboard" className="flex items-center gap-2.5 px-2 font-display text-lg font-extrabold text-rail-foreground">
+      <LogoIcon />
       <BrandMark />
       Ai school <span className="rounded-full bg-signal px-2 py-0.5 font-sans text-[10px] font-bold text-signal-foreground">Admin</span>
     </Link>
@@ -144,10 +145,10 @@ function Rail({ open, onToggle, onSearch, onLogout }: { open: boolean; onToggle:
       <aside className={cn("dark fixed top-4 bottom-4 left-4 z-40 hidden flex-col overflow-hidden rounded-[34px] bg-rail py-5 shadow-[0_18px_40px_-18px_rgb(20_19_24/0.55)] transition-[width] duration-300 ease-out lg:flex",
         open ? "w-[240px]" : "w-[68px]")}>
         <Link href="/dashboard" aria-label="Dashboard" className="mx-3 mb-5 flex h-11 shrink-0 items-center gap-1 whitespace-nowrap" {...navTip("Ai school Admin")}>
-          <span className="flex size-11 shrink-0 items-center justify-center"><BrandMark /></span>
+          <span className="flex size-11 shrink-0 items-center justify-center"><LogoIcon className="size-9" /></span>
           {open && (
             <span className="flex animate-fade-in items-center gap-2 font-display text-lg font-extrabold text-rail-foreground">
-              Ai school <span className="rounded-full bg-signal px-2 py-0.5 font-sans text-[10px] font-bold text-signal-foreground">Admin</span>
+              <BrandMark className="h-5" />Ai school <span className="rounded-full bg-signal px-2 py-0.5 font-sans text-[10px] font-bold text-signal-foreground">Admin</span>
             </span>
           )}
         </Link>
@@ -288,7 +289,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       {/* Phones and tablets: a slim top bar opens the full menu. */}
       <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur-xl lg:hidden">
         <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></Button>
-        <Link href="/dashboard" className="flex items-center gap-2 font-display text-lg font-extrabold"><BrandMark />Ai school</Link>
+        <Link href="/dashboard" className="flex items-center gap-2 font-display text-lg font-extrabold"><LogoIcon /><BrandMark />Ai school</Link>
         <div className="flex-1" />
         <Button variant="ghost" size="icon" onClick={() => setCmd(true)} aria-label="Search"><Search /></Button>
         <ThemeToggle />

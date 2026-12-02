@@ -28,6 +28,9 @@ type Config struct {
 	AutoMigrate   bool
 	RunJobs       bool
 
+	// CRMAPIKey is the shared key the MS Agent CRM sends in X-CRM-Key. Empty = CRM link off.
+	CRMAPIKey string
+
 	AccessTTL  time.Duration
 	RefreshTTL time.Duration
 
@@ -99,6 +102,8 @@ func Load() (*Config, error) {
 
 		GoogleClientID:     get("GOOGLE_CLIENT_ID", ""),
 		GoogleClientSecret: get("GOOGLE_CLIENT_SECRET", ""),
+
+		CRMAPIKey: get("CRM_API_KEY", ""),
 
 		SeedAdminEmail:    get("SEED_ADMIN_EMAIL", "admin@lms.local"),
 		SeedAdminPassword: get("SEED_ADMIN_PASSWORD", "Admin@12345"),

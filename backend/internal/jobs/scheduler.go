@@ -41,13 +41,22 @@ func Run(ctx context.Context, s *service.Services, d *service.Deps) {
 		}
 		return err
 	}
+	msAgentLock := func(ctx context.Context) error {
+		n, err := s.MsAgent.LockOverdue(ctx)
+		if n > 0 {
+			slog.Info("MS Agent students locked (payment overdue)", "count", n)
+		}
+		return err
+	}
 	tick("reminders", 50*time.Second, reminders)
+	tick("ms-agent-lock", 50*time.Second, msAgentLock)
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-minute.C:
 			tick("reminders", 50*time.Second, reminders)
+			tick("ms-agent-lock", 50*time.Second, msAgentLock)
 		case <-hour.C:
 			tick("cleanup", 55*time.Minute, s.Auth.Cleanup)
 		}

@@ -46,6 +46,9 @@ const (
 	CourseServiceCreateCourseProcedure = "/lms.v1.CourseService/CreateCourse"
 	// CourseServiceGetCourseProcedure is the fully-qualified name of the CourseService's GetCourse RPC.
 	CourseServiceGetCourseProcedure = "/lms.v1.CourseService/GetCourse"
+	// CourseServiceSetCourseMsAgentProcedure is the fully-qualified name of the CourseService's
+	// SetCourseMsAgent RPC.
+	CourseServiceSetCourseMsAgentProcedure = "/lms.v1.CourseService/SetCourseMsAgent"
 	// CourseServiceUpdateCourseProcedure is the fully-qualified name of the CourseService's
 	// UpdateCourse RPC.
 	CourseServiceUpdateCourseProcedure = "/lms.v1.CourseService/UpdateCourse"
@@ -97,6 +100,8 @@ type CourseServiceClient interface {
 	CreateCourse(context.Context, *connect.Request[v1.CreateCourseRequest]) (*connect.Response[v1.CreateCourseResponse], error)
 	// Get a course
 	GetCourse(context.Context, *connect.Request[v1.GetCourseRequest]) (*connect.Response[v1.GetCourseResponse], error)
+	// Show or hide a course in the MS Agent CRM
+	SetCourseMsAgent(context.Context, *connect.Request[v1.SetCourseMsAgentRequest]) (*connect.Response[v1.SetCourseMsAgentResponse], error)
 	// Update a course
 	UpdateCourse(context.Context, *connect.Request[v1.UpdateCourseRequest]) (*connect.Response[v1.UpdateCourseResponse], error)
 	// Delete a course
@@ -161,6 +166,12 @@ func NewCourseServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			baseURL+CourseServiceGetCourseProcedure,
 			connect.WithSchema(courseServiceMethods.ByName("GetCourse")),
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		setCourseMsAgent: connect.NewClient[v1.SetCourseMsAgentRequest, v1.SetCourseMsAgentResponse](
+			httpClient,
+			baseURL+CourseServiceSetCourseMsAgentProcedure,
+			connect.WithSchema(courseServiceMethods.ByName("SetCourseMsAgent")),
 			connect.WithClientOptions(opts...),
 		),
 		updateCourse: connect.NewClient[v1.UpdateCourseRequest, v1.UpdateCourseResponse](
@@ -251,6 +262,7 @@ type courseServiceClient struct {
 	listCourses          *connect.Client[v1.ListCoursesRequest, v1.ListCoursesResponse]
 	createCourse         *connect.Client[v1.CreateCourseRequest, v1.CreateCourseResponse]
 	getCourse            *connect.Client[v1.GetCourseRequest, v1.GetCourseResponse]
+	setCourseMsAgent     *connect.Client[v1.SetCourseMsAgentRequest, v1.SetCourseMsAgentResponse]
 	updateCourse         *connect.Client[v1.UpdateCourseRequest, v1.UpdateCourseResponse]
 	deleteCourse         *connect.Client[v1.DeleteCourseRequest, v1.DeleteCourseResponse]
 	parseVideoLink       *connect.Client[v1.ParseVideoLinkRequest, v1.ParseVideoLinkResponse]
@@ -284,6 +296,11 @@ func (c *courseServiceClient) CreateCourse(ctx context.Context, req *connect.Req
 // GetCourse calls lms.v1.CourseService.GetCourse.
 func (c *courseServiceClient) GetCourse(ctx context.Context, req *connect.Request[v1.GetCourseRequest]) (*connect.Response[v1.GetCourseResponse], error) {
 	return c.getCourse.CallUnary(ctx, req)
+}
+
+// SetCourseMsAgent calls lms.v1.CourseService.SetCourseMsAgent.
+func (c *courseServiceClient) SetCourseMsAgent(ctx context.Context, req *connect.Request[v1.SetCourseMsAgentRequest]) (*connect.Response[v1.SetCourseMsAgentResponse], error) {
+	return c.setCourseMsAgent.CallUnary(ctx, req)
 }
 
 // UpdateCourse calls lms.v1.CourseService.UpdateCourse.
@@ -361,6 +378,8 @@ type CourseServiceHandler interface {
 	CreateCourse(context.Context, *connect.Request[v1.CreateCourseRequest]) (*connect.Response[v1.CreateCourseResponse], error)
 	// Get a course
 	GetCourse(context.Context, *connect.Request[v1.GetCourseRequest]) (*connect.Response[v1.GetCourseResponse], error)
+	// Show or hide a course in the MS Agent CRM
+	SetCourseMsAgent(context.Context, *connect.Request[v1.SetCourseMsAgentRequest]) (*connect.Response[v1.SetCourseMsAgentResponse], error)
 	// Update a course
 	UpdateCourse(context.Context, *connect.Request[v1.UpdateCourseRequest]) (*connect.Response[v1.UpdateCourseResponse], error)
 	// Delete a course
@@ -421,6 +440,12 @@ func NewCourseServiceHandler(svc CourseServiceHandler, opts ...connect.HandlerOp
 		svc.GetCourse,
 		connect.WithSchema(courseServiceMethods.ByName("GetCourse")),
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	courseServiceSetCourseMsAgentHandler := connect.NewUnaryHandler(
+		CourseServiceSetCourseMsAgentProcedure,
+		svc.SetCourseMsAgent,
+		connect.WithSchema(courseServiceMethods.ByName("SetCourseMsAgent")),
 		connect.WithHandlerOptions(opts...),
 	)
 	courseServiceUpdateCourseHandler := connect.NewUnaryHandler(
@@ -512,6 +537,8 @@ func NewCourseServiceHandler(svc CourseServiceHandler, opts ...connect.HandlerOp
 			courseServiceCreateCourseHandler.ServeHTTP(w, r)
 		case CourseServiceGetCourseProcedure:
 			courseServiceGetCourseHandler.ServeHTTP(w, r)
+		case CourseServiceSetCourseMsAgentProcedure:
+			courseServiceSetCourseMsAgentHandler.ServeHTTP(w, r)
 		case CourseServiceUpdateCourseProcedure:
 			courseServiceUpdateCourseHandler.ServeHTTP(w, r)
 		case CourseServiceDeleteCourseProcedure:
@@ -561,6 +588,10 @@ func (UnimplementedCourseServiceHandler) CreateCourse(context.Context, *connect.
 
 func (UnimplementedCourseServiceHandler) GetCourse(context.Context, *connect.Request[v1.GetCourseRequest]) (*connect.Response[v1.GetCourseResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lms.v1.CourseService.GetCourse is not implemented"))
+}
+
+func (UnimplementedCourseServiceHandler) SetCourseMsAgent(context.Context, *connect.Request[v1.SetCourseMsAgentRequest]) (*connect.Response[v1.SetCourseMsAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("lms.v1.CourseService.SetCourseMsAgent is not implemented"))
 }
 
 func (UnimplementedCourseServiceHandler) UpdateCourse(context.Context, *connect.Request[v1.UpdateCourseRequest]) (*connect.Response[v1.UpdateCourseResponse], error) {

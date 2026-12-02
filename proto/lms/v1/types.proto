@@ -671,11 +671,13 @@ message Course {
   optional string certificate_template_id = 17 [(buf.validate.field).string.pattern = "^(|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"];
   // Course sentence printed on the certificate ({course_text})
   string certificate_text = 18;
-  int32 video_count = 19;
-  int32 student_count = 20;
-  repeated Person mentors = 21;
-  google.protobuf.Timestamp created_at = 22;
-  google.protobuf.Timestamp updated_at = 23;
+  // Sold in the MS Agent CRM (synced there with its fee)
+  bool ms_agent_listed = 19;
+  int32 video_count = 20;
+  int32 student_count = 21;
+  repeated Person mentors = 22;
+  google.protobuf.Timestamp created_at = 23;
+  google.protobuf.Timestamp updated_at = 24;
 }
 
 message CourseInput {
@@ -719,6 +721,11 @@ message CourseStat {
   int32 students = 3;
   int32 avg_progress = 4;
   int32 completed = 5;
+}
+
+message CourseTitle {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  string title = 2;
 }
 
 // DBPool is the API's own connection pool.
@@ -1238,6 +1245,59 @@ message ModuleDef {
 
 message MonthInput {
   string month = 1 [(buf.validate.field).string = {pattern: "^[0-9]{4}-[0-9]{2}$"}];
+}
+
+// MsAgentApproveInput turns a pushed student into a real student. Name, email and courses can be corrected first.
+message MsAgentApproveInput {
+  string name = 1 [(buf.validate.field).string = {min_len: 2, max_len: 120}];
+  string email = 2 [(buf.validate.field).string = {max_len: 200, email: true}];
+  string phone = 3 [(buf.validate.field).string = {max_len: 30}, (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE];
+  // Empty = the phone number digits
+  string password = 4 [(buf.validate.field).string = {max_len: 200}, (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE];
+  repeated string course_ids = 5 [(buf.validate.field).repeated = {max_items: 50, items: {string: {uuid: true}}}];
+}
+
+message MsAgentCounts {
+  int32 pending = 1;
+  int32 approved = 2;
+  int32 locked = 3;
+}
+
+// MsAgentStudent is a paying student pushed from the MS Agent CRM, waiting for (or past) admin approval.
+message MsAgentStudent {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  int32 crm_lead_id = 2;
+  int32 crm_order_id = 3;
+  string order_code = 4;
+  string name = 5;
+  string email = 6;
+  string phone = 7;
+  int32 age = 8;
+  string gender = 9;
+  string country = 10;
+  string staff_name = 11;
+  // Courses requested by the CRM (or assigned at approval)
+  repeated CourseTitle courses = 12;
+  int64 total_paise = 13;
+  // Verified in the CRM
+  int64 paid_paise = 14;
+  // Recorded in the CRM, not yet verified
+  int64 pending_paise = 15;
+  int64 due_paise = 16;
+  // Next payment date (YYYY-MM-DD); the account locks after this day while money is due
+  string due_on = 17;
+  string status = 18 [(buf.validate.field).string = {in: ["pending", "approved", "rejected"]}];
+  optional string student_id = 19 [(buf.validate.field).string.pattern = "^(|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"];
+  string student_code = 20;
+  // First password given at approval (the phone number by default)
+  string temp_password = 21;
+  bool locked = 22;
+  google.protobuf.Timestamp locked_at = 23;
+  string note = 24;
+  int32 push_count = 25;
+  google.protobuf.Timestamp last_push_at = 26;
+  google.protobuf.Timestamp reviewed_at = 27;
+  google.protobuf.Timestamp created_at = 28;
 }
 
 message MyClassAttendance {

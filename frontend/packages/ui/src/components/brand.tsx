@@ -41,3 +41,11 @@ export function BrandLockup({ className }: { className?: string }) {
     </span>
   );
 }
+
+/** App icon (neon sound-wave bars) as a small rounded tile. Served from each app's /logo-mark.png. */
+export function LogoIcon({ className }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/logo-mark.png" alt="" aria-hidden className={cn("size-8 shrink-0 rounded-[10px] bg-black object-cover", className)} />
+  );
+}

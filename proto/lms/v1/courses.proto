@@ -28,6 +28,10 @@ service CourseService {
     option (lms.v1.access) = {perm: {module: "courses", action: "view"}};
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // Show or hide a course in the MS Agent CRM
+  rpc SetCourseMsAgent(SetCourseMsAgentRequest) returns (SetCourseMsAgentResponse) {
+    option (lms.v1.access) = {perm: {module: "courses", action: "edit"}};
+  }
   // Update a course
   rpc UpdateCourse(UpdateCourseRequest) returns (UpdateCourseResponse) {
     option (lms.v1.access) = {perm: {module: "courses", action: "edit"}};
@@ -118,6 +122,13 @@ message GetCourseRequest {
 message GetCourseResponse {
   Course course = 1;
 }
+
+message SetCourseMsAgentRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  bool listed = 2;
+}
+
+message SetCourseMsAgentResponse {}
 
 message UpdateCourseRequest {
   string id = 1 [(buf.validate.field).string.uuid = true];
