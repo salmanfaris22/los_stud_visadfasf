@@ -97,9 +97,45 @@ func (s *MsAgentService) CrmCourses(ctx context.Context) ([]CrmCourse, error) {
 	}
 	out := make([]CrmCourse, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, CrmCourse{ID: r.ID, Slug: r.Slug, Title: r.Title, Status: r.Status, FeePaise: r.FeePaise, ThumbnailURL: r.ThumbnailUrl})
+		fee := r.FeePaise
+		if fee <= 0 {
+			fee = labelPaise(r.PriceLabel) // most courses only set the shown price
+		}
+		out = append(out, CrmCourse{ID: r.ID, Slug: r.Slug, Title: r.Title, Status: r.Status, FeePaise: fee, ThumbnailURL: r.ThumbnailUrl})
 	}
 	return out, nil
+}
+
+// labelPaise reads a shown price such as "999", "₹4,999" or "Rs 3999.50" as paise; 0 if none.
+func labelPaise(label string) int64 {
+	var rupees, frac, fracDigits int64
+	seen, dot := false, false
+	for _, c := range label {
+		switch {
+		case c >= '0' && c <= '9':
+			seen = true
+			if dot {
+				if fracDigits < 2 {
+					frac = frac*10 + int64(c-'0')
+					fracDigits++
+				}
+			} else {
+				rupees = rupees*10 + int64(c-'0')
+			}
+		case c == ',' && seen && !dot:
+		case c == '.' && seen && !dot:
+			dot = true
+		default:
+			if seen {
+				goto done
+			}
+		}
+	}
+done:
+	if fracDigits == 1 {
+		frac *= 10
+	}
+	return rupees*100 + frac
 }
 
 func (s *MsAgentService) Push(ctx context.Context, in CrmPush) (CrmStatus, error) {

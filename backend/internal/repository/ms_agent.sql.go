@@ -429,7 +429,7 @@ func (q *Queries) MsAgentCounts(ctx context.Context) (MsAgentCountsRow, error) {
 }
 
 const msAgentCourses = `-- name: MsAgentCourses :many
-SELECT id, slug, title, status, fee_paise, thumbnail_url FROM courses
+SELECT id, slug, title, status, fee_paise, price_label, thumbnail_url FROM courses
 WHERE ms_agent_listed AND status <> 'archived'
 ORDER BY title
 `
@@ -440,6 +440,7 @@ type MsAgentCoursesRow struct {
 	Title        string    `json:"title"`
 	Status       string    `json:"status"`
 	FeePaise     int64     `json:"fee_paise"`
+	PriceLabel   string    `json:"price_label"`
 	ThumbnailUrl string    `json:"thumbnail_url"`
 }
 
@@ -458,6 +459,7 @@ func (q *Queries) MsAgentCourses(ctx context.Context) ([]MsAgentCoursesRow, erro
 			&i.Title,
 			&i.Status,
 			&i.FeePaise,
+			&i.PriceLabel,
 			&i.ThumbnailUrl,
 		); err != nil {
 			return nil, err

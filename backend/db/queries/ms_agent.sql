@@ -1,5 +1,5 @@
 -- name: MsAgentCourses :many
-SELECT id, slug, title, status, fee_paise, thumbnail_url FROM courses
+SELECT id, slug, title, status, fee_paise, price_label, thumbnail_url FROM courses
 WHERE ms_agent_listed AND status <> 'archived'
 ORDER BY title;
 
