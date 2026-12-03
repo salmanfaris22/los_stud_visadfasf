@@ -30,6 +30,7 @@ export function Footer({ name, logo, data }: { name: string; logo?: string; data
             <li><Link href="/blog" className={link}>Blog</Link></li>
             <li><Link href="/contact" className={link}>Contact</Link></li>
             <li><Link href="/login" className={link}>Student login</Link></li>
+            <li><Link href="/privacy-policy" className={link}>Privacy Policy</Link></li>
           </ul>
         </nav>
         <div>
@@ -42,7 +43,10 @@ export function Footer({ name, logo, data }: { name: string; logo?: string; data
         </div>
       </div>
       <div className="border-t">
-        <div className="mx-auto max-w-7xl px-4 py-6 text-sm text-muted-foreground sm:px-6">© {new Date().getFullYear()} {name}. All rights reserved.</div>
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:px-6">
+          <span>© {new Date().getFullYear()} {name}. All rights reserved.</span>
+          <Link href="/privacy-policy" className={link}>Privacy Policy</Link>
+        </div>
       </div>
     </footer>
   );
